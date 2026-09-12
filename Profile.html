@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="Patrick Himwiita, MSI — Cloud infrastructure engineer specializing in AWS, Azure, security, and automation.">
+  <title>Patrick Himwiita — Cloud Infrastructure Engineer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231759d5'/%3E%3Ctext x='32' y='41' font-family='Arial' font-size='28' font-weight='700' text-anchor='middle' fill='white'%3EPH%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ink: #171b24;
+      --muted: #5c6472;
+      --blue: #1759d5;
+      --line: #dfe3e9;
+      --paper: #f7f8fa;
+      --white: #fff;
+      --radius: 26px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--blue); }
+
+    a:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 6px;
+      border-radius: 5px;
+    }
+
+    ::selection { background: #cbdcff; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 80px));
+      margin-inline: auto;
+    }
+
+    .skip {
+      position: fixed;
+      top: -100px;
+      left: 20px;
+      z-index: 10;
+      background: white;
+      padding: 12px;
+    }
+
+    .skip:focus { top: 12px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(247, 248, 250, .93);
+      border-bottom: 1px solid rgba(223, 227, 233, .8);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    nav {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 650;
+      letter-spacing: -.3px;
+    }
+
+    .monogram {
+      display: grid;
+      place-items: center;
+      width: 35px;
+      height: 35px;
+      border: 1px solid #cdd3dd;
+      border-radius: 50%;
+      font-size: 12px;
+      letter-spacing: -.5px;
+    }
+
+    .navlinks {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 13px;
+      font-weight: 550;
+    }
+
+    .nav-contact {
+      border: 1px solid #cbd2dd;
+      border-radius: 99px;
+      padding: 8px 17px;
+    }
+
+    .hero { padding: 98px 0 0; }
+
+    .eyebrow {
+      margin: 0 0 26px;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 2.1px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(44px, 6.3vw, 80px);
+      line-height: 1.06;
+      letter-spacing: -4px;
+      font-weight: 650;
+    }
+
+    .hero h1 span { color: var(--blue); }
+
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      margin-top: 40px;
+      align-items: start;
+    }
+
+    .identity {
+      font-size: 22px;
+      letter-spacing: -.6px;
+      margin: 0 0 6px;
+      font-weight: 600;
+    }
+
+    .degree {
+      font-size: 12px;
+      letter-spacing: .7px;
+      color: var(--muted);
+      margin-left: 7px;
+    }
+
+    .role {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .lead {
+      font-size: 18px;
+      line-height: 1.75;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 22px;
+      background: var(--blue);
+      color: white;
+      border-radius: 99px;
+      padding: 13px 22px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background .2s, transform .2s;
+    }
+
+    .button:hover {
+      background: #1046b0;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .button.secondary {
+      background: transparent;
+      border: 1px solid #cbd2dd;
+      color: var(--ink);
+    }
+
+    .button.secondary:hover {
+      background: #e9edf3;
+      color: var(--blue);
+    }
+
+    .snapshot {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      margin-top: 66px;
+      padding: 30px 0;
+      border-block: 1px solid var(--line);
+    }
+
+    .snapshot > div {
+      padding-left: 32px;
+      border-left: 1px solid var(--line);
+    }
+
+    .snapshot > div:first-child {
+      padding-left: 0;
+      border: 0;
+    }
+
+    .snapshot strong {
+      display: block;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -1px;
+      line-height: 1.3;
+    }
+
+    .snapshot small {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    section {
+      padding: 85px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    h2 {
+      font-size: 35px;
+      line-height: 1.15;
+      letter-spacing: -1.4px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .section-number {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.65fr;
+      gap: 70px;
+    }
+
+    .about-copy p {
+      font-size: 18px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    .about-copy p:last-child { margin-bottom: 0; }
+
+    .about-copy strong {
+      color: var(--ink);
+      font-weight: 550;
+    }
+
+    .capabilities {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e6e9ef;
+      border-radius: var(--radius);
+      padding: 30px;
+    }
+
+    .card-index {
+      display: block;
+      font-size: 11px;
+      color: var(--blue);
+      font-weight: 650;
+      letter-spacing: 1px;
+      margin-bottom: 35px;
+    }
+
+    h3 {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -.5px;
+      line-height: 1.4;
+      margin: 0 0 12px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 25px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      font-size: 11px;
+      background: #f2f5fa;
+      border-radius: 6px;
+      padding: 5px 9px;
+      color: #48546a;
+    }
+
+    .additional {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 23px 0 0;
+    }
+
+    .additional strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .job {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 48px;
+      padding: 31px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .job:first-child { border-top: 0; padding-top: 0; }
+    .job:last-child { padding-bottom: 0; }
+
+    .job-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .company {
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .job h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .job p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .current {
+      display: inline-block;
+      color: var(--blue);
+      background: #e9f0ff;
+      font-size: 10px;
+      font-weight: 650;
+      padding: 3px 9px;
+      border-radius: 99px;
+      margin-top: 10px;
+    }
+
+    .learning {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 75px;
+    }
+
+    .education {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .education:first-child { padding-top: 0; }
+    .education:last-child { border-bottom: 0; padding-bottom: 0; }
+
+    .education h3 {
+      font-size: 16px;
+      margin-bottom: 3px;
+    }
+
+    .education p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .education .dates {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .small-title {
+      font-size: 11px;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 21px;
+      font-weight: 700;
+    }
+
+    .certifications {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .certifications li {
+      padding: 0 0 17px 23px;
+      font-size: 14px;
+      position: relative;
+    }
+
+    .certifications li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--blue);
+    }
+
+    .publication {
+      margin-top: 30px;
+      border-top: 1px solid var(--line);
+      padding-top: 27px;
+    }
+
+    .publication p {
+      font-size: 20px;
+      letter-spacing: -.5px;
+      margin: 0;
+    }
+
+    .portfolio-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .portfolio-links a {
+      padding: 18px 24px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      display: flex;
+      gap: 40px;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .portfolio-links a:hover { border-color: var(--blue); }
+
+    .contact {
+      border: 0;
+      padding: 83px 0 76px;
+    }
+
+    .contact-panel {
+      background: #172235;
+      color: #fff;
+      border-radius: 32px;
+      padding: 56px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .contact-panel .eyebrow {
+      color: #a8c5ff;
+      margin-bottom: 19px;
+    }
+
+    .contact-panel h2 {
+      font-size: 43px;
+      letter-spacing: -1.6px;
+      line-height: 1.12;
+    }
+
+    .contact-panel p {
+      color: #bdc8d9;
+      font-size: 14px;
+      margin: 0 0 25px;
+    }
+
+    .contact-panel .button {
+      background: #fff;
+      color: #172235;
+    }
+
+    .contact-panel .button:hover { background: #e3edff; }
+
+    .email {
+      display: block;
+      margin-top: 18px;
+      color: #d1dbee;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .email:hover { color: white; }
+
+    footer {
+      padding: 0 0 30px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    @media (min-width: 1400px) {
+      .hero { padding-top: 115px; }
+    }
+
+    @media (max-width: 800px) {
+      .wrap { width: calc(100% - 40px); }
+      .hero { padding-top: 62px; }
+      .hero h1 { letter-spacing: -2.5px; }
+      .intro { gap: 30px; }
+      .capabilities { grid-template-columns: 1fr; }
+      .card-index { margin-bottom: 20px; }
+      .card { padding: 26px; }
+      .about-grid { grid-template-columns: 1fr; gap: 25px; }
+      .job { grid-template-columns: 185px 1fr; gap: 25px; }
+      .learning { gap: 35px; }
+      .contact-panel { padding: 36px; gap: 25px; }
+      .contact-panel h2 { font-size: 35px; }
+      section { padding: 62px 0; }
+    }
+
+    @media (max-width: 560px) {
+      nav { height: 70px; gap: 12px; }
+      .brand { font-size: 12px; gap: 8px; }
+      .navlinks { gap: 17px; font-size: 12px; }
+      .navlinks .desktop { display: none; }
+      .nav-contact { padding: 7px 12px; }
+      .hero h1 { font-size: 47px; letter-spacing: -2.6px; }
+      .eyebrow { font-size: 10px; letter-spacing: 1.5px; }
+      .intro { grid-template-columns: 1fr; margin-top: 30px; gap: 24px; }
+      .lead { font-size: 16px; }
+      .snapshot { margin-top: 40px; padding: 24px 0; gap: 12px; }
+      .snapshot > div { padding-left: 13px; }
+      .snapshot strong { font-size: 20px; letter-spacing: -.6px; }
+      .snapshot small { font-size: 10px; line-height: 1.5; }
+      .section-head { margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
+      h2 { font-size: 29px; }
+      .job { grid-template-columns: 1fr; gap: 14px; padding: 26px 0; }
+      .job h3 { font-size: 19px; }
+      .learning { grid-template-columns: 1fr; gap: 38px; }
+      .contact { padding: 54px 0; }
+      .contact-panel { grid-template-columns: 1fr; padding: 30px; border-radius: 24px; }
+      .contact-panel h2 { font-size: 37px; }
+      .portfolio-links a { width: 100%; justify-content: space-between; gap: 18px; }
+      .about-copy p { font-size: 16px; }
+      footer { font-size: 10px; }
+      .contact-panel p { margin-bottom: 20px; }
+    }
+
+    @media (max-width: 360px) {
+      .navlinks { gap: 10px; }
+      .brand { font-size: 11px; }
+      .monogram { width: 28px; height: 28px; }
+      .hero h1 { font-size: 40px; }
+      .snapshot strong { font-size: 17px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button { transition: none; }
+    }
+
+    @media print {
+      header, .actions, .contact, .portfolio-section, footer { display: none; }
+      body { background: white; }
+      .wrap { width: 100%; }
+      .hero { padding-top: 0; }
+      .hero h1 { font-size: 45px; }
+      section { padding: 30px 0; }
+      .card, .job, .education { break-inside: avoid; }
+      .snapshot { margin-top: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#main" aria-label="Patrick Himwiita, home">
+        <span class="monogram" aria-hidden="true">PH</span>
+        Patrick Himwiita
+      </a>
+      <div class="navlinks">
+        <a class="desktop" href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a class="desktop" href="#expertise">Expertise</a>
+        <a class="nav-contact" href="#contact">Let’s connect</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="hero">
+      <p class="eyebrow">Cloud infrastructure · Security · Automation</p>
+      <h1>Built for scale.<br><span>Secured by design.</span></h1>
+
+      <div class="intro">
+        <div>
+          <p class="identity">Patrick Himwiita <span class="degree">MSI</span></p>
+          <p class="role">Cloud Infrastructure Engineer</p>
+          <div class="actions">
+            <a class="button" href="mailto:patrickmyers95@yahoo.com">
+              Get in touch <span aria-hidden="true">↗</span>
+            </a>
+            <a class="button secondary" href="#experience">
+              Explore my experience <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+        <p class="lead">
+          I build and manage secure, scalable cloud environments across AWS and
+          Azure—bringing infrastructure, automation, and operational reliability together.
+        </p>
+      </div>
+
+      <div class="snapshot" aria-label="Career highlights">
+        <div>
+          <strong>8+ years</strong>
+          <small>Hands-on infrastructure experience</small>
+        </div>
+        <div>
+          <strong>AWS &amp; Azure</strong>
+          <small>Cloud infrastructure &amp; security</small>
+        </div>
+        <div>
+          <strong>MS Information Systems</strong>
+          <small>University of Phoenix</small>
+        </div>
+      </div>
+    </div>
+
+    <section id="about" class="about-grid" aria-labelledby="about-title">
+      <div>
+        <p class="eyebrow">A little about me</p>
+        <h2 id="about-title">Reliability starts<br>with the foundation.</h2>
+      </div>
+      <div class="about-copy">
+        <p>
+          At <strong>eScholar</strong>, I work across cloud infrastructure,
+          security, and DevOps to support robust hosting environments. My work
+          spans AWS services, identity and access management, Windows
+          administration, monitoring, and automation.
+        </p>
+        <p>
+          I bring a systems perspective to every challenge: keeping workloads
+          resilient, improving performance, and making operations more efficient.
+          A master’s in Information Systems complements my hands-on experience
+          and ongoing interests in AI, product management, and cybersecurity.
+        </p>
+      </div>
+    </section>
+
+    <section id="expertise" aria-labelledby="expertise-title">
+      <div class="section-head">
+        <h2 id="expertise-title">Where I make an impact.</h2>
+        <span class="section-number">01 / EXPERTISE</span>
+      </div>
+
+      <div class="capabilities">
+        <article class="card">
+          <span class="card-index">01 / INFRASTRUCTURE</span>
+          <h3>Cloud, built to last.</h3>
+          <p>
+            Designing, deploying, and managing scalable environments with a
+            focus on resilience, performance, and cloud cost optimization.
+          </p>
+          <div class="tags">
+            <span class="tag">AWS</span>
+            <span class="tag">Azure</span>
+            <span class="tag">EC2</span>
+            <span class="tag">S3</span>
+            <span class="tag">CloudWatch</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="card-index">02 / SECURITY</span>
+          <h3>Protection at every layer.</h3>
+          <p>
+            Managing access, strengthening security controls, and keeping
+            systems up to date across cloud and Windows environments.
+          </p>
+          <div class="tags">
+            <span class="tag">IAM</span>
+            <span class="tag">Active Directory</span>
+            <span class="tag">Rapid7</span>
+            <span class="tag">CrowdStrike</span>
+            <span class="tag">MFA</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="card-index">03 / AUTOMATION</span>
+          <h3>Less friction. More flow.</h3>
+          <p>
+            Using infrastructure as code, containers, and CI/CD to streamline
+            operations and improve deployment reliability.
+          </p>
+          <div class="tags">
+            <span class="tag">Terraform</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Kubernetes</span>
+            <span class="tag">Jenkins</span>
+            <span class="tag">Linux</span>
+          </div>
+        </article>
+      </div>
+
+      <p class="additional">
+        <strong>Also in my toolkit:</strong> Agile project management,
+        systems administration, network administration, and Level 3 support.
+      </p>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-title">
+      <div class="section-head">
+        <h2 id="experience-title">A foundation of experience.</h2>
+        <span class="section-number">02 / CAREER</span>
+      </div>
+
+      <div class="timeline">
+        <article class="job">
+          <div class="job-meta">
+            <div class="company">eScholar</div>
+            <div>Dec 2025 – Present</div>
+            <span class="current">Current role</span>
+          </div>
+          <div>
+            <h3>Cloud Infrastructure Engineer</h3>
+            <p>
+              Design, deploy, and manage secure, scalable AWS and Azure
+              environments. Use automation, CI/CD, and infrastructure as code
+              to improve reliability, alongside systems administration,
+              patching, monitoring, and cloud workload optimization.
+            </p>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="job-meta">
+            <div class="company">eScholar</div>
+            <div>Feb 2023 – Dec 2025</div>
+            <div>Remote</div>
+          </div>
+          <div>
+            <h3>AWS Hosting Administrator / DevOps Engineer</h3>
+            <p>
+              Administered AWS hosting environments, cloud IAM, and Windows
+              access management. Worked with Linux, Kubernetes, Docker,
+              Jenkins, Tomcat, and Maven to support DevOps operations.
+            </p>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="job-meta">
+            <div class="company">Dominion Systems Inc</div>
+            <div>Jan 2018 – Jan 2023</div>
+            <div>Canada</div>
+          </div>
+          <div>
+            <h3>AWS DevOps Administrator / Cloud Security Analyst</h3>
+            <p>
+              Worked across AWS DevOps administration and cloud security analysis.
+            </p>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="job-meta">
+            <div class="company">Access Home Health</div>
+            <div>Jan 2017 – Dec 2017</div>
+            <div>San Antonio, Texas</div>
+          </div>
+          <div>
+            <h3>System Administrator</h3>
+            <p>
+              Administered Windows servers, Active Directory, and Microsoft
+              365. Supported EHR systems and remote clinicians, managed access
+              and MFA, and maintained patching, backups, disaster recovery,
+              and audit readiness.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="education" aria-labelledby="education-title">
+      <div class="section-head">
+        <h2 id="education-title">Always building knowledge.</h2>
+        <span class="section-number">03 / EDUCATION</span>
+      </div>
+
+      <div class="learning">
+        <div>
+          <article class="education">
+            <h3>Master’s in Information Systems</h3>
+            <p>University of Phoenix</p>
+            <span class="dates">2025 – 2026</span>
+          </article>
+          <article class="education">
+            <h3>Postgraduate studies · Cybersecurity</h3>
+            <p>Texas McCombs School of Business</p>
+            <span class="dates">2022 – 2024</span>
+          </article>
+          <article class="education">
+            <h3>Postgraduate studies · Cybersecurity</h3>
+            <p>The University of Texas at Austin</p>
+            <span class="dates">2022 – 2024</span>
+          </article>
+          <article class="education">
+            <h3>Bachelor’s degree</h3>
+            <p>Mulungushi University</p>
+            <span class="dates">2014 – 2017</span>
+          </article>
+          <article class="education">
+            <h3>Certificate · Project Management</h3>
+            <p>Planning, monitoring &amp; evaluation · Makerere University</p>
+            <span class="dates">2013</span>
+          </article>
+        </div>
+
+        <div>
+          <h3 class="small-title">Certifications</h3>
+          <ul class="certifications">
+            <li>AWS Educate Getting Started with Networking</li>
+            <li>AWS Educate Getting Started with Cloud Ops</li>
+            <li>Software Testing Foundations: Testing throughout the SDLC</li>
+          </ul>
+          <div class="publication">
+            <h3 class="small-title">Publication</h3>
+            <p>Overcoming Brokenness</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="portfolio-section" aria-labelledby="portfolio-title">
+      <div class="section-head">
+        <h2 id="portfolio-title">More of my work.</h2>
+        <span class="section-number">04 / PORTFOLIO</span>
+      </div>
+      <div class="portfolio-links">
+        <a href="https://eportfolio.mygreatlearning.com/patrick-himwiita"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Great Learning portfolio (opens in a new tab)">
+          Great Learning portfolio <span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://d25c23fm40j7y.cloudfront.net"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Personal portfolio (opens in a new tab)">
+          Personal portfolio <span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://www.linkedin.com/in/patrick-h-3755a093"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="LinkedIn profile (opens in a new tab)">
+          LinkedIn profile <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="contact-panel">
+        <div>
+          <p class="eyebrow">Let’s connect</p>
+          <h2 id="contact-title">Good infrastructure.<br>Great conversations.</h2>
+        </div>
+        <div>
+          <p>
+            Let’s talk about cloud infrastructure, security, automation,
+            or the next challenge worth solving.
+          </p>
+          <a class="button" href="mailto:patrickmyers95@yahoo.com">
+            Say hello <span aria-hidden="true">↗</span>
+          </a>
+          <a class="email" href="mailto:patrickmyers95@yahoo.com">
+            patrickmyers95@yahoo.com
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© Patrick Himwiita</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+</body>
+</html>
+
+
+9:59 AM
