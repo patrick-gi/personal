@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HINOVAIQ | Beginner AI, Agents & Web Development</title>
+  <meta
+    name="description"
+    content="Express interest in a beginner class covering AI, agents, and web development."
+  >
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23163039'/%3E%3Ctext x='7' y='28' fill='%23c5f36b' font-size='24'%3EAI%3C/text%3E%3C/svg%3E"
+  >
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f5f7f8;
+      color: #163039;
+      font: 17px/1.6 system-ui, sans-serif;
+    }
+
+    header,
+    main,
+    footer {
+      max-width: 1160px;
+      margin: auto;
+      padding: 28px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #d6dfe2;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: -.03em;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 70px;
+      padding-top: 66px;
+      padding-bottom: 65px;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-weight: 700;
+      font-size: 14px;
+      color: #42616a;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 5.3vw, 4.8rem);
+      line-height: 1.06;
+      letter-spacing: -.065em;
+      margin: 22px 0 26px;
+    }
+
+    h1 span {
+      color: #337065;
+    }
+
+    p {
+      color: #49636b;
+    }
+
+    .intro {
+      font-size: 20px;
+      max-width: 540px;
+    }
+
+    .topics {
+      margin-top: 35px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .topic {
+      display: flex;
+      gap: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #d6dfe2;
+    }
+
+    .number {
+      font-size: 14px;
+      font-weight: 800;
+      color: #4c796a;
+      padding-top: 3px;
+    }
+
+    .topic p {
+      margin: 2px 0;
+      font-size: 16px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #d6dfe2;
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 20px 50px #17363e0a;
+      align-self: start;
+    }
+
+    h2 {
+      font-size: 28px;
+      letter-spacing: -.04em;
+      line-height: 1.2;
+      margin: 0 0 12px;
+    }
+
+    .card > p {
+      margin: 0 0 24px;
+    }
+
+    label {
+      display: block;
+      font-weight: 650;
+      font-size: 15px;
+      margin: 18px 0 7px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      border: 1px solid #aebfc4;
+      border-radius: 8px;
+      background: white;
+      font: inherit;
+      padding: 12px;
+      color: #163039;
+    }
+
+    input:focus,
+    select:focus,
+    button:focus-visible {
+      outline: 3px solid #76a640;
+      outline-offset: 3px;
+    }
+
+    .check {
+      display: flex;
+      gap: 10px;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    .check input {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 9px;
+      padding: 16px;
+      margin-top: 24px;
+      background: #163039;
+      color: #d4fb8e;
+      font: 700 17px system-ui;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .note {
+      font-size: 14px;
+      margin: 16px 0 0;
+      color: #5b7178;
+    }
+
+    #status {
+      font-size: 16px;
+      margin-top: 16px;
+      font-weight: 650;
+    }
+
+    footer {
+      font-size: 14px;
+      border-top: 1px solid #d6dfe2;
+      color: #526b73;
+    }
+
+    .trap {
+      position: absolute;
+      left: -10000px;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    @media (max-width: 800px) {
+      main {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding-top: 30px;
+      }
+
+      .card {
+        padding: 25px;
+      }
+
+      header {
+        gap: 15px;
+      }
+
+      h1 {
+        font-size: 3.3rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">HINOVAIQ</div>
+
+    <nav aria-label="Main navigation">
+      <a href="/workspace">Learner workspace</a>
+      <a href="/admin">Admin home</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <div class="eyebrow">Start with curiosity.</div>
+
+      <h1>
+        Understand AI.<br>
+        Explore agents.<br>
+        <span>Build for the web.</span>
+      </h1>
+
+      <p class="intro">
+        Interested in learning how AI works and what you can make with it?
+        Join the interest list for Beginner AI, Agents &amp; Web Development.
+      </p>
+
+      <div class="topics">
+        <div class="topic">
+          <span class="number">01</span>
+          <div>
+            <strong>AI basics</strong>
+            <p>Prompts, everyday uses, and checking AI answers.</p>
+          </div>
+        </div>
+
+        <div class="topic">
+          <span class="number">02</span>
+          <div>
+            <strong>AI agents</strong>
+            <p>How agents use tools and carry out steps in a task.</p>
+          </div>
+        </div>
+
+        <div class="topic">
+          <span class="number">03</span>
+          <div>
+            <strong>Web development</strong>
+            <p>Explore the building blocks of a simple website.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="signup-title">
+      <h2 id="signup-title">Be first to hear.</h2>
+
+      <p>
+        Get an email when class details are ready.
+        Dates, format, and pricing will be announced.
+      </p>
+
+      <form id="signup">
+        <label for="name">Your name</label>
+        <input
+          id="name"
+          name="name"
+          autocomplete="name"
+          maxlength="100"
+          required
+        >
+
+        <label for="email">Email address</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          maxlength="254"
+          required
+        >
+
+        <label for="experience">Your experience</label>
+        <select id="experience" name="experience">
+          <option>Just getting started</option>
+          <option>I've tried a few AI tools</option>
+          <option>I've built something before</option>
+        </select>
+
+        <div class="trap" aria-hidden="true">
+          <label for="website">Website</label>
+          <input
+            id="website"
+            name="website"
+            tabindex="-1"
+            autocomplete="off"
+          >
+        </div>
+
+        <label class="check">
+          <input name="consent" type="checkbox" required>
+          <span>
+            Email me updates about this class.
+            I can unsubscribe at any time.
+          </span>
+        </label>
+
+        <button type="submit">Join the interest list</button>
+
+        <div id="status" role="status" aria-live="polite"></div>
+
+        <p class="note">
+          This expresses interest; it does not reserve a seat
+          or require payment.
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    Your name, email, and experience are collected to manage class interest
+    and send class updates. Each class email includes an unsubscribe link.
+  </footer>
+
+  <script>
+    const form = document.querySelector("#signup");
+    const status = document.querySelector("#status");
+    const button = form.querySelector('button[type="submit"]');
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      button.disabled = true;
+      status.textContent = "Saving your interest…";
+
+      try {
+        if (location.protocol === "file:") {
+          throw new Error(
+            "This is a preview. Open the running signup page to join the list."
+          );
+        }
+
+        const data = Object.fromEntries(new FormData(form));
+        data.consent = form.elements.consent.checked;
+
+        const response = await fetch("/api/signup", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.error || "Please try again.");
+        }
+
+        status.textContent =
+          "Thanks! Your interest has been saved. " +
+          "We'll email you when class details are ready.";
+
+        form.reset();
+      } catch (error) {
+        status.textContent =
+          error.message ||
+          "We could not save your interest. Please try again.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    document.modelContext?.registerTool({
+      name: "prepare_class_interest",
+      description:
+        "Fill the visible class interest form for review. " +
+        "Does not submit or consent to email.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          name: { type: "string" },
+          email: { type: "string" }
+        },
+        required: ["name", "email"],
+        additionalProperties: false
+      },
+      execute: ({ name, email }) => {
+        if (typeof name !== "string" || typeof email !== "string") {
+          throw new Error("Name and email must be text.");
+        }
+
+        form.elements.name.value = name.slice(0, 100);
+        form.elements.email.value = email.slice(0, 254);
+        form.scrollIntoView({ behavior: "smooth" });
+
+        return { status: "prepared_for_review" };
+      }
+    });
+  </script>
+</body>
+</html>
