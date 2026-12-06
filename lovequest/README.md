@@ -42,7 +42,7 @@ Prompts live in `Tools/content/<game>.txt`, one item per line: `category|comfort
 ## Key decisions
 
 - **Bundle ID** `com.hinovaiq.lovequest` and product IDs `com.hinovaiq.lovequest.<suffix>` are placeholders until the real bundle ID is registered. Change them in `project.yml`, `LoveQuest.storekit` and `StoreProduct.defaultBundleIdentifier`. The app derives product IDs from `Bundle.main.bundleIdentifier` at runtime.
-- **Free tier:** 15 cards in each of 9 games, plus days 1 to 7 and 5 bonus activities of 30 Days of Love (147 free items in total).
+- **Free tier:** 20 cards in each of 9 games, plus days 1 to 10 and 5 bonus activities of 30 Days of Love (195 free items in total). Paid packs still hold 305 items.
 - **Store data is excluded from backups** because it can hold saved reflections. The trade-off is that progress does not move to a new phone. Revisit this if users ask for it.
 - **Swift 5 language mode** for the app target, to keep the first Xcode build low-risk. The core package already compiles with the Swift 6.1 compiler (in Swift 5 mode, tools version 5.10).
 

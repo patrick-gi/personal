@@ -97,7 +97,7 @@ final class GameSessionTests: XCTestCase {
             guardCount += 1
         }
         XCTAssertEqual(s.phase, .exhausted)
-        XCTAssertEqual(s.completedItemIDs.count, 15)
+        XCTAssertEqual(s.completedItemIDs.count, 20)
         XCTAssertFalse(s.send(.complete, at: t0))
         XCTAssertTrue(s.send(.reshuffle, at: t0))
         XCTAssertEqual(s.phase, .handoff(to: s.currentPlayer))

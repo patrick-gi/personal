@@ -82,7 +82,7 @@
       "durationMinutes": 4,
       "text": "Describe the outfit or look of mine that you find most attractive.",
       "instructions": "Take turns. Read the card aloud and answer or do it together only if you both agree. Skip anything, anytime.",
-      "entitlement": "free"
+      "entitlement": "core_library"
     },
     {
       "id": "rs-007",
@@ -138,7 +138,7 @@
       "durationMinutes": 3,
       "text": "Tell me one thing I did this month that made you smile.",
       "instructions": "Take turns. Read the card aloud and answer or do it together only if you both agree. Skip anything, anytime.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "rs-011",
@@ -165,7 +165,7 @@
       "durationMinutes": 3,
       "text": "Which of my habits secretly charms you?",
       "instructions": "Take turns. Read the card aloud and answer or do it together only if you both agree. Skip anything, anytime.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "rs-013",
@@ -193,7 +193,7 @@
       "durationMinutes": 3,
       "text": "How do you like to be greeted when one of us comes home?",
       "instructions": "Take turns. Read the card aloud and answer or do it together only if you both agree. Skip anything, anytime.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "rs-015",
@@ -345,7 +345,7 @@
       "durationMinutes": 4,
       "text": "Choose a nickname for each other that you have never used before and explain why it fits.",
       "instructions": "Take turns. Read the card aloud and answer or do it together only if you both agree. Skip anything, anytime.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "rs-026",
@@ -373,7 +373,7 @@
       "durationMinutes": 4,
       "text": "Describe your partner to them as if you were introducing them to a close friend for the first time.",
       "instructions": "Take turns. Read the card aloud and answer or do it together only if you both agree. Skip anything, anytime.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "rs-028",
@@ -387,7 +387,7 @@
       "durationMinutes": 5,
       "text": "Create a mini playlist of three songs that describe your relationship. Play one now.",
       "instructions": "Take turns. Read the card aloud and answer or do it together only if you both agree. Skip anything, anytime.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "rs-029",
@@ -868,7 +868,7 @@
       "durationMinutes": 4,
       "text": "What did you tell your friends or family about me after we first met?",
       "instructions": "Take turns recalling the memory. The listener can add their own version afterwards.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "fl-014",
@@ -896,7 +896,7 @@
       "durationMinutes": 3,
       "text": "What meal together stands out in your memory?",
       "instructions": "Take turns recalling the memory. The listener can add their own version afterwards.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "fl-016",
@@ -909,7 +909,7 @@
       "durationMinutes": 3,
       "text": "What holiday or celebration together felt the most special?",
       "instructions": "Take turns recalling the memory. The listener can add their own version afterwards.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "fl-017",
@@ -1171,7 +1171,7 @@
       "durationMinutes": 4,
       "text": "Act out a two-line scene from an early memory and let your partner guess which one.",
       "instructions": "Take turns recalling the memory. The listener can add their own version afterwards.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "fl-036",
@@ -1185,7 +1185,7 @@
       "durationMinutes": 5,
       "text": "Make a list together of five places that are meaningful to your story.",
       "instructions": "Take turns recalling the memory. The listener can add their own version afterwards.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "fl-037",
@@ -1591,7 +1591,7 @@
       "durationMinutes": 2,
       "text": "Which dessert would I never turn down?",
       "instructions": "The answerer privately writes their answer, then passes the device. The predictor writes a guess. Reveal together only when you both agree.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "kp-017",
@@ -1604,7 +1604,7 @@
       "durationMinutes": 3,
       "text": "What would my perfect birthday celebration include?",
       "instructions": "The answerer privately writes their answer, then passes the device. The predictor writes a guess. Reveal together only when you both agree.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "kp-018",
@@ -1617,7 +1617,7 @@
       "durationMinutes": 2,
       "text": "What app do I probably open most often?",
       "instructions": "The answerer privately writes their answer, then passes the device. The predictor writes a guess. Reveal together only when you both agree.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "kp-019",
@@ -1630,7 +1630,7 @@
       "durationMinutes": 2,
       "text": "Who is my favorite musician or band right now?",
       "instructions": "The answerer privately writes their answer, then passes the device. The predictor writes a guess. Reveal together only when you both agree.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "kp-020",
@@ -1644,7 +1644,7 @@
       "durationMinutes": 2,
       "text": "Would I rather cook dinner together or order takeout?",
       "instructions": "The answerer privately writes their answer, then passes the device. The predictor writes a guess. Reveal together only when you both agree.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "kp-021",
@@ -2171,7 +2171,7 @@
       "durationMinutes": 2,
       "text": "Have you ever rehearsed something sweet to say to me? What was it?",
       "instructions": "Choose truth or dare. Every dare needs both partners' consent. Skipping is always free.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "td-010",
@@ -2184,7 +2184,7 @@
       "durationMinutes": 3,
       "text": "What is one dream you have not shared with many people?",
       "instructions": "Choose truth or dare. Every dare needs both partners' consent. Skipping is always free.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "td-011",
@@ -2495,7 +2495,7 @@
       "durationMinutes": 2,
       "text": "Speak only in compliments for the next two turns.",
       "instructions": "Choose truth or dare. Every dare needs both partners' consent. Skipping is always free.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "td-034",
@@ -2509,7 +2509,7 @@
       "durationMinutes": 2,
       "text": "Send your partner a voice note telling them why you love them, while they watch.",
       "instructions": "Choose truth or dare. Every dare needs both partners' consent. Skipping is always free.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "td-035",
@@ -2522,7 +2522,7 @@
       "durationMinutes": 2,
       "text": "Describe your partner using only food comparisons.",
       "instructions": "Choose truth or dare. Every dare needs both partners' consent. Skipping is always free.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "td-036",
@@ -2916,7 +2916,7 @@
       "durationMinutes": 4,
       "text": "What is a boundary that helps you feel respected?",
       "instructions": "One speaks, one listens without interrupting or fixing. Sharing is optional. Swap roles each card.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "un-015",
@@ -2929,7 +2929,7 @@
       "durationMinutes": 4,
       "text": "What is a worry you would like to say out loud, even if it does not need solving?",
       "instructions": "One speaks, one listens without interrupting or fixing. Sharing is optional. Swap roles each card.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "un-016",
@@ -2970,7 +2970,7 @@
       "durationMinutes": 5,
       "text": "What is one thing you need from me that you find hard to ask for?",
       "instructions": "One speaks, one listens without interrupting or fixing. Sharing is optional. Swap roles each card.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "un-019",
@@ -2984,7 +2984,7 @@
       "durationMinutes": 5,
       "text": "When do you feel most loved by me, and when do you feel least seen?",
       "instructions": "One speaks, one listens without interrupting or fixing. Sharing is optional. Swap roles each card.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "un-020",
@@ -2997,7 +2997,7 @@
       "durationMinutes": 5,
       "text": "What does feeling safe in a relationship mean to you?",
       "instructions": "One speaks, one listens without interrupting or fixing. Sharing is optional. Swap roles each card.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "un-021",
@@ -3595,7 +3595,7 @@
       "durationMinutes": 3,
       "text": "Choose a recurring mini ritual, such as morning coffee together, to start this week.",
       "instructions": "Read the challenge together and choose how you want to act on it. Small and sincere is perfect.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "ll-015",
@@ -3609,7 +3609,7 @@
       "durationMinutes": 4,
       "text": "Pick an object in the room that reminds you of your partner and explain why.",
       "instructions": "Read the challenge together and choose how you want to act on it. Small and sincere is perfect.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "ll-016",
@@ -3623,7 +3623,7 @@
       "durationMinutes": 3,
       "text": "Offer your partner a hug that lasts at least twenty seconds.",
       "instructions": "Read the challenge together and choose how you want to act on it. Small and sincere is perfect.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "ll-017",
@@ -3636,7 +3636,7 @@
       "durationMinutes": 3,
       "text": "Describe your partner's best quality in a single sentence.",
       "instructions": "Read the challenge together and choose how you want to act on it. Small and sincere is perfect.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "ll-018",
@@ -3649,7 +3649,7 @@
       "durationMinutes": 3,
       "text": "Prepare your partner's favorite drink or snack the next time they are tired.",
       "instructions": "Read the challenge together and choose how you want to act on it. Small and sincere is perfect.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "ll-019",
@@ -4289,7 +4289,7 @@
       "durationMinutes": 30,
       "text": "Take turns reading poems or short passages aloud to each other.",
       "instructions": "Spin for an idea. If it doesn't feel right, spin again. Adapt it however you like.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "dn-016",
@@ -4302,7 +4302,7 @@
       "durationMinutes": 45,
       "text": "Make a vision board for your next year together using magazines or paper.",
       "instructions": "Spin for an idea. If it doesn't feel right, spin again. Adapt it however you like.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "dn-017",
@@ -4316,7 +4316,7 @@
       "durationMinutes": 60,
       "text": "Have a candlelit dinner at home, dressed up as if you were going out.",
       "instructions": "Spin for an idea. If it doesn't feel right, spin again. Adapt it however you like.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "dn-018",
@@ -4330,7 +4330,7 @@
       "durationMinutes": 45,
       "text": "Make homemade pizza and decorate each other's half.",
       "instructions": "Spin for an idea. If it doesn't feel right, spin again. Adapt it however you like.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "dn-019",
@@ -4383,7 +4383,7 @@
       "durationMinutes": 45,
       "text": "Take a photo walk and each capture five things that remind you of the other.",
       "instructions": "Spin for an idea. If it doesn't feel right, spin again. Adapt it however you like.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "dn-023",
@@ -4984,7 +4984,7 @@
       "durationMinutes": 4,
       "text": "If we could design one room together with no limits, what would it be?",
       "instructions": "Talk it through together. There is no right answer; aim for a choice you both feel good about.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "bf-017",
@@ -4997,7 +4997,7 @@
       "durationMinutes": 4,
       "text": "What adventure feels a little scary but exciting to do together someday?",
       "instructions": "Talk it through together. There is no right answer; aim for a choice you both feel good about.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "bf-018",
@@ -5011,7 +5011,7 @@
       "durationMinutes": 4,
       "text": "How can we make our mornings or evenings feel more connected?",
       "instructions": "Talk it through together. There is no right answer; aim for a choice you both feel good about.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "bf-019",
@@ -5024,7 +5024,7 @@
       "durationMinutes": 4,
       "text": "What is a healthy habit we could encourage in each other?",
       "instructions": "Talk it through together. There is no right answer; aim for a choice you both feel good about.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "bf-020",
@@ -5037,7 +5037,7 @@
       "durationMinutes": 4,
       "text": "What would make next year our best year together so far?",
       "instructions": "Talk it through together. There is no right answer; aim for a choice you both feel good about.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "bf-021",
@@ -5585,7 +5585,7 @@
       "durationMinutes": 5,
       "text": "One partner wants to talk right away after a disagreement; the other needs time. How could they meet in the middle?",
       "instructions": "Discuss the scenario from both perspectives. Scenarios are fictional; focus on understanding, not winning.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "ws-011",
@@ -5679,7 +5679,7 @@
       "durationMinutes": 5,
       "text": "Imagine your partner is having a great day. What made it great, from their perspective?",
       "instructions": "Discuss the scenario from both perspectives. Scenarios are fictional; focus on understanding, not winning.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "ws-018",
@@ -5692,7 +5692,7 @@
       "durationMinutes": 5,
       "text": "Describe how your partner might feel walking into a room full of strangers.",
       "instructions": "Discuss the scenario from both perspectives. Scenarios are fictional; focus on understanding, not winning.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "ws-019",
@@ -5706,7 +5706,7 @@
       "durationMinutes": 5,
       "text": "A couple both feel too busy to see each other. What could each partner try first?",
       "instructions": "Discuss the scenario from both perspectives. Scenarios are fictional; focus on understanding, not winning.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "ws-020",
@@ -5733,7 +5733,7 @@
       "durationMinutes": 5,
       "text": "Imagine you are your partner after an argument with you. What would you need to hear?",
       "instructions": "Discuss the scenario from both perspectives. Scenarios are fictional; focus on understanding, not winning.",
-      "entitlement": "core_library"
+      "entitlement": "free"
     },
     {
       "id": "ws-022",
@@ -6238,7 +6238,7 @@
       "durationMinutes": 10,
       "text": "Day 8: Each share a high point and a low point from the past week.",
       "instructions": "Complete the activity whenever it suits you. Missing a day is fine; pick up where you left off.",
-      "entitlement": "thirty_days",
+      "entitlement": "free",
       "dayNumber": 8
     },
     {
@@ -6252,7 +6252,7 @@
       "durationMinutes": 10,
       "text": "Day 9: Play a quick game together, any game you both enjoy.",
       "instructions": "Complete the activity whenever it suits you. Missing a day is fine; pick up where you left off.",
-      "entitlement": "thirty_days",
+      "entitlement": "free",
       "dayNumber": 9
     },
     {
@@ -6266,7 +6266,7 @@
       "durationMinutes": 5,
       "text": "Day 10: Send your partner a message in the middle of the day saying why you love them.",
       "instructions": "Complete the activity whenever it suits you. Missing a day is fine; pick up where you left off.",
-      "entitlement": "thirty_days",
+      "entitlement": "free",
       "dayNumber": 10
     },
     {

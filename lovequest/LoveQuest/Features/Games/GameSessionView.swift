@@ -37,11 +37,24 @@ struct GameSessionView: View {
                 let vm = GameSessionViewModel(session: initialSession, app: app)
                 model = vm
                 if case .ready = vm.phase { vm.send(.begin) }
+                if !vm.isPaused { app.feedback.startAmbient() }
             }
         }
         .onChange(of: scenePhase) { _, newPhase in
-            if newPhase != .active { model?.handleBackground() }
+            if newPhase != .active {
+                model?.handleBackground()
+                app.feedback.stopAmbient()
+            } else if model?.isPaused == false, model?.summary == nil {
+                app.feedback.startAmbient()
+            }
         }
+        .onChange(of: model?.isPaused) { _, paused in
+            if paused == true || model?.summary != nil { app.feedback.stopAmbient() } else { app.feedback.startAmbient() }
+        }
+        .onChange(of: model?.summary != nil) { _, finished in
+            if finished { app.feedback.stopAmbient() }
+        }
+        .onDisappear { app.feedback.stopAmbient() }
         .overlay {
             // Hide private answers in the app switcher and when the app is inactive.
             if scenePhase != .active, model?.showsPrivateContent == true {
@@ -137,6 +150,8 @@ private struct PhaseView: View {
         case .card(_, let player):
             if let item = model.currentItem {
                 PromptCardView(item: item, playerName: player.map(model.name), mechanic: model.definition.mechanic,
+                               isFavorite: app.isFavorite(item), onToggleFavorite: { app.toggleFavorite(item) },
+                               onSwipeThreshold: { app.feedback.selection() },
                                onComplete: { model.send(.complete) }, onSkip: { model.send(.skip) })
                     .modifier(CardEntrance(id: item.id))
             }
@@ -208,15 +223,78 @@ struct HandoffView: View {
     }
 }
 
+/// A prompt card that flips in, can be swiped (right = done, left = skip) and hearted.
+/// Buttons stay available for VoiceOver, Switch Control and anyone who prefers tapping.
 struct PromptCardView: View {
     let item: ContentItem
     let playerName: String?
     let mechanic: GameMechanic
+    let isFavorite: Bool
+    let onToggleFavorite: () -> Void
+    let onSwipeThreshold: () -> Void
     let onComplete: () -> Void
     let onSkip: () -> Void
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var flip: Double = 90
+    @State private var drag: CGSize = .zero
+    @State private var pastThreshold = false
+    private let threshold: CGFloat = 110
+
     var body: some View {
         VStack(spacing: 20) {
+            card
+                .rotation3DEffect(.degrees(reduceMotion ? 0 : flip), axis: (x: 0, y: 1, z: 0), perspective: 0.6)
+                .opacity(reduceMotion ? (flip == 90 ? 0 : 1) : 1)
+                .offset(x: drag.width, y: reduceMotion ? 0 : drag.height * 0.15)
+                .rotationEffect(.degrees(reduceMotion ? 0 : Double(drag.width / 22)))
+                .gesture(swipe)
+                .onAppear {
+                    withAnimation(reduceMotion ? .easeOut(duration: 0.2) : .spring(response: 0.55, dampingFraction: 0.78)) { flip = 0 }
+                }
+                .accessibilityAction(named: "Done") { onComplete() }
+                .accessibilityAction(named: "Skip") { onSkip() }
+                .accessibilityAction(named: isFavorite ? "Remove from favorites" : "Save to favorites") { onToggleFavorite() }
+
+            Button(mechanic == .daily ? "We did it" : "Next", action: onComplete)
+                .buttonStyle(.lqPrimary)
+                .accessibilityIdentifier("nextCard")
+            Button("Skip, no problem", action: onSkip)
+                .buttonStyle(.lqSecondary)
+                .accessibilityIdentifier("skipCard")
+            Text("Tip: swipe right when you've done it, left to skip.")
+                .font(.caption)
+                .foregroundStyle(Theme.secondaryText)
+                .accessibilityHidden(true)
+        }
+    }
+
+    private var swipe: some Gesture {
+        DragGesture(minimumDistance: 12)
+            .onChanged { value in
+                drag = value.translation
+                let past = abs(value.translation.width) > threshold
+                if past != pastThreshold {
+                    pastThreshold = past
+                    if past { onSwipeThreshold() }
+                }
+            }
+            .onEnded { value in
+                let width = value.translation.width
+                pastThreshold = false
+                guard abs(width) > threshold else {
+                    withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) { drag = .zero }
+                    return
+                }
+                let exit: CGFloat = width > 0 ? 600 : -600
+                withAnimation(.easeIn(duration: reduceMotion ? 0.1 : 0.22)) { drag = CGSize(width: exit, height: 0) }
+                DispatchQueue.main.asyncAfter(deadline: .now() + (reduceMotion ? 0.1 : 0.22)) {
+                    if width > 0 { onComplete() } else { onSkip() }
+                }
+            }
+    }
+
+    private var card: some View {
             VStack(alignment: .leading, spacing: 16) {
                 HStack {
                     if let playerName {
@@ -226,6 +304,15 @@ struct PromptCardView: View {
                     }
                     Spacer()
                     ComfortBadge(level: item.comfortLevel)
+                    Button(action: onToggleFavorite) {
+                        Image(systemName: isFavorite ? "heart.fill" : "heart")
+                            .font(.title3)
+                            .foregroundStyle(Theme.accent)
+                            .frame(width: Theme.minimumTapTarget, height: Theme.minimumTapTarget)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(isFavorite ? "Remove from favorites" : "Save to favorites")
+                    .accessibilityIdentifier("favoriteToggle")
                 }
                 if mechanic == .truthOrDare {
                     Text(item.category.capitalized)
@@ -246,14 +333,6 @@ struct PromptCardView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .lqCard()
-
-            Button(mechanic == .daily ? "We did it" : "Next", action: onComplete)
-                .buttonStyle(.lqPrimary)
-                .accessibilityIdentifier("nextCard")
-            Button("Skip, no problem", action: onSkip)
-                .buttonStyle(.lqSecondary)
-                .accessibilityIdentifier("skipCard")
-        }
     }
 }
 

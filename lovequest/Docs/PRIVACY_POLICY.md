@@ -10,7 +10,7 @@ The app stores the following **only on your device**:
 
 - your optional relationship goals, nicknames and settings;
 - your progress (which cards and daily activities you've completed, and session lengths);
-- reflections you choose to save;
+- prompts you mark as favorites, and reflections you choose to save;
 - a paused session, so you can continue later.
 
 This data is protected by iOS data protection and excluded from iCloud and computer backups. We have no servers and cannot access it.

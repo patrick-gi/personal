@@ -12,6 +12,7 @@ final class UserProfile {
     var defaultComfortRaw: String = ComfortLevel.gentle.rawValue
     var defaultDurationMinutes: Int = 10
     var soundEnabled: Bool = false   // No autoplay audio by default.
+    var ambientMusicEnabled: Bool = false   // Opt-in only; plays during sessions once turned on.
     var hapticsEnabled: Bool = true
     var remindersEnabled: Bool = false
     var reminderHour: Int = 19
@@ -79,6 +80,18 @@ final class ThirtyDayEntry {
     }
 }
 
+/// A prompt the couple hearted. Stores the content ID only.
+@Model
+final class FavoritePrompt {
+    @Attribute(.unique) var itemID: String = ""
+    var savedAt: Date = Date()
+
+    init(itemID: String, savedAt: Date = Date()) {
+        self.itemID = itemID
+        self.savedAt = savedAt
+    }
+}
+
 /// The interrupted session, if any. Holds an encoded `SessionSnapshot` (no private answers).
 @Model
 final class ActiveSessionRecord {
@@ -94,5 +107,6 @@ final class ActiveSessionRecord {
 enum PersistenceSchema {
     static let models: [any PersistentModel.Type] = [
         UserProfile.self, SessionRecord.self, SavedReflection.self, ThirtyDayEntry.self, ActiveSessionRecord.self,
+        FavoritePrompt.self,
     ]
 }

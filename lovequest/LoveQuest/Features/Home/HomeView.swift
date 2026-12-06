@@ -30,6 +30,8 @@ struct HomeView: View {
 
                 DailyChallengeCard()
 
+                FavoritesPreview()
+
                 Text("Game library")
                     .font(.sectionTitle)
                     .foregroundStyle(Theme.primaryText)
@@ -66,8 +68,9 @@ struct HomeView: View {
             Text(greeting)
                 .font(.displayTitle)
                 .foregroundStyle(Theme.primaryText)
-            Text("Rediscover the love that brought you together.")
+            Text(app.lastPlayedNote ?? "Rediscover the love that brought you together.")
                 .foregroundStyle(Theme.secondaryText)
+                .accessibilityIdentifier("lastPlayed")
         }
         .accessibilityElement(children: .combine)
     }
@@ -81,6 +84,35 @@ struct HomeView: View {
 
     private func unlockedCount(_ game: GameID) -> Int {
         app.library.items(for: game).filter(app.policy.isUnlocked).count
+    }
+}
+
+/// Up to three hearted prompts, so a favorite is one glance away. The full list lives in Journey.
+private struct FavoritesPreview: View {
+    @Environment(AppModel.self) private var app
+
+    var body: some View {
+        let favorites = app.favorites
+        if !favorites.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                Label("Your favorites", systemImage: "heart.fill")
+                    .font(.headline)
+                    .foregroundStyle(Theme.highlight)
+                ForEach(favorites.prefix(3)) { item in
+                    Text(item.text)
+                        .foregroundStyle(Theme.primaryText)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if favorites.count > 3 {
+                    Text("\(favorites.count - 3) more in Journey")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.secondaryText)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .lqCard()
+            .accessibilityElement(children: .combine)
+        }
     }
 }
 

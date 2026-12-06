@@ -45,7 +45,7 @@ final class ContentTests: XCTestCase {
     func testEveryGameHasMeaningfulFreeSample() {
         for game in GameID.allCases {
             let free = library.items(for: game).filter { $0.entitlement == .free }
-            XCTAssertGreaterThanOrEqual(free.count, 10, game.rawValue)
+            XCTAssertGreaterThanOrEqual(free.count, 15, game.rawValue)
         }
         let freeTruths = library.items(for: .truthOrDare).filter { $0.entitlement == .free && $0.category == "truth" }
         let freeDares = library.items(for: .truthOrDare).filter { $0.entitlement == .free && $0.category == "dare" }

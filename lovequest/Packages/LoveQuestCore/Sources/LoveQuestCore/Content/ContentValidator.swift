@@ -5,7 +5,7 @@ public enum ContentValidator {
     public static let minimumTotalItems = 500
     public static let minimumItemsPerGame = 50
     public static let requiredDailyActivities = 30
-    public static let minimumFreeItemsPerGame = 10
+    public static let minimumFreeItemsPerGame = 15
 
     /// Words that would make content coercive, shaming or diagnostic. Matched case-insensitively on word boundaries.
     public static let disallowedTerms = [

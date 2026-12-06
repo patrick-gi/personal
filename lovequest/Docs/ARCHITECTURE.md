@@ -60,8 +60,9 @@ SwiftData, local only (`cloudKitDatabase: .none`). The store sits in `Applicatio
 | `SavedReflection` | explicitly saved reflections |
 | `ThirtyDayEntry` | completed days |
 | `ActiveSessionRecord` | encoded `SessionSnapshot` for state restoration |
+| `FavoritePrompt` | hearted content IDs (shown on Home and in Journey) |
 
-The app pauses and saves the session whenever the scene leaves `.active`, so a terminated session reappears as **Continue where you left off**. "Erase local data" deletes all five models and cancels reminders.
+The app pauses and saves the session whenever the scene leaves `.active`, so a terminated session reappears as **Continue where you left off**. "Erase local data" deletes all six models and cancels reminders.
 
 ## Purchases (StoreKit 2)
 
@@ -78,7 +79,12 @@ The app pauses and saves the session whenever the scene leaves `.active`, so a t
 
 The cache is a JSON `EntitlementSnapshot` in the **Keychain** (`AfterFirstUnlockThisDeviceOnly`). It is written only from verified StoreKit results and overridden whenever the device is online, so a hand-edited preference can never unlock content by itself. It survives "Erase local data" on purpose, because purchases belong to the Apple Account.
 
-**Entitlement map:** `core_library` → base content of all games · `romance_pack` → 30 cards · `reconnect_pack` → 40 cards · `thirty_days` → days 8 to 30 and 15 bonus activities · `lifetime` → everything. Overlap notices appear before any purchase that duplicates owned content, and fully covered products show "Included" with no buy button.
+**Entitlement map:** `core_library` → base content of all games · `romance_pack` → 30 cards · `reconnect_pack` → 40 cards · `thirty_days` → days 11 to 30 and 15 bonus activities · `lifetime` → everything. Overlap notices appear before any purchase that duplicates owned content, and fully covered products show "Included" with no buy button.
+
+## Feel
+
+- Prompt cards flip in (3D rotation with a spring) and can be swiped: right = done, left = skip, with a light haptic tick when the swipe passes the threshold. With Reduce Motion on, cards fade instead of flipping and swipes don't rotate. The buttons and VoiceOver actions (Done, Skip, Save to favorites) do the same things.
+- Sound effects and the ambient music are both **off by default**. The ambient track (`ambient.wav`) is an original 24-second loop synthesized by `Tools/generate_audio.py`, so there is no licensing question. Once turned on in Settings it fades in during a game session, fades out on pause, summary and background, and respects the silent switch (`.ambient` audio session).
 
 ## Accessibility
 

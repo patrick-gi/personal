@@ -36,7 +36,7 @@ GAMES = {
     "walk_in_my_shoes": ("ws", "Discuss the scenario from both perspectives. Scenarios are fictional; focus on understanding, not winning.", "reconnect_pack"),
     "thirty_days": ("td30", "Complete the activity whenever it suits you. Missing a day is fine; pick up where you left off.", None),
 }
-FREE_PER_GAME = 15
+FREE_PER_GAME = 20
 EXPANSION_PER_GAME = 10
 
 
@@ -84,7 +84,7 @@ def build():
         if game_id == "thirty_days":
             day_rows = [i for i, r in enumerate(rows) if r[0] == "day"]
             bonus_rows = [i for i, r in enumerate(rows) if r[0] == "bonus"]
-            free = set(day_rows[:7]) | set(bonus_rows[:5])
+            free = set(day_rows[:10]) | set(bonus_rows[:5])
         else:
             free = free_indices(rows)
         expansion_idx = set(range(len(rows) - EXPANSION_PER_GAME, len(rows))) if expansion else set()

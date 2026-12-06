@@ -29,6 +29,7 @@ final class LoveQuestUITests: XCTestCase {
         app.buttons["startGame"].tap()
         app.buttons["confirmHandoff"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["promptText"].waitForExistence(timeout: 3))
+        app.buttons["favoriteToggle"].tap()
         app.buttons["nextCard"].tap()
         app.buttons["confirmHandoff"].tap()
         app.buttons["skipCard"].tap()
