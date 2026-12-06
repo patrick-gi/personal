@@ -24,6 +24,14 @@ final class LocalStoreTests: XCTestCase {
         XCTAssertEqual(app.profile.goals, [.fun, .romance])
     }
 
+    func testStageIsOptionalAndSaved() {
+        XCTAssertNil(app.profile.stage, "nobody is put in a stage by default")
+        app.completeOnboarding(goals: [], stage: .gettingCloser)
+        XCTAssertEqual(app.profile.stage, .gettingCloser)
+        app.updateProfile { $0.stage = nil }
+        XCTAssertNil(app.profile.stage)
+    }
+
     func testSoundIsOffByDefault() {
         XCTAssertFalse(app.profile.soundEnabled)
         XCTAssertFalse(app.feedback.soundEnabled)

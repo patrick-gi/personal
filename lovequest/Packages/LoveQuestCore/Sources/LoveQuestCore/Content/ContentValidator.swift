@@ -11,6 +11,7 @@ public enum ContentValidator {
     public static let disallowedTerms = [
         "you must", "you have to", "prove you love", "if you really loved", "toxic", "narcissist",
         "diagnose", "disorder", "loser", "pathetic", "punish", "penalty", "score", "loyalty test",
+        "make them fall", "make someone fall", "seduce", "manipulate", "trick them", "win them over",
     ]
 
     public struct Issue: Equatable, CustomStringConvertible {
@@ -75,6 +76,23 @@ public enum ContentValidator {
             if game != .thirtyDays && !gameItems.contains(where: { $0.entitlement == .free && $0.comfortLevel == .gentle }) {
                 issues.append(Issue(itemID: nil, message: "\(game.rawValue) has no free gentle items"))
             }
+        }
+
+        for game in GameID.allCases where game != .thirtyDays {
+            let forNewCouples = library.items(for: game).filter { RelationshipStage.gettingCloser.allows($0.stage) }
+            if forNewCouples.count < 30 {
+                issues.append(Issue(itemID: nil, message: "\(game.rawValue) has only \(forNewCouples.count) cards for couples getting closer"))
+            }
+            if forNewCouples.filter({ $0.entitlement == .free }).count < 15 {
+                issues.append(Issue(itemID: nil, message: "\(game.rawValue) has too few free cards for couples getting closer"))
+            }
+        }
+        let rounds = Set(library.items(for: .gettingCloser).map(\.category))
+        if rounds != ["round1", "round2", "round3"] {
+            issues.append(Issue(itemID: nil, message: "Getting Closer must use categories round1, round2 and round3"))
+        }
+        if library.items(for: .gettingCloser).contains(where: { $0.stage == .established }) {
+            issues.append(Issue(itemID: nil, message: "Getting Closer cannot hold cards that assume shared history"))
         }
 
         let days = library.dailyActivities.compactMap(\.dayNumber)

@@ -11,9 +11,13 @@ public struct DeckFilter: Codable, Equatable, Sendable {
     public var maxDurationMinutes: Int?
     /// Restrict to explicit item IDs (empty = no restriction). Used by 30 Days of Love.
     public var itemIDs: [String]
+    /// Where the couple is together. nil = show every card. 30 Days of Love ignores it (fixed daily set).
+    public var stage: RelationshipStage?
 
     public init(maxComfort: ComfortLevel = .warm, preferredGoals: Set<RelationshipGoal> = [],
-                categories: Set<String> = [], maxDurationMinutes: Int? = nil, itemIDs: [String] = []) {
+                categories: Set<String> = [], maxDurationMinutes: Int? = nil, itemIDs: [String] = [],
+                stage: RelationshipStage? = nil) {
+        self.stage = stage
         self.maxComfort = maxComfort
         self.preferredGoals = preferredGoals
         self.categories = categories
@@ -26,6 +30,7 @@ public struct DeckFilter: Codable, Equatable, Sendable {
         if !categories.isEmpty && !categories.contains(item.category) { return false }
         if let max = maxDurationMinutes, item.durationMinutes > max { return false }
         if !itemIDs.isEmpty && !itemIDs.contains(item.id) { return false }
+        if let stage, item.gameId != .thirtyDays, !stage.allows(item.stage) { return false }
         return true
     }
 }
@@ -46,6 +51,12 @@ public struct PromptDeck: Codable, Equatable, Sendable {
             // Explicit order (e.g. a chosen day) is respected.
             let order = filter.itemIDs.filter { id in candidates.contains { $0.id == id } }
             return PromptDeck(remaining: order)
+        }
+        if GameCatalog.definition(for: game).dealsInRounds {
+            // Gradually deeper: every round-1 card before round 2, and so on. Shuffled within a round.
+            let rounds = Dictionary(grouping: candidates, by: \.category)
+            let ids = rounds.keys.sorted().flatMap { rounds[$0, default: []].map(\.id).shuffled(using: &rng) }
+            return PromptDeck(remaining: ids)
         }
         let preferred = candidates.filter { !filter.preferredGoals.isDisjoint(with: $0.goals) }
         let others = candidates.filter { filter.preferredGoals.isDisjoint(with: $0.goals) }

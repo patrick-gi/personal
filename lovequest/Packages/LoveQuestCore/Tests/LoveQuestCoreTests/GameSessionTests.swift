@@ -97,7 +97,7 @@ final class GameSessionTests: XCTestCase {
             guardCount += 1
         }
         XCTAssertEqual(s.phase, .exhausted)
-        XCTAssertEqual(s.completedItemIDs.count, 20)
+        XCTAssertEqual(s.completedItemIDs.count, 25)
         XCTAssertFalse(s.send(.complete, at: t0))
         XCTAssertTrue(s.send(.reshuffle, at: t0))
         XCTAssertEqual(s.phase, .handoff(to: s.currentPlayer))
@@ -227,6 +227,31 @@ final class GameSessionTests: XCTestCase {
         XCTAssertTrue(s.send(.confirmHandoff, at: t0.addingTimeInterval(900)), "play continues after time is up")
         s.send(.end, at: t0.addingTimeInterval(900))
         XCTAssertEqual(s.summary(at: t0.addingTimeInterval(900)).durationSeconds, 360)
+    }
+
+    func testStageFiltersCards() {
+        let new = session(.fallInLoveAgain, policy: EntitlementPolicy(ownedProducts: [.lifetime]),
+                          filter: DeckFilter(maxComfort: .bold, stage: .gettingCloser))
+        XCTAssertFalse(new.deck.remaining.contains { library.item(id: $0)?.stage == .established })
+        let est = session(.fallInLoveAgain, policy: EntitlementPolicy(ownedProducts: [.lifetime]),
+                          filter: DeckFilter(maxComfort: .bold, stage: .inLove))
+        XCTAssertFalse(est.deck.remaining.contains { library.item(id: $0)?.stage == .new })
+        let all = session(.fallInLoveAgain, policy: EntitlementPolicy(ownedProducts: [.lifetime]))
+        XCTAssertEqual(all.deck.count, 60)
+    }
+
+    func testGettingCloserDealsRoundsInOrder() {
+        let s = session(.gettingCloser, policy: EntitlementPolicy(ownedProducts: [.lifetime]))
+        let rounds = s.deck.remaining.compactMap { library.item(id: $0)?.category }
+        XCTAssertEqual(rounds, rounds.sorted(), "every round-1 card comes before round 2, and so on")
+        XCTAssertEqual(rounds.count, 50)
+    }
+
+    func testThirtyDaysIgnoresStage() {
+        let day4 = library.dailyActivities[3]
+        var s = session(.thirtyDays, filter: DeckFilter(maxComfort: .bold, itemIDs: [day4.id], stage: .gettingCloser))
+        s.send(.begin, at: t0)
+        XCTAssertEqual(s.currentItem, day4)
     }
 
     func testNicknameFallbacks() {

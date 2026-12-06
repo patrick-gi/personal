@@ -33,7 +33,7 @@ final class ContentTests: XCTestCase {
 
     func testCatalogCoversEveryGame() {
         XCTAssertEqual(Set(GameCatalog.all.map(\.id)), Set(GameID.allCases))
-        XCTAssertEqual(GameCatalog.all.count, 10)
+        XCTAssertEqual(GameCatalog.all.count, 11)
     }
 
     func testIDsAreStableFormat() {
@@ -83,12 +83,37 @@ final class ContentTests: XCTestCase {
     func testFeaturedGameRotatesAndSkipsThirtyDays() {
         var seen = Set<GameID>()
         var date = Date(timeIntervalSince1970: 1_700_000_000)
-        for _ in 0..<9 {
+        for _ in 0..<10 {
             seen.insert(library.featuredGame(on: date))
             date.addTimeInterval(86_400)
         }
-        XCTAssertEqual(seen.count, 9)
+        XCTAssertEqual(seen.count, 10)
         XCTAssertFalse(seen.contains(.thirtyDays))
+    }
+
+    func testFeaturedGameFollowsStage() {
+        var date = Date(timeIntervalSince1970: 1_700_000_000)
+        for _ in 0..<14 {
+            XCTAssertTrue(GameCatalog.featuredRotation(for: .gettingCloser).contains(library.featuredGame(on: date, stage: .gettingCloser)))
+            XCTAssertNotEqual(library.featuredGame(on: date, stage: .inLove), .gettingCloser)
+            date.addTimeInterval(86_400)
+        }
+    }
+
+    func testStageTagsAndNewCoupleContent() {
+        XCTAssertGreaterThanOrEqual(library.items.filter { $0.stage == .new }.count, 100)
+        XCTAssertGreaterThan(library.items.filter { $0.stage == .established }.count, 20)
+        // Cards that assume a long shared history are tagged so they never reach couples getting closer.
+        let firstHome = library.items.first { $0.text.contains("first home") }
+        XCTAssertEqual(firstHome?.stage, .established)
+        XCTAssertTrue(RelationshipStage.gettingCloser.allows(.any))
+        XCTAssertFalse(RelationshipStage.gettingCloser.allows(.established))
+        XCTAssertFalse(RelationshipStage.inLove.allows(.new))
+    }
+
+    func testDecodesItemsWithoutStageAsAny() throws {
+        let json = #"{"schemaVersion":1,"items":[{"id":"x-001","gameId":"reignite_spark","category":"c","comfortLevel":"gentle","goals":["fun"],"durationMinutes":3,"text":"A sample card text.","instructions":"i","entitlement":"free"}]}"#
+        XCTAssertEqual(try ContentLibrary.decode(Data(json.utf8)).items.first?.stage, .any)
     }
 }
 

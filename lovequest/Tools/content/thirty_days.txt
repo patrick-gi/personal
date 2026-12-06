@@ -1,50 +1,60 @@
-day|gentle|rc,co|5|Day 1: Share three things you appreciate about each other.
-day|gentle|qt|10|Day 2: Spend ten minutes together with both phones in another room.
-day|gentle|ro|5|Day 3: Leave a short love note where your partner will find it.
-day|gentle|rc,fu|10|Day 4: Look at a photo from your early days and tell the story behind it.
-day|gentle|co|10|Day 5: Ask each other, "What is one thing I can do to make your week easier?"
-day|gentle|qt,fu|15|Day 6: Cook or prepare a snack together, sharing the tasks.
-day|gentle|ro,in|5|Day 7: Give each other a hug that lasts at least twenty seconds.
-day|gentle|co|10|Day 8: Each share a high point and a low point from the past week.
-day|gentle|fu|10|Day 9: Play a quick game together, any game you both enjoy.
-day|gentle|ro|5|Day 10: Send your partner a message in the middle of the day saying why you love them.
-day|gentle|qt|15|Day 11: Take a short walk together and notice three beautiful things.
-day|gentle|co,rc|10|Day 12: Share one dream you have for the next year.
-day|gentle|ro,fu|10|Day 13: Make a playlist of five songs that remind you of each other.
-day|gentle|qt,rc|10|Day 14: Revisit your favorite memory from the last two weeks of this challenge.
-day|gentle|co|10|Day 15: Ask, "When do you feel most loved by me?" and listen without interrupting.
-day|gentle|fu,qt|15|Day 16: Try something new together, even something small, like a new recipe or route.
-day|gentle|ro|5|Day 17: Compliment something about your partner's character, not their appearance.
-day|gentle|qt|15|Day 18: Read, stretch or relax side by side for fifteen minutes.
-day|gentle|co,rc|10|Day 19: Share one thing you have learned about your partner during this challenge.
-day|gentle|ro,in|10|Day 20: Slow dance to a song you both love.
-day|gentle|co|10|Day 21: Talk about a family tradition you would like to keep or create.
-day|gentle|fu|10|Day 22: Each make the other laugh at least once today, then share how you did it.
-day|gentle|ro,qt|15|Day 23: Plan a date for next week, choosing every detail together.
-day|gentle|co,rc|10|Day 24: Write down one way your partner has supported you and read it to them.
-day|gentle|qt|10|Day 25: Have a meal together without screens and ask each other a new question.
-day|gentle|ro|10|Day 26: Recreate a small moment from your first months together.
-day|gentle|co|10|Day 27: Talk about one goal each and how the other can cheer them on.
-day|gentle|in,ro|10|Day 28: Hold hands and share one hope for your relationship.
-day|gentle|rc|10|Day 29: List together ten things you love about your life as a couple.
-day|gentle|rc,ro|15|Day 30: Celebrate finishing the challenge. Share your favorite day and one habit you want to keep.
-bonus|gentle|ro|5|Anytime: Make your partner's favorite drink and bring it to them with a smile.
-bonus|gentle|co|5|Anytime: Ask your partner what made them smile today.
-bonus|gentle|qt|10|Anytime: Watch the sunset or sunrise together, even from a window.
-bonus|gentle|fu|10|Anytime: Have a two-minute dance party in your kitchen.
-bonus|gentle|ro|5|Anytime: Tell your partner one thing you admired about them this week.
-bonus|gentle|rc|10|Anytime: Write down a favorite memory together and keep it in a jar.
-bonus|gentle|co|10|Anytime: Share one thing you are looking forward to tomorrow.
-bonus|gentle|qt|15|Anytime: Do a small household task together while chatting.
-bonus|gentle|ro,in|5|Anytime: Greet your partner at the door as if you missed them all day.
-bonus|gentle|fu|10|Anytime: Teach each other one fun fact you learned recently.
-bonus|warm|ro,in|10|Anytime: Give each other a short hand or shoulder massage.
-bonus|warm|co,rc|10|Anytime: Share one thing you would like to understand better about each other.
-bonus|warm|ro|10|Anytime: Write your partner a three-sentence thank-you note.
-bonus|warm|qt,ro|15|Anytime: Have a candlelit snack or dessert together.
-bonus|warm|co|10|Anytime: Ask your partner how you can support one of their goals this month.
-bonus|warm|rc|10|Anytime: Look through old messages or letters and read a favorite aloud.
-bonus|warm|fu,ro|10|Anytime: Take a silly selfie together and save it as your favorite of the week.
-bonus|warm|ro,in|5|Anytime: Share a slow kiss or cuddle, if you both want to.
-bonus|warm|co,rc|10|Anytime: Tell each other one way you have felt closer recently.
-bonus|warm|qt|15|Anytime: Plan a surprise mini date for each other and swap clues.
+day|gentle|rc,co|5|Day 1: Share three things you appreciate about each other.|any
+day|gentle|qt|10|Day 2: Spend ten minutes together with both phones in another room.|any
+day|gentle|ro|5|Day 3: Leave a short love note where your partner will find it.|any
+day|gentle|rc,fu|10|Day 4: Look at a favorite photo of the two of you and tell the story behind it.|any
+day|gentle|co|10|Day 5: Ask each other, "What is one thing I can do to make your week easier?"|any
+day|gentle|qt,fu|15|Day 6: Cook or prepare a snack together, sharing the tasks.|any
+day|gentle|ro,in|5|Day 7: Give each other a hug that lasts at least twenty seconds.|any
+day|gentle|co|10|Day 8: Each share a high point and a low point from the past week.|any
+day|gentle|fu|10|Day 9: Play a quick game together, any game you both enjoy.|any
+day|gentle|ro|5|Day 10: Send your partner a message in the middle of the day saying why you love them.|any
+day|gentle|qt|15|Day 11: Take a short walk together and notice three beautiful things.|any
+day|gentle|co,rc|10|Day 12: Share one dream you have for the next year.|any
+day|gentle|ro,fu|10|Day 13: Make a playlist of five songs that remind you of each other.|any
+day|gentle|qt,rc|10|Day 14: Revisit your favorite memory from the last two weeks of this challenge.|any
+day|gentle|co|10|Day 15: Ask, "When do you feel most loved by me?" and listen without interrupting.|any
+day|gentle|fu,qt|15|Day 16: Try something new together, even something small, like a new recipe or route.|any
+day|gentle|ro|5|Day 17: Compliment something about your partner's character, not their appearance.|any
+day|gentle|qt|15|Day 18: Read, stretch or relax side by side for fifteen minutes.|any
+day|gentle|co,rc|10|Day 19: Share one thing you have learned about your partner during this challenge.|any
+day|gentle|ro,in|10|Day 20: Slow dance to a song you both love.|any
+day|gentle|co|10|Day 21: Talk about a family tradition you would like to keep or create.|any
+day|gentle|fu|10|Day 22: Each make the other laugh at least once today, then share how you did it.|any
+day|gentle|ro,qt|15|Day 23: Plan a date for next week, choosing every detail together.|any
+day|gentle|co,rc|10|Day 24: Write down one way your partner has supported you and read it to them.|any
+day|gentle|qt|10|Day 25: Have a meal together without screens and ask each other a new question.|any
+day|gentle|ro|10|Day 26: Recreate a small moment from when you first met.|any
+day|gentle|co|10|Day 27: Talk about one goal each and how the other can cheer them on.|any
+day|gentle|in,ro|10|Day 28: Hold hands and share one hope for your relationship.|any
+day|gentle|rc|10|Day 29: List together ten things you love about your life as a couple.|any
+day|gentle|rc,ro|15|Day 30: Celebrate finishing the challenge. Share your favorite day and one habit you want to keep.|any
+bonus|gentle|ro|5|Anytime: Make your partner's favorite drink and bring it to them with a smile.|any
+bonus|gentle|co|5|Anytime: Ask your partner what made them smile today.|any
+bonus|gentle|qt|10|Anytime: Watch the sunset or sunrise together, even from a window.|any
+bonus|gentle|fu|10|Anytime: Have a two-minute dance party in your kitchen.|any
+bonus|gentle|ro|5|Anytime: Tell your partner one thing you admired about them this week.|any
+bonus|gentle|rc|10|Anytime: Write down a favorite memory together and keep it in a jar.|any
+bonus|gentle|co|10|Anytime: Share one thing you are looking forward to tomorrow.|any
+bonus|gentle|qt|15|Anytime: Do a small household task together while chatting.|any
+bonus|gentle|ro,in|5|Anytime: Greet your partner at the door as if you missed them all day.|any
+bonus|gentle|fu|10|Anytime: Teach each other one fun fact you learned recently.|any
+bonus|warm|ro,in|10|Anytime: Give each other a short hand or shoulder massage.|any
+bonus|warm|co,rc|10|Anytime: Share one thing you would like to understand better about each other.|any
+bonus|warm|ro|10|Anytime: Write your partner a three-sentence thank-you note.|any
+bonus|warm|qt,ro|15|Anytime: Have a candlelit snack or dessert together.|any
+bonus|warm|co|10|Anytime: Ask your partner how you can support one of their goals this month.|any
+bonus|warm|rc|10|Anytime: Look through old messages or letters and read a favorite aloud.|any
+bonus|warm|fu,ro|10|Anytime: Take a silly selfie together and save it as your favorite of the week.|any
+bonus|warm|ro,in|5|Anytime: Share a slow kiss or cuddle, if you both want to.|any
+bonus|warm|co,rc|10|Anytime: Tell each other one way you have felt closer recently.|any
+bonus|warm|qt|15|Anytime: Plan a surprise mini date for each other and swap clues.|any
+bonus|gentle|fu,co|10|Anytime: Ask each other three questions you have never asked before.|new
+bonus|gentle|ro|5|Anytime: Tell your partner the moment today you thought about them.|new
+bonus|gentle|fu|10|Anytime: Share a song that says something about who you are.|new
+bonus|gentle|co|10|Anytime: Swap one story from your childhood each.|new
+bonus|gentle|qt|15|Anytime: Try a café, park or walk neither of you has been to.|new
+bonus|warm|ro|10|Anytime: Write down three things you like about your partner so far and share one.|new
+bonus|warm|co|10|Anytime: Talk about what made you want to get to know each other.|new
+bonus|warm|fu,ro|10|Anytime: Take a photo together to remember this week.|new
+bonus|warm|co|10|Anytime: Share one hope you have for the next few months together.|new
+bonus|warm|ro,in|5|Anytime: Share a long hug and tell each other one thing you are grateful for today.|new

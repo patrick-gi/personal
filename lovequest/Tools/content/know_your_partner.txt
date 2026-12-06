@@ -1,50 +1,60 @@
-preferences|gentle|fu,co|3|What would my ideal weekend look like?
-favorites|gentle|fu|2|What is my favorite comfort food?
-favorites|gentle|fu|2|Which movie could I watch again and again?
-preferences|gentle|fu,qt|2|Would I rather spend a vacation at the beach, in the mountains or in a city?
-habits|gentle|fu|2|What is the first thing I do most mornings?
-dreams|gentle|co,fu|3|If I could learn any skill instantly, what would it be?
-favorites|gentle|fu|2|What is my favorite season, and why?
-preferences|gentle|fu|2|What is my go-to order at a coffee shop or café?
-dreams|gentle|co|3|Which country would I most like to visit next?
-habits|gentle|fu|2|What do I usually do when I cannot fall asleep?
-preferences|gentle|ro,co|3|What kind of gift would make me happiest: something handmade, an experience or something practical?
-favorites|gentle|fu|2|What was my favorite subject in school?
-preferences|gentle|fu|2|Would I choose a night in or a night out this Friday?
-habits|gentle|co|3|What do I tend to do when I feel stressed?
-dreams|gentle|co,rc|3|What is one thing on my bucket list?
-favorites|gentle|fu|2|Which dessert would I never turn down?
-preferences|gentle|ro|3|What would my perfect birthday celebration include?
-habits|gentle|fu|2|What app do I probably open most often?
-favorites|gentle|fu|2|Who is my favorite musician or band right now?
-preferences|gentle|fu,qt|2|Would I rather cook dinner together or order takeout?
-dreams|gentle|co|3|If money were no object, what would I do with my days?
-habits|gentle|fu|2|What is a phrase I say a lot?
-favorites|gentle|fu|2|What is my favorite way to spend a rainy day?
-preferences|gentle|co|3|How do I prefer to receive bad news: directly, gently or in writing?
-favorites|gentle|ro,fu|2|What is my favorite romantic movie or love story?
-habits|gentle|fu|2|What is my most-used emoji?
-preferences|gentle|qt,fu|2|What board game, card game or video game would I pick for a game night?
-dreams|gentle|co,rc|3|What is a childhood dream of mine?
-favorites|gentle|fu|2|What smell instantly makes me happy?
-preferences|warm|ro,in|3|What is my favorite way to be comforted after a hard day?
-habits|warm|co|3|What small thing tends to annoy me more than it probably should?
-favorites|warm|ro,rc|3|What is my favorite memory of us?
-preferences|warm|ro,qt|3|Which date would I choose: stargazing, a fancy dinner or a cozy movie night?
-dreams|warm|co,rc|3|What would I like us to accomplish together in the next five years?
-preferences|warm|co|3|What do I need most when I feel overwhelmed: space, a hug or a plan?
-favorites|warm|ro|3|What is my favorite physical feature of yours?
-habits|warm|co|3|What is something I worry about more than I admit?
-preferences|warm|ro,in|3|What is my favorite way you show affection?
-dreams|warm|co|3|What kind of home would I love to live in someday?
-favorites|warm|fu,rc|3|What is my favorite thing we do together on an ordinary day?
-preferences|warm|co,qt|3|How much alone time do I need to recharge in a typical week?
-habits|warm|fu,co|3|What topic could I talk about for hours?
-dreams|warm|co|3|What is something I would love to be remembered for?
-favorites|warm|ro,fu|3|Which compliment do I love hearing the most?
-preferences|bold|ro,in|3|What would make me feel most romanced on an evening together?
-dreams|warm|co,rc|3|What adventure would I love us to have that we have not had yet?
-habits|warm|co|3|What is one thing I always notice when we walk into a room together?
-preferences|bold|ro,in|3|Where would I choose for a surprise romantic getaway?
-favorites|warm|ro,co|3|Which of our shared songs is my favorite?
-preferences|warm|co,rc|3|What is my favorite way for us to reconnect after time apart?
+preferences|gentle|fu,co|3|What would my ideal weekend look like?|any
+favorites|gentle|fu|2|What is my favorite comfort food?|any
+favorites|gentle|fu|2|Which movie could I watch again and again?|any
+preferences|gentle|fu,qt|2|Would I rather spend a vacation at the beach, in the mountains or in a city?|any
+habits|gentle|fu|2|What is the first thing I do most mornings?|any
+dreams|gentle|co,fu|3|If I could learn any skill instantly, what would it be?|any
+favorites|gentle|fu|2|What is my favorite season, and why?|any
+preferences|gentle|fu|2|What is my go-to order at a coffee shop or café?|any
+dreams|gentle|co|3|Which country would I most like to visit next?|any
+habits|gentle|fu|2|What do I usually do when I cannot fall asleep?|any
+preferences|gentle|ro,co|3|What kind of gift would make me happiest: something handmade, an experience or something practical?|any
+favorites|gentle|fu|2|What was my favorite subject in school?|any
+preferences|gentle|fu|2|Would I choose a night in or a night out this Friday?|any
+habits|gentle|co|3|What do I tend to do when I feel stressed?|any
+dreams|gentle|co,rc|3|What is one thing on my bucket list?|any
+favorites|gentle|fu|2|Which dessert would I never turn down?|any
+preferences|gentle|ro|3|What would my perfect birthday celebration include?|any
+habits|gentle|fu|2|What app do I probably open most often?|any
+favorites|gentle|fu|2|Who is my favorite musician or band right now?|any
+preferences|gentle|fu,qt|2|Would I rather cook dinner together or order takeout?|any
+dreams|gentle|co|3|If money were no object, what would I do with my days?|any
+habits|gentle|fu|2|What is a phrase I say a lot?|any
+favorites|gentle|fu|2|What is my favorite way to spend a rainy day?|any
+preferences|gentle|co|3|How do I prefer to receive bad news: directly, gently or in writing?|any
+favorites|gentle|ro,fu|2|What is my favorite romantic movie or love story?|any
+habits|gentle|fu|2|What is my most-used emoji?|any
+preferences|gentle|qt,fu|2|What board game, card game or video game would I pick for a game night?|any
+dreams|gentle|co,rc|3|What is a childhood dream of mine?|any
+favorites|gentle|fu|2|What smell instantly makes me happy?|any
+preferences|warm|ro,in|3|What is my favorite way to be comforted after a hard day?|any
+habits|warm|co|3|What small thing tends to annoy me more than it probably should?|any
+favorites|warm|ro,rc|3|What is my favorite memory of us?|any
+preferences|warm|ro,qt|3|Which date would I choose: stargazing, a fancy dinner or a cozy movie night?|any
+dreams|warm|co,rc|3|What would I like us to accomplish together in the next five years?|any
+preferences|warm|co|3|What do I need most when I feel overwhelmed: space, a hug or a plan?|any
+favorites|warm|ro|3|What is my favorite physical feature of yours?|any
+habits|warm|co|3|What is something I worry about more than I admit?|any
+preferences|warm|ro,in|3|What is my favorite way you show affection?|any
+dreams|warm|co|3|What kind of home would I love to live in someday?|any
+favorites|warm|fu,rc|3|What is my favorite thing we do together on an ordinary day?|any
+preferences|warm|co,qt|3|How much alone time do I need to recharge in a typical week?|any
+habits|warm|fu,co|3|What topic could I talk about for hours?|any
+dreams|warm|co|3|What is something I would love to be remembered for?|any
+favorites|warm|ro,fu|3|Which compliment do I love hearing the most?|any
+preferences|bold|ro,in|3|What would make me feel most romanced on an evening together?|any
+dreams|warm|co,rc|3|What adventure would I love us to have that we have not had yet?|any
+habits|warm|co|3|What is one thing I always notice when we walk into a room together?|any
+preferences|bold|ro,in|3|Where would I choose for a surprise romantic getaway?|any
+favorites|warm|ro,co|3|Which of our shared songs is my favorite?|any
+preferences|warm|co,rc|3|What is my favorite way for us to reconnect after time apart?|any
+favorites|gentle|fu|2|What was my favorite toy or game as a child?|new
+habits|gentle|fu|2|Am I a morning person or a night owl?|new
+favorites|gentle|fu|2|What is my go-to karaoke song, or the one I would pick?|new
+preferences|gentle|fu,qt|2|Would I rather go to a concert, a museum or a cooking class on a date?|new
+favorites|gentle|fu|2|What is my favorite holiday of the year?|new
+dreams|gentle|co|3|What job did I dream of having when I was ten?|new
+habits|gentle|fu|2|What would I order for breakfast at a diner?|new
+preferences|gentle|co|3|How do I usually recharge after a busy week?|new
+favorites|gentle|fu|2|Which city or place I have visited would I most like to go back to?|new
+preferences|warm|ro,co|3|What first-date activity would I pick if I could plan it all over again?|new

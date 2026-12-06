@@ -13,7 +13,7 @@ struct HomeView: View {
     @State private var presented: PresentedSession?
 
     var body: some View {
-        let featured = GameCatalog.definition(for: app.library.featuredGame(on: Date()))
+        let featured = GameCatalog.definition(for: app.library.featuredGame(on: Date(), stage: app.profile.stage))
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 header
@@ -23,7 +23,7 @@ struct HomeView: View {
                                         onDiscard: { app.discardActiveSession() })
                 }
                 NavigationLink(value: featured.id) {
-                    FeaturedGameCard(definition: featured)
+                    FeaturedGameCard(definition: featured, stage: app.profile.stage)
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("featuredGame")
@@ -68,11 +68,18 @@ struct HomeView: View {
             Text(greeting)
                 .font(.displayTitle)
                 .foregroundStyle(Theme.primaryText)
-            Text(app.lastPlayedNote ?? "Rediscover the love that brought you together.")
+            Text(app.lastPlayedNote ?? tagline)
                 .foregroundStyle(Theme.secondaryText)
                 .accessibilityIdentifier("lastPlayed")
         }
         .accessibilityElement(children: .combine)
+    }
+
+    private var tagline: String {
+        switch app.profile.stage {
+        case .gettingCloser: return "Get to know each other a little more tonight."
+        case .inLove, nil: return "Rediscover the love that brought you together."
+        }
     }
 
     private var greeting: String {
@@ -146,6 +153,7 @@ private struct ContinueSessionCard: View {
 
 private struct FeaturedGameCard: View {
     let definition: GameDefinition
+    let stage: RelationshipStage?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -161,7 +169,7 @@ private struct FeaturedGameCard: View {
             }
             Text("“\(definition.example)”")
                 .italic()
-            Text(definition.summary)
+            Text(definition.summary(for: stage))
                 .font(.subheadline)
         }
         .foregroundStyle(Color(hex: BrandPalette.cream))

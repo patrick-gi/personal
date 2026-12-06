@@ -1,50 +1,60 @@
-support|gentle|co,rc|5|What would help you feel more supported this week?
-feelings|gentle|co|5|What has been on your mind lately that you have not had a chance to share?
-feelings|gentle|co|4|What is one thing that made you feel good about yourself recently?
-support|gentle|co,rc|5|When I am busy or distracted, what is the best way for you to get my attention?
-needs|gentle|co|5|What does a really good day together look like for you?
-feelings|gentle|co|4|What is something you have been looking forward to?
-support|gentle|co|5|How can I tell when you need comfort rather than advice?
-needs|gentle|co,qt|5|How much time together each week feels right to you?
-feelings|gentle|co,rc|4|What is something you are grateful for in our relationship right now?
-support|gentle|co|5|What is one stress outside our relationship that I could help carry?
-needs|gentle|co|5|What helps you calm down after a disagreement?
-feelings|gentle|co|4|What is a recent moment when you felt proud of us?
-support|gentle|co,rc|5|What is one thing I could do more of that would make your days easier?
-needs|gentle|co|4|What is a boundary that helps you feel respected?
-feelings|gentle|co|4|What is a worry you would like to say out loud, even if it does not need solving?
-reflection|gentle|co,rc|5|Listener: repeat back what you heard your partner say in the last answer, then ask if you got it right.
-reflection|gentle|co|5|Speaker: share one thing you appreciate about how your partner listened tonight.
-support|warm|co,rc|5|What is one thing you need from me that you find hard to ask for?
-feelings|warm|co,in|5|When do you feel most loved by me, and when do you feel least seen?
-needs|warm|co|5|What does feeling safe in a relationship mean to you?
-feelings|warm|co,rc|5|Is there something small that has been bothering you that you would like to clear up kindly?
-support|warm|co|5|How would you like me to respond when you share something vulnerable?
-needs|warm|co,rc|5|What is one change in our routine that would bring us closer?
-feelings|warm|co|5|What is something you have been proud of but kept to yourself?
-support|warm|co|5|What do you wish I understood better about your work, studies or daily responsibilities?
-needs|warm|co,in|5|How would you like us to handle it when one of us wants closeness and the other needs space?
-feelings|warm|co,rc|5|What is something you would like to forgive or let go of, in yourself or in us?
-reflection|warm|co|5|Listener: name the feeling you think your partner experienced while answering. Ask if you were close.
-support|warm|co,rc|5|What helps you feel reassured when we are apart?
-needs|warm|co|5|What is a value you want us to protect as a couple?
-feelings|warm|co|5|What part of your life do you wish we talked about more?
-support|warm|co|5|How do you prefer to celebrate good news, and how can I join in?
-reflection|warm|co,rc|5|Take one quiet minute together, then each share a single word for how you feel right now.
-needs|warm|co,in|5|What does emotional intimacy look like for you on an ordinary weekday?
-feelings|warm|co|5|What is a fear about the future you would like us to face as a team?
-support|warm|co|5|When you are upset with me, what is the kindest way for me to approach you?
-reflection|warm|co,rc|5|Speaker: share one thing that was hard to say tonight. Listener: thank them without fixing anything.
-needs|warm|co,rc|5|What is one way we could make our conversations feel more relaxed?
-feelings|warm|co,in|5|When have you felt most connected to me in a conversation?
-support|warm|co|5|What can I do when you are quiet, so you know I am here without pressure?
-needs|warm|co,rc|5|What would you like us to do differently the next time we disagree?
-feelings|warm|co,rc|5|What is something about our relationship you hope never changes?
-reflection|warm|co|5|Listener: ask one gentle follow-up question about your partner's last answer.
-support|warm|co,rc|5|What is a way I supported you in the past that you would love me to repeat?
-needs|warm|co,in|5|What does it look like for you to feel fully accepted by me?
-feelings|warm|co,rc|5|Which unspoken thank-you would you like to say to me now?
-reflection|warm|co,rc|5|Each share one intention for how you want to listen to each other this week.
-support|warm|co,rc|5|How can we check in with each other when life gets busy?
-needs|warm|co,rc|5|What helps you trust that we will be okay even when things are hard?
-feelings|warm|co,rc|5|What would you like me to know about you that is easy to miss?
+support|gentle|co,rc|5|What would help you feel more supported this week?|any
+feelings|gentle|co|5|What has been on your mind lately that you have not had a chance to share?|any
+feelings|gentle|co|4|What is one thing that made you feel good about yourself recently?|any
+support|gentle|co,rc|5|When I am busy or distracted, what is the best way for you to get my attention?|any
+needs|gentle|co|5|What does a really good day together look like for you?|any
+feelings|gentle|co|4|What is something you have been looking forward to?|any
+support|gentle|co|5|How can I tell when you need comfort rather than advice?|any
+needs|gentle|co,qt|5|How much time together each week feels right to you?|any
+feelings|gentle|co,rc|4|What is something you are grateful for in our relationship right now?|any
+support|gentle|co|5|What is one stress outside our relationship that I could help carry?|any
+needs|gentle|co|5|What helps you calm down after a disagreement?|any
+feelings|gentle|co|4|What is a recent moment when you felt proud of us?|any
+support|gentle|co,rc|5|What is one thing I could do more of that would make your days easier?|any
+needs|gentle|co|4|What is a boundary that helps you feel respected?|any
+feelings|gentle|co|4|What is a worry you would like to say out loud, even if it does not need solving?|any
+reflection|gentle|co,rc|5|Listener: repeat back what you heard your partner say in the last answer, then ask if you got it right.|any
+reflection|gentle|co|5|Speaker: share one thing you appreciate about how your partner listened tonight.|any
+support|warm|co,rc|5|What is one thing you need from me that you find hard to ask for?|any
+feelings|warm|co,in|5|When do you feel most loved by me, and when do you feel least seen?|any
+needs|warm|co|5|What does feeling safe in a relationship mean to you?|any
+feelings|warm|co,rc|5|Is there something small that has been bothering you that you would like to clear up kindly?|any
+support|warm|co|5|How would you like me to respond when you share something vulnerable?|any
+needs|warm|co,rc|5|What is one change in our routine that would bring us closer?|any
+feelings|warm|co|5|What is something you have been proud of but kept to yourself?|any
+support|warm|co|5|What do you wish I understood better about your work, studies or daily responsibilities?|any
+needs|warm|co,in|5|How would you like us to handle it when one of us wants closeness and the other needs space?|any
+feelings|warm|co,rc|5|What is something you would like to forgive or let go of, in yourself or in us?|any
+reflection|warm|co|5|Listener: name the feeling you think your partner experienced while answering. Ask if you were close.|any
+support|warm|co,rc|5|What helps you feel reassured when we are apart?|any
+needs|warm|co|5|What is a value you want us to protect as a couple?|any
+feelings|warm|co|5|What part of your life do you wish we talked about more?|any
+support|warm|co|5|How do you prefer to celebrate good news, and how can I join in?|any
+reflection|warm|co,rc|5|Take one quiet minute together, then each share a single word for how you feel right now.|any
+needs|warm|co,in|5|What does emotional intimacy look like for you on an ordinary weekday?|any
+feelings|warm|co|5|What is a fear about the future you would like us to face as a team?|any
+support|warm|co|5|When you are upset with me, what is the kindest way for me to approach you?|any
+reflection|warm|co,rc|5|Speaker: share one thing that was hard to say tonight. Listener: thank them without fixing anything.|any
+needs|warm|co,rc|5|What is one way we could make our conversations feel more relaxed?|any
+feelings|warm|co,in|5|When have you felt most connected to me in a conversation?|any
+support|warm|co|5|What can I do when you are quiet, so you know I am here without pressure?|any
+needs|warm|co,rc|5|What would you like us to do differently the next time we disagree?|any
+feelings|warm|co,rc|5|What is something about our relationship you hope never changes?|any
+reflection|warm|co|5|Listener: ask one gentle follow-up question about your partner's last answer.|any
+support|warm|co,rc|5|What is a way I supported you in the past that you would love me to repeat?|any
+needs|warm|co,in|5|What does it look like for you to feel fully accepted by me?|any
+feelings|warm|co,rc|5|Which unspoken thank-you would you like to say to me now?|any
+reflection|warm|co,rc|5|Each share one intention for how you want to listen to each other this week.|any
+support|warm|co,rc|5|How can we check in with each other when life gets busy?|any
+needs|warm|co,rc|5|What helps you trust that we will be okay even when things are hard?|any
+feelings|warm|co,rc|5|What would you like me to know about you that is easy to miss?|any
+feelings|gentle|co|5|What helps you feel comfortable opening up to someone new?|new
+needs|gentle|co|5|How often do you like to hear from someone you are dating?|new
+feelings|gentle|co,rc|5|What is something you are hoping we will learn about each other soon?|new
+support|gentle|co|5|What would you like me to know about how you handle stress?|new
+needs|gentle|co|5|What does a good pace for us look like to you right now?|new
+feelings|warm|co,in|5|What makes you feel safe being yourself with me?|new
+needs|warm|co|5|What is one thing that matters a lot to you in a relationship?|new
+support|warm|co|5|How can I tell when you need some space, and how should I give it?|new
+feelings|warm|co,rc|5|What are you most excited about when you think about us?|new
+reflection|warm|co|5|Each share one thing you appreciated about how the other listened today.|new

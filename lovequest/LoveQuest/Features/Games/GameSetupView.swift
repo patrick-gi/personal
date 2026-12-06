@@ -23,7 +23,7 @@ struct GameSetupView: View {
         Form {
             Section {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(definition.summary)
+                    Text(definition.summary(for: app.profile.stage))
                         .foregroundStyle(Theme.secondaryText)
                     Text("Example: “\(definition.example)”")
                         .font(.subheadline.italic())
@@ -120,7 +120,8 @@ struct GameSetupView: View {
     }
 
     private var filter: DeckFilter {
-        DeckFilter(maxComfort: comfort, preferredGoals: app.profile.goals, categories: categories, maxDurationMinutes: maxMinutes)
+        DeckFilter(maxComfort: comfort, preferredGoals: app.profile.goals, categories: categories, maxDurationMinutes: maxMinutes,
+                   stage: app.profile.stage)
     }
 
     private var availableCount: Int {

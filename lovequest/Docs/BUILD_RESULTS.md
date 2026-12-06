@@ -48,3 +48,13 @@ One defect was found and fixed during this run. The content validator matched "l
 | `swiftc -parse` on all app, test and UI-test Swift files | ✅ no syntax errors |
 
 New app code (favorites, last played note, card flip and swipe, ambient music) is in the not-yet-compiled iOS layer, like the rest of the UI. New app tests cover favorites, the last played note, ambient-off-by-default and erasing favorites.
+
+## Update: two audiences and Getting Closer (6 December 2026)
+
+| Check | Result |
+|---|---|
+| `python3 Tools/generate_content.py` | ✅ 650 items, all unique, 265 free; no existing item changed entitlement |
+| `swift test` in `Packages/LoveQuestCore` (stage tags, stage filtering, round order, featured rotation by stage, wording rules) | ✅ 50 tests, 0 failures |
+| `swiftc -parse` on all app, test and UI-test Swift files | ✅ no syntax errors |
+
+The onboarding stage step, Settings picker and Home wording are in the not-yet-compiled iOS layer. New app test: the stage is optional and saved.

@@ -57,8 +57,9 @@ final class AppModel {
 
     // MARK: Onboarding & preferences
 
-    func completeOnboarding(goals: Set<RelationshipGoal>) {
+    func completeOnboarding(goals: Set<RelationshipGoal>, stage: RelationshipStage? = nil) {
         profile.goals = goals
+        profile.stage = stage
         profile.hasCompletedOnboarding = true
         store.save()
         dataVersion += 1

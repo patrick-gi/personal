@@ -27,7 +27,7 @@ final class EntitlementTests: XCTestCase {
         let library = try ContentLibrary.bundled()
         let unlocked = library.items.filter(EntitlementPolicy.freeOnly.isUnlocked)
         XCTAssertTrue(unlocked.allSatisfy { $0.entitlement == .free })
-        XCTAssertEqual(unlocked.count, 195)
+        XCTAssertEqual(unlocked.count, 265)
     }
 
     func testEntitlementDescriptionsMatchContentCounts() throws {

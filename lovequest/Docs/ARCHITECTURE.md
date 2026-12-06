@@ -12,7 +12,7 @@
 └──────────────────────────────────┬───────────────────────────────────────────┘
                                    │ depends on
 ┌──────────────────────── LoveQuestCore (Swift package) ───────────────────────┐
-│ Models · ContentLibrary + ContentValidator · content.json (500 items)        │
+│ Models · ContentLibrary + ContentValidator · content.json (650 items)        │
 │ GameSession state machine · PromptDeck · SeededGenerator · SessionSnapshot   │
 │ StoreProduct · EntitlementPolicy · EntitlementReconciler                     │
 │ Milestones · ThirtyDayProgress · BrandPalette (WCAG contrast)                │

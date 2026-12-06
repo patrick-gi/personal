@@ -1,0 +1,50 @@
+round1|gentle|fu,co|2|What does a perfect ordinary Tuesday look like for you?|new
+round1|gentle|fu|2|If you could master one instrument overnight, which would it be and why?|new
+round1|gentle|fu|2|What is a small thing that reliably makes your day better?|new
+round1|gentle|fu,co|2|What were you like at twelve years old?|new
+round1|gentle|fu|2|Which place have you visited that you still think about?|new
+round1|gentle|fu|2|What is a topic you could happily explain for an hour?|new
+round1|gentle|fu|2|If you could have a long dinner with any three people from history, who would you invite?|new
+round1|gentle|fu|2|What is the best piece of advice anyone has given you?|new
+round1|gentle|fu,co|2|What is something you are looking forward to this month?|new
+round1|gentle|fu|2|What is a habit you have that most people don't know about?|new
+round1|gentle|fu|2|What is your idea of a really good meal, start to finish?|new
+round1|gentle|fu,co|2|What song would play if your life had an opening scene?|new
+round1|gentle|fu|2|What is a skill you are quietly proud of?|new
+round1|gentle|fu|2|What did you want to be when you grew up, and what changed?|new
+round1|gentle|co|3|Take turns: tell the story of your day so far in under two minutes.|new
+round1|gentle|fu,co|2|What is something you have changed your mind about in the last few years?|new
+round1|gentle|fu|2|Which fictional world would you most like to live in for a week?|new
+round1|gentle|co|3|Find three things you have in common that you didn't know about yet.|new
+round2|warm|co|3|What is a memory from growing up that shaped who you are?|new
+round2|warm|co|3|What does a good friend mean to you?|new
+round2|warm|co|3|What is something you have always wanted to try but haven't yet? What is stopping you?|new
+round2|warm|co|3|When do you feel most like yourself?|new
+round2|warm|co,rc|3|What is an accomplishment you are proud of that few people know about?|new
+round2|warm|co|3|How do you usually show someone that you care about them?|new
+round2|warm|co|3|What is a value you try hard to live by?|new
+round2|warm|co|3|Describe your relationship with your family in a few sentences, only as much as you want to share.|new
+round2|warm|co|3|What is a fear you have mostly outgrown?|new
+round2|warm|co,ro|3|What is something that instantly makes you trust a person?|new
+round2|warm|co|3|If you knew you had one free year with no obligations, how would you spend it?|new
+round2|warm|co|3|What is a moment when you surprised yourself?|new
+round2|warm|co,ro|3|Tell the other person one thing you have genuinely enjoyed about talking with them so far.|new
+round2|warm|co|3|What is something you are working on in yourself right now?|new
+round2|warm|co|3|What kind of support helps you most when things go wrong?|new
+round2|warm|co|3|What is a belief you hold that you would like more people to understand?|new
+round2|warm|co,ro|3|Each name two qualities you have noticed in the other person that you admire.|new
+round3|warm|co,in|4|What are you most grateful for in your life right now?|new
+round3|warm|co,in|4|What is something you rarely talk about but would like someone to understand about you?|new
+round3|warm|co|4|What would you most want to be remembered for?|new
+round3|warm|co,in|4|When did you last cry, or feel close to it, and what moved you?|new
+round3|warm|co|4|What is a hope you have for the next five years that feels a little scary to say out loud?|new
+round3|warm|co,in|4|What does feeling truly understood by someone look like for you?|new
+round3|warm|co|4|What is something you learned the hard way that you wouldn't trade?|new
+round3|warm|co,ro|4|Finish this sentence honestly: "Something I would like you to know about me is..."|new
+round3|warm|co,in|4|What is a moment from this conversation that stood out to you?|new
+round3|warm|co,ro|4|Share one thing you have learned about the other person tonight that surprised you.|new
+round3|warm|co,in|4|What helps you feel safe enough to be open with someone?|new
+round3|warm|co|4|Which relationship in your life has taught you the most, and what did it teach?|new
+round3|warm|co,ro|4|Tell the other person something you appreciate about them, as specifically as you can.|new
+round3|warm|co,in|5|Sit quietly for one minute, then each share one word for how you feel right now.|new
+round3|warm|co,ro|4|Would you like to keep talking like this another time? Each answer honestly, and either answer is okay.|new

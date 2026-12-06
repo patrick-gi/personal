@@ -7,6 +7,8 @@ import LoveQuestCore
 final class UserProfile {
     var hasCompletedOnboarding: Bool = false
     var goalsRaw: [String] = []
+    /// "" means not chosen; otherwise a RelationshipStage raw value.
+    var stageRaw: String = ""
     var nicknameA: String = ""
     var nicknameB: String = ""
     var defaultComfortRaw: String = ComfortLevel.gentle.rawValue
@@ -24,6 +26,11 @@ final class UserProfile {
     var goals: Set<RelationshipGoal> {
         get { Set(goalsRaw.compactMap(RelationshipGoal.init(rawValue:))) }
         set { goalsRaw = newValue.map(\.rawValue).sorted() }
+    }
+
+    var stage: RelationshipStage? {
+        get { RelationshipStage(rawValue: stageRaw) }
+        set { stageRaw = newValue?.rawValue ?? "" }
     }
 
     var defaultComfort: ComfortLevel {

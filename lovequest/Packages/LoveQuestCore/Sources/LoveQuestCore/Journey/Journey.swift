@@ -44,7 +44,7 @@ public enum Milestones {
                       symbolName: "star", progress: s.activitiesCompleted, target: 100),
             Milestone(id: "five_games", title: "Explorers", detail: "Try five different games.",
                       symbolName: "map", progress: s.distinctGamesPlayed.count, target: 5),
-            Milestone(id: "all_games", title: "The Full Library", detail: "Try all ten games.",
+            Milestone(id: "all_games", title: "The Full Library", detail: "Try every game.",
                       symbolName: "books.vertical", progress: s.distinctGamesPlayed.count, target: GameID.allCases.count),
             Milestone(id: "thirty_week", title: "One Week of Love", detail: "Complete 7 days of 30 Days of Love.",
                       symbolName: "calendar", progress: s.thirtyDaysCompleted, target: 7),

@@ -1,50 +1,60 @@
-at_home|gentle|qt,ro|60|A living-room picnic with a shared playlist.
-at_home|gentle|qt,fu|90|Build a blanket fort and watch a movie from inside it.
-food|gentle|qt,fu|60|Cook a recipe neither of you has tried before, splitting the steps.
-creative|gentle|fu,qt|45|Paint or sketch each other, then hold a mini gallery opening.
-at_home|gentle|fu|45|Host a two-person game night with cards or a board game.
-food|gentle|ro,qt|45|Have a dessert-only dinner with three tiny homemade treats.
-calm|gentle|ro,qt|30|Stargaze from a window, balcony or backyard and make up constellations.
-creative|gentle|fu|40|Write a short story together, alternating one sentence at a time.
-at_home|gentle|fu,qt|60|Have a themed movie night with snacks that match the film.
-food|gentle|fu|45|Hold a blind taste test of snacks you already have at home.
-calm|gentle|qt|30|Take a slow evening walk around your neighborhood with no destination.
-creative|gentle|fu,ro|30|Make a playlist together of songs from every year you have known each other.
-at_home|gentle|fu|45|Do a puzzle together with a cozy drink.
-food|gentle|ro,fu|60|Recreate the meal from your first date or a favorite restaurant at home.
-calm|gentle|in,qt|30|Take turns reading poems or short passages aloud to each other.
-creative|gentle|fu|45|Make a vision board for your next year together using magazines or paper.
-at_home|gentle|ro,qt|60|Have a candlelit dinner at home, dressed up as if you were going out.
-food|gentle|fu,qt|45|Make homemade pizza and decorate each other's half.
-calm|gentle|qt|30|Do a simple stretching or relaxation routine together.
-creative|gentle|fu|40|Write and illustrate a tiny book about your relationship.
-outdoors_nearby|gentle|qt,fu|60|Have a sunrise or sunset picnic at a nearby park.
-outdoors_nearby|gentle|qt|45|Take a photo walk and each capture five things that remind you of the other.
-outdoors_nearby|gentle|fu|60|Visit a local market or shop you have never been to.
-at_home|gentle|fu,rc|45|Make a time capsule with notes to open in a year.
-food|gentle|qt|30|Make hot chocolate or tea from scratch and taste-test toppings.
-calm|gentle|in,rc|30|Look through old photos together with soft music on.
-creative|gentle|fu|60|Learn a short dance from a video you downloaded earlier and perform it for each other.
-at_home|gentle|fu|30|Play "would you rather" with romantic and silly questions.
-food|gentle|fu,qt|60|Create a breakfast-for-dinner menu with a fancy name for each dish.
-outdoors_nearby|gentle|qt,ro|45|Find the nearest spot with a view and bring a thermos to share.
-at_home|warm|ro,in|60|Have a spa night at home with warm towels, face masks and calm music.
-creative|warm|ro|45|Write love letters to each other to open on your next anniversary.
-calm|warm|in,ro|30|Slow dance in the kitchen to three songs, with the lights low.
-food|warm|ro,qt|60|Plan a "tasting tour" dinner with tiny portions of different cuisines.
-at_home|warm|fu,ro|90|Re-watch the first movie you saw together and pause to share memories.
-creative|warm|fu|45|Make a photo booth corner at home with props and take silly pictures.
-calm|warm|in,co|30|Share a candlelit bath or foot soak while talking about your week.
-outdoors_nearby|warm|ro,qt|60|Bring a blanket to a quiet outdoor spot and read side by side.
-at_home|warm|fu|45|Hold a karaoke night at home with songs you already know by heart.
-food|warm|ro|45|Bake something together and write a message on it in icing.
-creative|warm|ro,fu|60|Plan your dream trip together on paper, day by day.
-calm|warm|in,rc|30|Lie down together and listen to an album from start to finish.
-at_home|warm|ro,fu|60|Throw a two-person "prom" with music, dressing up and a slow dance.
-food|warm|qt,fu|45|Make a cheese, fruit or snack board and give each item a rating.
-creative|warm|ro|30|Draw a map of your relationship's most important places.
-outdoors_nearby|warm|fu,qt|60|Go on a nearby scavenger hunt you design for each other.
-at_home|warm|ro,in|45|Have a "compliment dinner" where every bite comes with a compliment.
-calm|warm|ro,in|30|Write each other short appreciation notes and read them by candlelight.
-food|warm|ro,fu|60|Have a picnic on your floor using only finger foods you prepare together.
-creative|warm|fu,ro|45|Create a "couple's trivia" quiz about each other and play it over dessert.
+at_home|gentle|qt,ro|60|A living-room picnic with a shared playlist.|any
+at_home|gentle|qt,fu|90|Build a blanket fort and watch a movie from inside it.|any
+food|gentle|qt,fu|60|Cook a recipe neither of you has tried before, splitting the steps.|any
+creative|gentle|fu,qt|45|Paint or sketch each other, then hold a mini gallery opening.|any
+at_home|gentle|fu|45|Host a two-person game night with cards or a board game.|any
+food|gentle|ro,qt|45|Have a dessert-only dinner with three tiny homemade treats.|any
+calm|gentle|ro,qt|30|Stargaze from a window, balcony or backyard and make up constellations.|any
+creative|gentle|fu|40|Write a short story together, alternating one sentence at a time.|any
+at_home|gentle|fu,qt|60|Have a themed movie night with snacks that match the film.|any
+food|gentle|fu|45|Hold a blind taste test of snacks you already have at home.|any
+calm|gentle|qt|30|Take a slow evening walk around your neighborhood with no destination.|any
+creative|gentle|fu,ro|30|Make a playlist together of songs from every year you have known each other.|any
+at_home|gentle|fu|45|Do a puzzle together with a cozy drink.|any
+food|gentle|ro,fu|60|Recreate the meal from your first date or a favorite restaurant at home.|any
+calm|gentle|in,qt|30|Take turns reading poems or short passages aloud to each other.|any
+creative|gentle|fu|45|Make a vision board for your next year together using magazines or paper.|any
+at_home|gentle|ro,qt|60|Have a candlelit dinner at home, dressed up as if you were going out.|any
+food|gentle|fu,qt|45|Make homemade pizza and decorate each other's half.|any
+calm|gentle|qt|30|Do a simple stretching or relaxation routine together.|any
+creative|gentle|fu|40|Write and illustrate a tiny book about your relationship.|any
+outdoors_nearby|gentle|qt,fu|60|Have a sunrise or sunset picnic at a nearby park.|any
+outdoors_nearby|gentle|qt|45|Take a photo walk and each capture five things that remind you of the other.|any
+outdoors_nearby|gentle|fu|60|Visit a local market or shop you have never been to.|any
+at_home|gentle|fu,rc|45|Make a time capsule with notes to open in a year.|any
+food|gentle|qt|30|Make hot chocolate or tea from scratch and taste-test toppings.|any
+calm|gentle|in,rc|30|Look through old photos together with soft music on.|established
+creative|gentle|fu|60|Learn a short dance from a video you downloaded earlier and perform it for each other.|any
+at_home|gentle|fu|30|Play "would you rather" with romantic and silly questions.|any
+food|gentle|fu,qt|60|Create a breakfast-for-dinner menu with a fancy name for each dish.|any
+outdoors_nearby|gentle|qt,ro|45|Find the nearest spot with a view and bring a thermos to share.|any
+at_home|warm|ro,in|60|Have a spa night at home with warm towels, face masks and calm music.|any
+creative|warm|ro|45|Write love letters to each other to open on your next anniversary.|established
+calm|warm|in,ro|30|Slow dance in the kitchen to three songs, with the lights low.|any
+food|warm|ro,qt|60|Plan a "tasting tour" dinner with tiny portions of different cuisines.|any
+at_home|warm|fu,ro|90|Re-watch the first movie you saw together and pause to share memories.|any
+creative|warm|fu|45|Make a photo booth corner at home with props and take silly pictures.|any
+calm|warm|in,co|30|Share a candlelit bath or foot soak while talking about your week.|any
+outdoors_nearby|warm|ro,qt|60|Bring a blanket to a quiet outdoor spot and read side by side.|any
+at_home|warm|fu|45|Hold a karaoke night at home with songs you already know by heart.|any
+food|warm|ro|45|Bake something together and write a message on it in icing.|any
+creative|warm|ro,fu|60|Plan your dream trip together on paper, day by day.|any
+calm|warm|in,rc|30|Lie down together and listen to an album from start to finish.|any
+at_home|warm|ro,fu|60|Throw a two-person "prom" with music, dressing up and a slow dance.|any
+food|warm|qt,fu|45|Make a cheese, fruit or snack board and give each item a rating.|any
+creative|warm|ro|30|Draw a map of your relationship's most important places.|any
+outdoors_nearby|warm|fu,qt|60|Go on a nearby scavenger hunt you design for each other.|any
+at_home|warm|ro,in|45|Have a "compliment dinner" where every bite comes with a compliment.|any
+calm|warm|ro,in|30|Write each other short appreciation notes and read them by candlelight.|any
+food|warm|ro,fu|60|Have a picnic on your floor using only finger foods you prepare together.|any
+creative|warm|fu,ro|45|Create a "couple's trivia" quiz about each other and play it over dessert.|any
+at_home|gentle|fu,co|45|Make a "getting to know you" playlist: each adds five songs and explains one.|new
+food|gentle|fu|45|Cook your favorite childhood meal for each other, one dish each.|new
+creative|gentle|fu,co|40|Draw maps of your hometowns from memory and give each other a tour.|new
+outdoors_nearby|gentle|qt,fu|60|Show each other your favorite spot in the neighborhood.|new
+calm|gentle|co|30|Swap three photos that tell your life story so far and talk about them.|new
+at_home|gentle|fu|45|Play a two-person quiz where you write questions about yourselves.|new
+food|warm|ro|45|Have a tasting date with three snacks each of you loves and has never shared.|new
+creative|warm|fu,ro|45|Write a short "how we met" story together, as if for a movie trailer.|new
+calm|warm|co,ro|30|Stargaze and take turns sharing a hope for the year ahead.|new
+outdoors_nearby|warm|ro,qt|60|Take a walk and ask each other the questions you have been saving.|new

@@ -18,6 +18,7 @@ final class LoveQuestUITests: XCTestCase {
         XCTAssertTrue(app.buttons["startPlaying"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.secureTextFields.firstMatch.exists, "no password field")
         app.buttons["startPlaying"].tap()
+        app.buttons["stageContinue"].tap()
         app.buttons["goalsContinue"].tap()
         app.buttons["finishOnboarding"].tap()
         XCTAssertTrue(app.buttons["game_reignite_spark"].waitForExistence(timeout: 5))

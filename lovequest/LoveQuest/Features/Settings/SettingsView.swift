@@ -8,6 +8,7 @@ struct SettingsView: View {
     @State private var eraseError: String?
     @State private var reminderDenied = false
     @State private var goals: Set<RelationshipGoal> = []
+    @State private var stage: RelationshipStage?
 
     var body: some View {
         let _ = app.dataVersion
@@ -44,6 +45,16 @@ struct SettingsView: View {
                 Text(reminderDenied
                      ? "Notifications are turned off for LoveQuest. You can allow them in the Settings app."
                      : "A neutral nudge like “A little time together?”. Nothing personal ever appears on your lock screen.")
+            }
+
+            Section {
+                StagePicker(stage: $stage)
+                    .listRowBackground(Color.clear)
+                    .onChange(of: stage) { _, newValue in app.updateProfile { $0.stage = newValue } }
+            } header: {
+                Text("Where are you together?")
+            } footer: {
+                Text("Shapes the featured game and which cards appear. Leave both unselected to see everything.")
             }
 
             Section {
@@ -89,7 +100,10 @@ struct SettingsView: View {
         .scrollContentBackground(.hidden)
         .lqScreenBackground()
         .navigationTitle("Settings")
-        .onAppear { goals = app.profile.goals }
+        .onAppear {
+            goals = app.profile.goals
+            stage = app.profile.stage
+        }
         .confirmationDialog("Erase all local data?", isPresented: $confirmErase, titleVisibility: .visible) {
             Button("Erase everything", role: .destructive) {
                 do { try app.eraseLocalData() } catch { eraseError = "Couldn't erase data. Please try again." }

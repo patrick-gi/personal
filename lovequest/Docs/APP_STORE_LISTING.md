@@ -8,15 +8,16 @@ Check every field against current App Store Connect limits before entering it.
 **Age rating:** answer the questionnaire honestly. Content is romantic and suggestive but not explicit, so a 17+ rating is likely appropriate for "mature/suggestive themes". Confirm in App Store Connect.
 
 **Promotional text (170):**
-Ten cozy games for two, 500 original prompts, no account and no internet needed. Reconnect, reignite and fall in love again tonight.
+Eleven cozy games for two, 650 original prompts, no account and no internet needed. For new couples getting closer and long-time partners reconnecting.
 
 **Description:**
 
 Rediscover the love that brought you together.
 
-Hinova LoveQuest is a collection of games for couples, played together on one phone or iPad. Whether you've been together for months or decades, it gives you easy, warm ways to talk, laugh and feel close again.
+Hinova LoveQuest is a collection of games for two, played together on one phone or iPad. Whether you're just getting to know each other or have been together for decades, it gives you easy, warm ways to talk, laugh and feel closer. Both of you choose to play, and either of you can skip anything.
 
-TEN GAMES FOR TWO
+ELEVEN GAMES FOR TWO
+• Getting Closer: questions that deepen gradually, for two people early on
 • Reignite the Spark: romantic prompts and small shared activities
 • Fall in Love Again: relive your favorite memories together
 • Know Your Partner: predict each other's answers, then reveal together
@@ -29,7 +30,8 @@ TEN GAMES FOR TWO
 • 30 Days of Love: one small daily activity, at your own pace
 
 MADE FOR REAL COUPLES
-• 500 original, curated prompts and activities
+• Tell it where you are together, and it picks cards that fit
+• 650 original, curated prompts and activities
 • Comfort levels from gentle to bold, and you can skip anything, anytime
 • No scores, ever. LoveQuest never rates your relationship
 • Optional relationship goals tailor which cards come first
@@ -45,6 +47,8 @@ Every game includes free cards. Unlock more with one-time purchases, not subscri
 
 LoveQuest is for entertainment and is not a substitute for counseling or therapy.
 
+**Wording rule:** describe LoveQuest as helping two people who both want to get closer. Never say or imply it makes someone fall in love, wins someone over, or works on a person who hasn't chosen to play. Apple review and users would both rightly object.
+
 **Keywords (100):** couples,relationship,date night,romance,marriage,love language,questions,truth or dare,games for two
 
 **Support URL:** [required: simple static page]
@@ -55,7 +59,7 @@ LoveQuest is for entertainment and is not a substitute for counseling or therapy
 
 | Product ID | Display name | Description (≤ 55) |
 |---|---|---|
-| `<bundle>.core_library` | Full Core Game Library | Base content of all ten games |
+| `<bundle>.core_library` | Full Core Game Library | Base content of all eleven games |
 | `<bundle>.romance_pack` | Romantic Expansion | 30 romantic cards in three games |
 | `<bundle>.reconnect_pack` | Marriage Reconnection | 40 reconnection cards in four games |
 | `<bundle>.thirty_days` | Full 30 Days of Love | All 30 days plus 20 bonus activities |
