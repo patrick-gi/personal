@@ -114,6 +114,32 @@ final class LocalStore {
         }
     }
 
+    // MARK: Favorites
+
+    func favoriteIDs() -> [String] {
+        let all = (try? context.fetch(FetchDescriptor<FavoritePrompt>(sortBy: [SortDescriptor(\.savedAt, order: .reverse)]))) ?? []
+        return all.map(\.itemID)
+    }
+
+    func isFavorite(_ itemID: String) -> Bool {
+        let predicate = #Predicate<FavoritePrompt> { $0.itemID == itemID }
+        return ((try? context.fetchCount(FetchDescriptor(predicate: predicate))) ?? 0) > 0
+    }
+
+    /// Adds or removes a favorite. Returns the new state.
+    @discardableResult
+    func toggleFavorite(_ itemID: String) -> Bool {
+        let predicate = #Predicate<FavoritePrompt> { $0.itemID == itemID }
+        if let existing = try? context.fetch(FetchDescriptor(predicate: predicate)).first {
+            context.delete(existing)
+            save()
+            return false
+        }
+        context.insert(FavoritePrompt(itemID: itemID))
+        save()
+        return true
+    }
+
     // MARK: Journey
 
     func journeyStats() -> JourneyStats {
@@ -129,7 +155,7 @@ final class LocalStore {
 
     // MARK: Erase
 
-    /// Deletes every local record: preferences, progress, reflections and the interrupted session.
+    /// Deletes every local record: preferences, progress, reflections, favorites and the interrupted session.
     /// Purchases are not stored here, so Restore Purchases keeps working afterwards.
     func eraseAll() throws {
         try context.delete(model: UserProfile.self)
@@ -137,6 +163,7 @@ final class LocalStore {
         try context.delete(model: SavedReflection.self)
         try context.delete(model: ThirtyDayEntry.self)
         try context.delete(model: ActiveSessionRecord.self)
+        try context.delete(model: FavoritePrompt.self)
         try context.save()
     }
 }

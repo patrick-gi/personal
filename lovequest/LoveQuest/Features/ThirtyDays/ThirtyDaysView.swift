@@ -54,7 +54,7 @@ struct ThirtyDaysView: View {
 
                 if unlocked.count < 30 {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Days 1 to 7 are free. Unlock all 30 days and 20 bonus activities with the 30 Days of Love pack or the All-Access Bundle.")
+                        Text("Days 1 to 10 are free. Unlock all 30 days and 20 bonus activities with the 30 Days of Love pack or the All-Access Bundle.")
                             .font(.footnote)
                             .foregroundStyle(Theme.secondaryText)
                         Button("See Premium", action: openStore)

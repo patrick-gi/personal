@@ -13,7 +13,7 @@ struct HomeView: View {
     @State private var presented: PresentedSession?
 
     var body: some View {
-        let featured = GameCatalog.definition(for: app.library.featuredGame(on: Date()))
+        let featured = GameCatalog.definition(for: app.library.featuredGame(on: Date(), stage: app.profile.stage))
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 header
@@ -23,12 +23,14 @@ struct HomeView: View {
                                         onDiscard: { app.discardActiveSession() })
                 }
                 NavigationLink(value: featured.id) {
-                    FeaturedGameCard(definition: featured)
+                    FeaturedGameCard(definition: featured, stage: app.profile.stage)
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("featuredGame")
 
                 DailyChallengeCard()
+
+                FavoritesPreview()
 
                 Text("Game library")
                     .font(.sectionTitle)
@@ -66,10 +68,18 @@ struct HomeView: View {
             Text(greeting)
                 .font(.displayTitle)
                 .foregroundStyle(Theme.primaryText)
-            Text("Rediscover the love that brought you together.")
+            Text(app.lastPlayedNote ?? tagline)
                 .foregroundStyle(Theme.secondaryText)
+                .accessibilityIdentifier("lastPlayed")
         }
         .accessibilityElement(children: .combine)
+    }
+
+    private var tagline: String {
+        switch app.profile.stage {
+        case .gettingCloser: return "Get to know each other a little more tonight."
+        case .inLove, nil: return "Rediscover the love that brought you together."
+        }
     }
 
     private var greeting: String {
@@ -81,6 +91,35 @@ struct HomeView: View {
 
     private func unlockedCount(_ game: GameID) -> Int {
         app.library.items(for: game).filter(app.policy.isUnlocked).count
+    }
+}
+
+/// Up to three hearted prompts, so a favorite is one glance away. The full list lives in Journey.
+private struct FavoritesPreview: View {
+    @Environment(AppModel.self) private var app
+
+    var body: some View {
+        let favorites = app.favorites
+        if !favorites.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                Label("Your favorites", systemImage: "heart.fill")
+                    .font(.headline)
+                    .foregroundStyle(Theme.highlight)
+                ForEach(favorites.prefix(3)) { item in
+                    Text(item.text)
+                        .foregroundStyle(Theme.primaryText)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if favorites.count > 3 {
+                    Text("\(favorites.count - 3) more in Journey")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.secondaryText)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .lqCard()
+            .accessibilityElement(children: .combine)
+        }
     }
 }
 
@@ -114,6 +153,7 @@ private struct ContinueSessionCard: View {
 
 private struct FeaturedGameCard: View {
     let definition: GameDefinition
+    let stage: RelationshipStage?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -129,7 +169,7 @@ private struct FeaturedGameCard: View {
             }
             Text("“\(definition.example)”")
                 .italic()
-            Text(definition.summary)
+            Text(definition.summary(for: stage))
                 .font(.subheadline)
         }
         .foregroundStyle(Color(hex: BrandPalette.cream))

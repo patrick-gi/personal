@@ -1,50 +1,60 @@
-truth|gentle|fu,co|2|Share a favorite memory of us that you have never told me you loved.
-truth|gentle|fu|2|What is the most embarrassing thing you did trying to impress me?
-truth|gentle|fu,ro|2|What did you think the first time you saw me smile?
-truth|gentle|fu|2|What is a guilty-pleasure song you secretly love?
-truth|gentle|co|2|What is one thing you wish I asked you about more often?
-truth|gentle|fu|2|Which of my friends or family members makes you laugh the most?
-truth|gentle|ro|2|What is your favorite thing about the way I say your name?
-truth|gentle|fu|2|What is a habit of mine you have secretly picked up?
-truth|gentle|fu,ro|2|Have you ever rehearsed something sweet to say to me? What was it?
-truth|gentle|co|3|What is one dream you have not shared with many people?
-truth|warm|ro,in|3|What is the most romantic thing I have ever done for you?
-truth|warm|co,rc|3|When did you last feel a little jealous, and what helped you feel secure?
-truth|warm|ro|2|What is something about me you find irresistible?
-truth|warm|fu,ro|2|What was your first thought when I first held your hand?
-truth|warm|co|3|What is one thing you appreciate about me that you rarely say?
-truth|warm|ro,in|3|What is your favorite way to wake up next to me, or to start the day together?
-truth|warm|fu|2|What is the cheesiest pickup line you would use on me?
-truth|bold|ro,in|3|What romantic moment with me do you replay in your mind?
-truth|bold|ro,in|3|What is something I do that instantly makes you want to kiss me?
-truth|bold|ro,in|3|Describe your ideal romantic night with me in three words.
-truth|warm|co,rc|3|What is a small promise you would like to make to me today?
-truth|gentle|fu|2|If our relationship were a movie genre, what would it be?
-truth|warm|ro|2|When do you think I look the most attractive?
-truth|bold|ro,in|3|What is a new way you would like me to show you affection?
-truth|warm|co|3|What is something you are proud of that you want me to know about?
-dare|gentle|fu,ro|3|Plan a thoughtful surprise for your partner this week and tell them only the day it will happen.
-dare|gentle|fu|2|Do your best impression of your partner ordering at a restaurant.
-dare|gentle|fu,ro|2|Serenade your partner with the chorus of any love song.
-dare|gentle|ro|2|Give your partner three genuine compliments in under thirty seconds.
-dare|gentle|fu|3|Draw a portrait of your partner in sixty seconds and present it proudly.
-dare|gentle|fu,qt|3|Teach your partner a dance move, a handshake or a trick in under two minutes.
-dare|gentle|ro|2|Write your partner's name inside a heart somewhere they will find it later.
-dare|gentle|fu|2|Speak only in compliments for the next two turns.
-dare|gentle|ro,co|2|Send your partner a voice note telling them why you love them, while they watch.
-dare|gentle|fu|2|Describe your partner using only food comparisons.
-dare|warm|ro,in|2|Give your partner a kiss on the forehead and tell them one thing you admire.
-dare|warm|ro|3|Hold your partner's hands and describe your favorite thing about their face.
-dare|warm|ro,in|3|Give your partner a one-minute foot, hand or shoulder rub, checking in on pressure.
-dare|warm|fu,ro|3|Re-enact the moment you first met, playing yourselves.
-dare|warm|ro|2|Plan your next date in thirty seconds and announce it like a game-show host.
-dare|warm|ro,in|2|Whisper something sweet in your partner's ear.
-dare|warm|fu|3|Let your partner choose a song and dance to it for thirty seconds.
-dare|warm|ro,qt|3|Make your partner a drink or snack and serve it with a toast to them.
-dare|bold|ro,in|2|Kiss your partner somewhere other than their lips, with their permission.
-dare|bold|ro,in|3|Slow dance with your partner with no music, only humming.
-dare|bold|ro,in|3|Look into your partner's eyes and describe the moment you were most attracted to them.
-dare|bold|ro,in|2|Give your partner a lingering hug and tell them what you love about holding them.
-dare|warm|ro,co|3|Write a three-sentence love poem for your partner and read it dramatically.
-dare|warm|fu,ro|3|Pose for a romantic photo together in the style of a movie poster.
-dare|bold|ro,in|3|Tell your partner what you would plan for a surprise romantic evening, in detail.
+truth|gentle|fu,co|2|Share a favorite memory of us that you have never told me you loved.|any
+truth|gentle|fu|2|What is the most embarrassing thing you did trying to impress me?|any
+truth|gentle|fu,ro|2|What did you think the first time you saw me smile?|any
+truth|gentle|fu|2|What is a guilty-pleasure song you secretly love?|any
+truth|gentle|co|2|What is one thing you wish I asked you about more often?|any
+truth|gentle|fu|2|Which of my friends or family members makes you laugh the most?|any
+truth|gentle|ro|2|What is your favorite thing about the way I say your name?|any
+truth|gentle|fu|2|What is a habit of mine you have secretly picked up?|any
+truth|gentle|fu,ro|2|Have you ever rehearsed something sweet to say to me? What was it?|any
+truth|gentle|co|3|What is one dream you have not shared with many people?|any
+truth|warm|ro,in|3|What is the most romantic thing I have ever done for you?|any
+truth|warm|co,rc|3|When did you last feel a little jealous, and what helped you feel secure?|any
+truth|warm|ro|2|What is something about me you find irresistible?|any
+truth|warm|fu,ro|2|What was your first thought when I first held your hand?|any
+truth|warm|co|3|What is one thing you appreciate about me that you rarely say?|any
+truth|warm|ro,in|3|What is your favorite way to wake up next to me, or to start the day together?|any
+truth|warm|fu|2|What is the cheesiest pickup line you would use on me?|any
+truth|bold|ro,in|3|What romantic moment with me do you replay in your mind?|any
+truth|bold|ro,in|3|What is something I do that instantly makes you want to kiss me?|any
+truth|bold|ro,in|3|Describe your ideal romantic night with me in three words.|any
+truth|warm|co,rc|3|What is a small promise you would like to make to me today?|any
+truth|gentle|fu|2|If our relationship were a movie genre, what would it be?|any
+truth|warm|ro|2|When do you think I look the most attractive?|any
+truth|bold|ro,in|3|What is a new way you would like me to show you affection?|any
+truth|warm|co|3|What is something you are proud of that you want me to know about?|any
+dare|gentle|fu,ro|3|Plan a thoughtful surprise for your partner this week and tell them only the day it will happen.|any
+dare|gentle|fu|2|Do your best impression of your partner ordering at a restaurant.|any
+dare|gentle|fu,ro|2|Serenade your partner with the chorus of any love song.|any
+dare|gentle|ro|2|Give your partner three genuine compliments in under thirty seconds.|any
+dare|gentle|fu|3|Draw a portrait of your partner in sixty seconds and present it proudly.|any
+dare|gentle|fu,qt|3|Teach your partner a dance move, a handshake or a trick in under two minutes.|any
+dare|gentle|ro|2|Write your partner's name inside a heart somewhere they will find it later.|any
+dare|gentle|fu|2|Speak only in compliments for the next two turns.|any
+dare|gentle|ro,co|2|Send your partner a voice note telling them why you love them, while they watch.|any
+dare|gentle|fu|2|Describe your partner using only food comparisons.|any
+dare|warm|ro,in|2|Give your partner a kiss on the forehead and tell them one thing you admire.|any
+dare|warm|ro|3|Hold your partner's hands and describe your favorite thing about their face.|any
+dare|warm|ro,in|3|Give your partner a one-minute foot, hand or shoulder rub, checking in on pressure.|any
+dare|warm|fu,ro|3|Re-enact the moment you first met, playing yourselves.|any
+dare|warm|ro|2|Plan your next date in thirty seconds and announce it like a game-show host.|any
+dare|warm|ro,in|2|Whisper something sweet in your partner's ear.|any
+dare|warm|fu|3|Let your partner choose a song and dance to it for thirty seconds.|any
+dare|warm|ro,qt|3|Make your partner a drink or snack and serve it with a toast to them.|any
+dare|bold|ro,in|2|Kiss your partner somewhere other than their lips, with their permission.|any
+dare|bold|ro,in|3|Slow dance with your partner with no music, only humming.|any
+dare|bold|ro,in|3|Look into your partner's eyes and describe the moment you were most attracted to them.|any
+dare|bold|ro,in|2|Give your partner a lingering hug and tell them what you love about holding them.|any
+dare|warm|ro,co|3|Write a three-sentence love poem for your partner and read it dramatically.|any
+dare|warm|fu,ro|3|Pose for a romantic photo together in the style of a movie poster.|any
+dare|bold|ro,in|3|Tell your partner what you would plan for a surprise romantic evening, in detail.|any
+truth|gentle|fu,ro|2|What did you do to get ready for our first date?|new
+truth|gentle|fu|2|What is something you wanted to ask me on our first date but didn't?|new
+truth|gentle|ro|2|What was your first impression of my smile?|new
+dare|gentle|fu|2|Tell your partner a fun fact about yourself they don't know yet.|new
+dare|gentle|fu,ro|3|Show your partner your favorite photo of yourself as a kid and tell the story.|new
+truth|warm|ro|2|When did you first want to hold my hand?|new
+dare|warm|ro|2|Text a friend one nice thing about your partner, then show your partner what you wrote.|new
+truth|warm|ro,in|2|What is something you have been wanting to tell me but felt shy about?|new
+dare|warm|ro,fu|3|Plan a surprise mini date for this week and give your partner one clue.|new
+dare|bold|ro,in|2|Tell your partner what you find most irresistible about them so far.|new

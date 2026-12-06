@@ -23,6 +23,18 @@ public struct GameDefinition: Sendable, Identifiable, Hashable {
     /// SF Symbol name used by the app.
     public let symbolName: String
 
+    /// Cards are dealt in round order (round1, round2, round3), shuffled only within a round.
+    public var dealsInRounds: Bool { id == .gettingCloser }
+
+    /// Home and setup wording adjusted to where the couple is. Falls back to `summary`.
+    public func summary(for stage: RelationshipStage?) -> String {
+        switch (id, stage) {
+        case (.fallInLoveAgain, .gettingCloser?): return "Talk about the moments you're already treasuring together."
+        case (.buildOurFuture, .gettingCloser?): return "Share hopes and plans, at whatever pace feels right."
+        default: return summary
+        }
+    }
+
     public var usesTurns: Bool {
         switch mechanic {
         case .turnPrompts, .prediction, .truthOrDare: return true
@@ -73,7 +85,23 @@ public enum GameCatalog {
                        summary: "One optional daily activity. Go at your own pace.",
                        example: "Day 1: Share three things you appreciate.",
                        mechanic: .daily, symbolName: "calendar"),
+        GameDefinition(id: .gettingCloser, title: "Getting Closer",
+                       summary: "For two people early on who both want to know each other. Questions get gradually deeper.",
+                       example: "When do you feel most like yourself?",
+                       mechanic: .turnPrompts, symbolName: "bubble.left.and.bubble.right"),
     ]
+
+    /// Games featured on Home, by stage. With no stage set, every game except 30 Days rotates.
+    public static func featuredRotation(for stage: RelationshipStage?) -> [GameID] {
+        switch stage {
+        case .gettingCloser?:
+            return [.gettingCloser, .knowYourPartner, .dateNightRoulette, .truthOrDare, .reigniteSpark, .walkInMyShoes, .loveLanguage]
+        case .inLove?:
+            return [.fallInLoveAgain, .theUnspoken, .loveLanguage, .reigniteSpark, .buildOurFuture, .dateNightRoulette, .knowYourPartner, .walkInMyShoes, .truthOrDare]
+        case nil:
+            return GameID.allCases.filter { $0 != .thirtyDays }
+        }
+    }
 
     public static func definition(for id: GameID) -> GameDefinition {
         // `all` covers every case; the test suite asserts it.

@@ -24,9 +24,40 @@ final class LocalStoreTests: XCTestCase {
         XCTAssertEqual(app.profile.goals, [.fun, .romance])
     }
 
+    func testStageIsOptionalAndSaved() {
+        XCTAssertNil(app.profile.stage, "nobody is put in a stage by default")
+        app.completeOnboarding(goals: [], stage: .gettingCloser)
+        XCTAssertEqual(app.profile.stage, .gettingCloser)
+        app.updateProfile { $0.stage = nil }
+        XCTAssertNil(app.profile.stage)
+    }
+
     func testSoundIsOffByDefault() {
         XCTAssertFalse(app.profile.soundEnabled)
         XCTAssertFalse(app.feedback.soundEnabled)
+    }
+
+    func testAmbientMusicIsOffByDefault() {
+        XCTAssertFalse(app.profile.ambientMusicEnabled)
+        XCTAssertFalse(app.feedback.ambientEnabled)
+    }
+
+    func testFavoritesToggleAndLastPlayedNote() {
+        let item = app.library.items(for: .reigniteSpark)[0]
+        XCTAssertFalse(app.isFavorite(item))
+        app.toggleFavorite(item)
+        XCTAssertTrue(app.isFavorite(item))
+        XCTAssertEqual(app.favorites.map(\.id), [item.id])
+        app.toggleFavorite(item)
+        XCTAssertTrue(app.favorites.isEmpty)
+
+        XCTAssertNil(app.lastPlayedNote)
+        var session = app.makeSession(config: SessionConfig(gameID: .fallInLoveAgain, seed: 2))
+        session.send(.begin)
+        session.send(.confirmHandoff)
+        session.send(.complete)
+        _ = app.finish(session)
+        XCTAssertTrue(app.lastPlayedNote?.contains("Fall in Love Again") ?? false)
     }
 
     func testInterruptedSessionSurvivesAndExcludesPrivateAnswers() throws {
@@ -64,6 +95,7 @@ final class LocalStoreTests: XCTestCase {
         app.completeOnboarding(goals: [.fun])
         app.saveReflection("We laughed a lot", game: .reigniteSpark)
         app.store.markDayCompleted(2)
+        app.toggleFavorite(app.library.items(for: .reigniteSpark)[0])
         var session = app.makeSession(config: SessionConfig(gameID: .reigniteSpark, seed: 1))
         session.send(.begin)
         app.persistActive(session)
@@ -73,6 +105,7 @@ final class LocalStoreTests: XCTestCase {
         XCTAssertFalse(app.profile.hasCompletedOnboarding)
         XCTAssertTrue(app.store.reflections().isEmpty)
         XCTAssertTrue(app.store.thirtyDayProgress().completedDays.isEmpty)
+        XCTAssertTrue(app.favorites.isEmpty)
         XCTAssertNil(app.activeSnapshot)
         XCTAssertEqual(app.store.journeyStats().sessionsPlayed, 0)
         XCTAssertEqual(app.policy.ownedProducts, [.lifetime], "purchases are not local data")

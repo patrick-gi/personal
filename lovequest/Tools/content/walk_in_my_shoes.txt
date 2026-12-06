@@ -1,50 +1,60 @@
-everyday|gentle|co,rc|5|After a stressful day, one of you comes home quiet. How could we support each other in that moment?
-everyday|gentle|co|5|One partner plans a surprise outing, but the other is exhausted. How could both feel cared for?
-everyday|gentle|co|5|A fictional couple both want the last evening of the weekend for different plans. What fair compromise could they find?
-everyday|gentle|co,qt|5|A friend cancels on one partner at the last minute. How could the other partner help them feel better?
-everyday|gentle|co|5|One partner gets exciting news while the other had a terrible day. How could they share both moments?
-everyday|gentle|co|5|A couple disagrees about how tidy the home should be. How could each see the other's view?
-everyday|gentle|co,fu|5|One partner loves crowded parties and the other prefers small dinners. How could they plan a weekend both enjoy?
-everyday|gentle|co|5|One partner forgets a small promise. How could they repair it, and how could the other respond kindly?
-everyday|gentle|co|5|A couple has different ideas about how to spend a holiday. What questions could help them decide?
-everyday|gentle|co,rc|5|One partner wants to talk right away after a disagreement; the other needs time. How could they meet in the middle?
-perspective|gentle|co|5|Imagine you are your partner on a typical Monday morning. Describe what that feels like.
-perspective|gentle|co,rc|5|Describe your partner's favorite part of their day from their point of view. Let them correct you.
-perspective|gentle|co|5|What do you think is the hardest part of your partner's week? Ask if you are right.
-perspective|gentle|co|5|Imagine you are your partner meeting you for the first time. What would you notice?
-perspective|gentle|co,fu|5|Swap roles: explain one of your partner's hobbies as if it were your own passion.
-perspective|gentle|co|5|What is one thing your partner does for you that you might not see all of the effort behind?
-perspective|gentle|co,rc|5|Imagine your partner is having a great day. What made it great, from their perspective?
-perspective|gentle|co|5|Describe how your partner might feel walking into a room full of strangers.
-everyday|gentle|co,qt|5|A couple both feel too busy to see each other. What could each partner try first?
-everyday|gentle|co|5|One partner feels left out when the other spends time on a phone. How could they talk about it without blame?
-perspective|warm|co,rc|5|Imagine you are your partner after an argument with you. What would you need to hear?
-everyday|warm|co|5|A fictional couple feels they are drifting apart. What three small steps could they take this week?
-everyday|warm|co|5|One partner receives criticism at work and brings the mood home. How could the other respond with care?
-perspective|warm|co,in|5|Describe what you think makes your partner feel loved, using their words rather than yours.
-everyday|warm|co|5|A couple disagrees about how much time to spend with extended family. How could each partner feel heard?
-perspective|warm|co|5|Imagine you are your partner hearing a sincere apology from you. What would make it feel real?
-everyday|warm|co,rc|5|One partner feels their efforts go unnoticed. How could the other show they see them?
-perspective|warm|co|5|Describe a worry your partner might have that they rarely talk about. Ask gently if you are close.
-everyday|warm|co|5|A fictional couple both want to be right in a disagreement. What could help them focus on being a team?
-perspective|warm|co,rc|5|Swap seats and answer this as your partner: "What I need most from my partner right now is..."
-everyday|warm|co|5|One partner wants to try something new together; the other feels nervous. How could they support each other?
-perspective|warm|co|5|Imagine your partner is grieving or disappointed. What would comfort look like for them?
-everyday|warm|co,qt|5|A couple's routines have become autopilot. What could each partner change to bring back curiosity?
-perspective|warm|co,in|5|Describe a moment when your partner felt really proud, as if you were telling it from their eyes.
-everyday|warm|co|5|A fictional couple has different spending styles. How could they understand each other without judgment?
-perspective|warm|co|5|What might your partner wish you asked them about more often? Ask it now.
-everyday|warm|co,rc|5|One partner feels anxious when plans change suddenly. How could the other help?
-perspective|warm|co,rc|5|Imagine you are your partner looking back on this year. What would they be most grateful for?
-everyday|warm|co|5|A fictional couple both feel tired and short-tempered. What could each do to avoid a needless argument?
-perspective|warm|co|5|Describe what your partner might be thinking right now. Let them share what they are really thinking.
-everyday|warm|co,rc|5|One partner made a mistake and feels embarrassed. How could the other make it safe to talk about?
-perspective|warm|co|5|Imagine your partner is describing you to a friend. What would they say about your best moments?
-everyday|warm|co|5|A couple disagrees on how to celebrate a milestone. How could they create a plan that honors both?
-perspective|warm|co,rc|5|Swap roles: describe your relationship from your partner's point of view in three sentences.
-everyday|warm|co|5|One partner needs more reassurance than usual during a hard season. What could that look like?
-perspective|warm|co,in|5|What would your partner say makes them feel safest with you? Check with them.
-everyday|warm|co,rc|5|A fictional couple wants to rebuild trust after a small broken promise. What steps could they take together?
-perspective|warm|co|5|Imagine your partner after a long trip away from you. What would make the homecoming special for them?
-everyday|warm|co,rc|5|One partner feels overwhelmed by responsibilities. How could the couple share the load more fairly?
-perspective|warm|co,rc|5|Describe one way your partner sees the world that you have learned from.
+everyday|gentle|co,rc|5|After a stressful day, one of you comes home quiet. How could we support each other in that moment?|any
+everyday|gentle|co|5|One partner plans a surprise outing, but the other is exhausted. How could both feel cared for?|any
+everyday|gentle|co|5|A fictional couple both want the last evening of the weekend for different plans. What fair compromise could they find?|any
+everyday|gentle|co,qt|5|A friend cancels on one partner at the last minute. How could the other partner help them feel better?|any
+everyday|gentle|co|5|One partner gets exciting news while the other had a terrible day. How could they share both moments?|any
+everyday|gentle|co|5|A couple disagrees about how tidy the home should be. How could each see the other's view?|any
+everyday|gentle|co,fu|5|One partner loves crowded parties and the other prefers small dinners. How could they plan a weekend both enjoy?|any
+everyday|gentle|co|5|One partner forgets a small promise. How could they repair it, and how could the other respond kindly?|any
+everyday|gentle|co|5|A couple has different ideas about how to spend a holiday. What questions could help them decide?|any
+everyday|gentle|co,rc|5|One partner wants to talk right away after a disagreement; the other needs time. How could they meet in the middle?|any
+perspective|gentle|co|5|Imagine you are your partner on a typical Monday morning. Describe what that feels like.|any
+perspective|gentle|co,rc|5|Describe your partner's favorite part of their day from their point of view. Let them correct you.|any
+perspective|gentle|co|5|What do you think is the hardest part of your partner's week? Ask if you are right.|any
+perspective|gentle|co|5|Imagine you are your partner meeting you for the first time. What would you notice?|any
+perspective|gentle|co,fu|5|Swap roles: explain one of your partner's hobbies as if it were your own passion.|any
+perspective|gentle|co|5|What is one thing your partner does for you that you might not see all of the effort behind?|any
+perspective|gentle|co,rc|5|Imagine your partner is having a great day. What made it great, from their perspective?|any
+perspective|gentle|co|5|Describe how your partner might feel walking into a room full of strangers.|any
+everyday|gentle|co,qt|5|A couple both feel too busy to see each other. What could each partner try first?|any
+everyday|gentle|co|5|One partner feels left out when the other spends time on a phone. How could they talk about it without blame?|any
+perspective|warm|co,rc|5|Imagine you are your partner after an argument with you. What would you need to hear?|any
+everyday|warm|co|5|A fictional couple feels they are drifting apart. What three small steps could they take this week?|any
+everyday|warm|co|5|One partner receives criticism at work and brings the mood home. How could the other respond with care?|any
+perspective|warm|co,in|5|Describe what you think makes your partner feel loved, using their words rather than yours.|any
+everyday|warm|co|5|A couple disagrees about how much time to spend with extended family. How could each partner feel heard?|any
+perspective|warm|co|5|Imagine you are your partner hearing a sincere apology from you. What would make it feel real?|any
+everyday|warm|co,rc|5|One partner feels their efforts go unnoticed. How could the other show they see them?|any
+perspective|warm|co|5|Describe a worry your partner might have that they rarely talk about. Ask gently if you are close.|any
+everyday|warm|co|5|A fictional couple both want to be right in a disagreement. What could help them focus on being a team?|any
+perspective|warm|co,rc|5|Swap seats and answer this as your partner: "What I need most from my partner right now is..."|any
+everyday|warm|co|5|One partner wants to try something new together; the other feels nervous. How could they support each other?|any
+perspective|warm|co|5|Imagine your partner is grieving or disappointed. What would comfort look like for them?|any
+everyday|warm|co,qt|5|A couple's routines have become autopilot. What could each partner change to bring back curiosity?|any
+perspective|warm|co,in|5|Describe a moment when your partner felt really proud, as if you were telling it from their eyes.|any
+everyday|warm|co|5|A fictional couple has different spending styles. How could they understand each other without judgment?|any
+perspective|warm|co|5|What might your partner wish you asked them about more often? Ask it now.|any
+everyday|warm|co,rc|5|One partner feels anxious when plans change suddenly. How could the other help?|any
+perspective|warm|co,rc|5|Imagine you are your partner looking back on this year. What would they be most grateful for?|any
+everyday|warm|co|5|A fictional couple both feel tired and short-tempered. What could each do to avoid a needless argument?|any
+perspective|warm|co|5|Describe what your partner might be thinking right now. Let them share what they are really thinking.|any
+everyday|warm|co,rc|5|One partner made a mistake and feels embarrassed. How could the other make it safe to talk about?|any
+perspective|warm|co|5|Imagine your partner is describing you to a friend. What would they say about your best moments?|any
+everyday|warm|co|5|A couple disagrees on how to celebrate a milestone. How could they create a plan that honors both?|any
+perspective|warm|co,rc|5|Swap roles: describe your relationship from your partner's point of view in three sentences.|any
+everyday|warm|co|5|One partner needs more reassurance than usual during a hard season. What could that look like?|any
+perspective|warm|co,in|5|What would your partner say makes them feel safest with you? Check with them.|any
+everyday|warm|co,rc|5|A fictional couple wants to rebuild trust after a small broken promise. What steps could they take together?|any
+perspective|warm|co|5|Imagine your partner after a long trip away from you. What would make the homecoming special for them?|any
+everyday|warm|co,rc|5|One partner feels overwhelmed by responsibilities. How could the couple share the load more fairly?|any
+perspective|warm|co,rc|5|Describe one way your partner sees the world that you have learned from.|any
+everyday|gentle|co|5|A new couple is unsure how often to text. How could each say what they prefer?|new
+everyday|gentle|co|5|One partner is nervous about meeting the other's friends. How could the other help?|new
+everyday|gentle|co|5|A new couple has different ideas about splitting the bill. How could they talk about it kindly?|new
+perspective|gentle|co|5|Imagine being your partner before your first date. What might they have been feeling?|new
+everyday|gentle|co|5|One partner likes to plan dates and the other likes surprises. How could both enjoy it?|new
+everyday|warm|co|5|One partner moves faster in a new relationship than the other. How could they find a pace that feels good?|new
+perspective|warm|co|5|Imagine your partner telling a close friend about you. What would you hope they say?|new
+everyday|warm|co|5|A new couple has their first small misunderstanding. What could help them talk it through?|new
+everyday|warm|co|5|One partner has a busy season at work early in dating. How could they both stay close?|new
+perspective|warm|co|5|Describe how your partner might feel when they are getting to know your family.|new

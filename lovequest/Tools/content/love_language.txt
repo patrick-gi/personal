@@ -1,50 +1,60 @@
-words|gentle|ro,co|3|Choose one thoughtful action for tomorrow, and tell your partner which words of appreciation will go with it.
-acts|gentle|qt,ro|3|Choose one thoughtful action for tomorrow that would lighten your partner's load.
-words|gentle|co|3|Tell your partner one specific thing they did this week that you are thankful for.
-time|gentle|qt|3|Agree on a twenty-minute phone-free block this week just for the two of you.
-gifts|gentle|ro,fu|3|Describe a small, inexpensive gift that would make your partner smile, and why.
-touch|gentle|in,ro|3|Ask your partner which everyday touch feels most comforting, then offer it now.
-acts|gentle|qt|3|Ask your partner which chore they dislike most and offer to take it on once this week.
-words|gentle|ro|3|Leave your partner a sticky note with an encouraging message somewhere they will find it tomorrow.
-time|gentle|qt,fu|4|Plan a walk together this week and choose a topic to talk about along the way.
-gifts|gentle|ro|3|Share which gift from your partner you have kept the longest and what it means to you.
-touch|gentle|in|3|Hold hands for the rest of this round.
-acts|gentle|co,qt|3|Ask: "What is one thing I can take off your plate this week?" and listen fully.
-words|gentle|co,ro|3|Finish this sentence for your partner: "I admire the way you..."
-time|gentle|qt|3|Choose a recurring mini ritual, such as morning coffee together, to start this week.
-gifts|gentle|fu,ro|4|Pick an object in the room that reminds you of your partner and explain why.
-touch|warm|in,ro|3|Offer your partner a hug that lasts at least twenty seconds.
-words|gentle|co|3|Describe your partner's best quality in a single sentence.
-acts|gentle|qt|3|Prepare your partner's favorite drink or snack the next time they are tired.
-time|warm|qt,rc|4|Tell your partner which activity together makes you feel most connected, and schedule it.
-gifts|gentle|ro|3|Plan a "just because" treat for your partner under a small budget you agree on.
-reflection|gentle|co|4|Each rank words, acts, gifts, time and touch from most to least meaningful. Compare your lists.
-reflection|gentle|co,rc|4|Share how you think your partner most likes to receive love. Ask if you are right.
-reflection|warm|co|4|Share one way you show love that your partner might not notice. Explain it.
-reflection|warm|co,rc|4|Ask your partner: "How did your family show love when you were growing up?"
-words|warm|ro,co|3|Send your partner a midday message tomorrow that tells them what you love about them.
-acts|warm|qt,rc|4|Choose a small project or errand your partner has been putting off and do it together.
-time|warm|qt,ro|4|Plan a "no rush" evening where you both silence notifications for an hour.
-touch|warm|in|3|Ask your partner where they carry tension and offer a gentle, short massage there.
-gifts|warm|ro|4|Make a coupon for your partner that they can redeem for something they enjoy.
-words|warm|ro|3|Write down five words that describe your partner and give them the list.
-acts|warm|qt|3|Prepare something for your partner's morning tonight, such as setting out a mug or packing a snack.
-time|warm|qt,fu|5|Choose a short shared activity, such as a puzzle or a show episode, and agree when to do it.
-touch|warm|in,ro|3|Sit back to back or side by side and talk for two minutes while staying in contact.
-words|warm|co|3|Tell your partner about a time they made you feel strong.
-reflection|warm|co|4|Share one thing your partner does that fills your cup more than they realize.
-acts|warm|co,qt|4|Ask your partner what "being helpful" means to them on a stressful day.
-gifts|warm|ro,fu|4|Describe a gift your partner gave you that showed they really knew you.
-time|warm|qt,rc|4|Recall a time you felt your partner gave you their full attention. Thank them for it.
-reflection|warm|co,rc|4|Discuss one love language you each want to practice more this month.
-touch|warm|in|3|Ask your partner how they like to be greeted with touch when you reunite each day.
-words|warm|ro,in|3|Tell your partner three things you find attractive about their personality.
-acts|warm|ro|4|Plan a small act of service as a surprise for this weekend.
-time|warm|ro,qt|5|Plan a mini date at home: pick the food, the music and one question to ask each other.
-gifts|warm|ro|4|Agree on a small token you can exchange to mark special moments.
-touch|bold|in,ro|3|Ask your partner what kind of affectionate touch they would like more of, and agree on one to try.
-words|warm|ro|3|Record a short voice message for your partner to play on a hard day.
-acts|warm|qt,co|4|Choose one way each of you can make the other's mornings smoother this week.
-time|warm|qt,rc|5|Plan a monthly check-in date to talk about how you are both feeling.
-reflection|warm|co,rc|4|Each name one appreciation you will express daily for the next week.
-touch|bold|in,ro|3|Agree on a cuddle or closeness ritual for before you fall asleep tonight.
+words|gentle|ro,co|3|Choose one thoughtful action for tomorrow, and tell your partner which words of appreciation will go with it.|any
+acts|gentle|qt,ro|3|Choose one thoughtful action for tomorrow that would lighten your partner's load.|any
+words|gentle|co|3|Tell your partner one specific thing they did this week that you are thankful for.|any
+time|gentle|qt|3|Agree on a twenty-minute phone-free block this week just for the two of you.|any
+gifts|gentle|ro,fu|3|Describe a small, inexpensive gift that would make your partner smile, and why.|any
+touch|gentle|in,ro|3|Ask your partner which everyday touch feels most comforting, then offer it now.|any
+acts|gentle|qt|3|Ask your partner which chore they dislike most and offer to take it on once this week.|any
+words|gentle|ro|3|Leave your partner a sticky note with an encouraging message somewhere they will find it tomorrow.|any
+time|gentle|qt,fu|4|Plan a walk together this week and choose a topic to talk about along the way.|any
+gifts|gentle|ro|3|Share which gift from your partner you have kept the longest and what it means to you.|any
+touch|gentle|in|3|Hold hands for the rest of this round.|any
+acts|gentle|co,qt|3|Ask: "What is one thing I can take off your plate this week?" and listen fully.|any
+words|gentle|co,ro|3|Finish this sentence for your partner: "I admire the way you..."|any
+time|gentle|qt|3|Choose a recurring mini ritual, such as morning coffee together, to start this week.|any
+gifts|gentle|fu,ro|4|Pick an object in the room that reminds you of your partner and explain why.|any
+touch|warm|in,ro|3|Offer your partner a hug that lasts at least twenty seconds.|any
+words|gentle|co|3|Describe your partner's best quality in a single sentence.|any
+acts|gentle|qt|3|Prepare your partner's favorite drink or snack the next time they are tired.|any
+time|warm|qt,rc|4|Tell your partner which activity together makes you feel most connected, and schedule it.|any
+gifts|gentle|ro|3|Plan a "just because" treat for your partner under a small budget you agree on.|any
+reflection|gentle|co|4|Each rank words, acts, gifts, time and touch from most to least meaningful. Compare your lists.|any
+reflection|gentle|co,rc|4|Share how you think your partner most likes to receive love. Ask if you are right.|any
+reflection|warm|co|4|Share one way you show love that your partner might not notice. Explain it.|any
+reflection|warm|co,rc|4|Ask your partner: "How did your family show love when you were growing up?"|any
+words|warm|ro,co|3|Send your partner a midday message tomorrow that tells them what you love about them.|any
+acts|warm|qt,rc|4|Choose a small project or errand your partner has been putting off and do it together.|any
+time|warm|qt,ro|4|Plan a "no rush" evening where you both silence notifications for an hour.|any
+touch|warm|in|3|Ask your partner where they carry tension and offer a gentle, short massage there.|any
+gifts|warm|ro|4|Make a coupon for your partner that they can redeem for something they enjoy.|any
+words|warm|ro|3|Write down five words that describe your partner and give them the list.|any
+acts|warm|qt|3|Prepare something for your partner's morning tonight, such as setting out a mug or packing a snack.|any
+time|warm|qt,fu|5|Choose a short shared activity, such as a puzzle or a show episode, and agree when to do it.|any
+touch|warm|in,ro|3|Sit back to back or side by side and talk for two minutes while staying in contact.|any
+words|warm|co|3|Tell your partner about a time they made you feel strong.|any
+reflection|warm|co|4|Share one thing your partner does that fills your cup more than they realize.|any
+acts|warm|co,qt|4|Ask your partner what "being helpful" means to them on a stressful day.|any
+gifts|warm|ro,fu|4|Describe a gift your partner gave you that showed they really knew you.|any
+time|warm|qt,rc|4|Recall a time you felt your partner gave you their full attention. Thank them for it.|any
+reflection|warm|co,rc|4|Discuss one love language you each want to practice more this month.|any
+touch|warm|in|3|Ask your partner how they like to be greeted with touch when you reunite each day.|any
+words|warm|ro,in|3|Tell your partner three things you find attractive about their personality.|any
+acts|warm|ro|4|Plan a small act of service as a surprise for this weekend.|any
+time|warm|ro,qt|5|Plan a mini date at home: pick the food, the music and one question to ask each other.|any
+gifts|warm|ro|4|Agree on a small token you can exchange to mark special moments.|any
+touch|bold|in,ro|3|Ask your partner what kind of affectionate touch they would like more of, and agree on one to try.|any
+words|warm|ro|3|Record a short voice message for your partner to play on a hard day.|any
+acts|warm|qt,co|4|Choose one way each of you can make the other's mornings smoother this week.|any
+time|warm|qt,rc|5|Plan a monthly check-in date to talk about how you are both feeling.|any
+reflection|warm|co,rc|4|Each name one appreciation you will express daily for the next week.|any
+touch|bold|in,ro|3|Agree on a cuddle or closeness ritual for before you fall asleep tonight.|any
+reflection|gentle|co|4|Guess which way your partner most likes to receive affection, then ask them.|new
+words|gentle|ro|3|Tell your partner one thing they did recently that made you feel special.|new
+time|gentle|qt|3|Plan your next phone-free hour together, choosing the place and the activity.|new
+gifts|gentle|ro,fu|3|Describe a tiny gift under five dollars that would make your partner smile.|new
+acts|gentle|qt|3|Ask your partner one thing you could do this week to make their day easier.|new
+touch|warm|in|3|Ask your partner what kind of touch feels comfortable at this point, and respect the answer.|new
+words|warm|ro|3|Send your partner a good-morning message tomorrow that tells them what you like about them.|new
+reflection|warm|co|4|Share how love and affection were shown in the home you grew up in.|new
+time|warm|qt,ro|4|Pick something new to try together this month that neither of you has done.|new
+acts|warm|ro|4|Choose a small, thoughtful act you will do for your partner before your next date.|new

@@ -8,13 +8,27 @@ struct SettingsView: View {
     @State private var eraseError: String?
     @State private var reminderDenied = false
     @State private var goals: Set<RelationshipGoal> = []
+    @State private var stage: RelationshipStage?
 
     var body: some View {
         let _ = app.dataVersion
         Form {
+            Section {
+                TextField("Partner 1 nickname", text: nicknameBinding(\.nicknameA))
+                    .textContentType(.nickname)
+                TextField("Partner 2 nickname", text: nicknameBinding(\.nicknameB))
+                    .textContentType(.nickname)
+            } header: {
+                Text("Your names")
+            } footer: {
+                Text("Optional. Shown on the home screen and during games.")
+            }
+
             Section("Sound & haptics") {
                 Toggle("Sound effects", isOn: binding(\.soundEnabled))
                     .accessibilityHint("Off by default. Sounds only play when you tap.")
+                Toggle("Ambient music", isOn: binding(\.ambientMusicEnabled))
+                    .accessibilityHint("Off by default. A soft original loop that plays quietly during games.")
                 Toggle("Haptics", isOn: binding(\.hapticsEnabled))
             }
 
@@ -31,6 +45,16 @@ struct SettingsView: View {
                 Text(reminderDenied
                      ? "Notifications are turned off for LoveQuest. You can allow them in the Settings app."
                      : "A neutral nudge like “A little time together?”. Nothing personal ever appears on your lock screen.")
+            }
+
+            Section {
+                StagePicker(stage: $stage)
+                    .listRowBackground(Color.clear)
+                    .onChange(of: stage) { _, newValue in app.updateProfile { $0.stage = newValue } }
+            } header: {
+                Text("Where are you together?")
+            } footer: {
+                Text("Shapes the featured game and which cards appear. Leave both unselected to see everything.")
             }
 
             Section {
@@ -63,7 +87,7 @@ struct SettingsView: View {
                 Button("Erase local data", role: .destructive) { confirmErase = true }
                     .accessibilityIdentifier("eraseData")
             } footer: {
-                Text("Deletes preferences, nicknames, progress, saved reflections and any paused session from this device. It does not delete your Apple purchase history; use Restore Purchases afterwards if needed.")
+                Text("Deletes preferences, nicknames, progress, favorites, saved reflections and any paused session from this device. It does not delete your Apple purchase history; use Restore Purchases afterwards if needed.")
             }
 
             Section {
@@ -76,7 +100,10 @@ struct SettingsView: View {
         .scrollContentBackground(.hidden)
         .lqScreenBackground()
         .navigationTitle("Settings")
-        .onAppear { goals = app.profile.goals }
+        .onAppear {
+            goals = app.profile.goals
+            stage = app.profile.stage
+        }
         .confirmationDialog("Erase all local data?", isPresented: $confirmErase, titleVisibility: .visible) {
             Button("Erase everything", role: .destructive) {
                 do { try app.eraseLocalData() } catch { eraseError = "Couldn't erase data. Please try again." }
@@ -97,6 +124,11 @@ struct SettingsView: View {
                 set: { value in app.updateProfile { $0[keyPath: keyPath] = value } })
     }
 
+    private func nicknameBinding(_ keyPath: ReferenceWritableKeyPath<UserProfile, String>) -> Binding<String> {
+        Binding(get: { app.profile[keyPath: keyPath] },
+                set: { value in app.updateProfile { $0[keyPath: keyPath] = String(value.prefix(24)) } })
+    }
+
     private var reminderTime: Binding<Date> {
         Binding(get: {
             Calendar.current.date(bySettingHour: app.profile.reminderHour, minute: app.profile.reminderMinute, second: 0, of: Date()) ?? Date()
@@ -112,7 +144,7 @@ struct PrivacyInfoView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 InfoBlock(title: "No account", text: "LoveQuest has no sign-up, login, email or password.")
-                InfoBlock(title: "Stays on this device", text: "Preferences, progress and saved reflections are stored only on this device, protected by iOS data protection and excluded from iCloud and computer backups. LoveQuest has no servers and sends nothing to us or anyone else.")
+                InfoBlock(title: "Stays on this device", text: "Preferences, progress, favorite prompts and saved reflections are stored only on this device, protected by iOS data protection and excluded from iCloud and computer backups. LoveQuest has no servers and sends nothing to us or anyone else.")
                 InfoBlock(title: "Private answers aren't saved", text: "Answers typed in Know Your Partner are kept in memory only for the current round and cleared when you move on. They are never written to storage or logs.")
                 InfoBlock(title: "No tracking", text: "No analytics, advertising or tracking tools of any kind.")
                 InfoBlock(title: "Apple services", text: "Purchases and restores are processed by Apple through the App Store. Apple's privacy policy applies to those transactions. Reminders are local notifications scheduled on your device.")

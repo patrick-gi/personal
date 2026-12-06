@@ -57,8 +57,9 @@ final class AppModel {
 
     // MARK: Onboarding & preferences
 
-    func completeOnboarding(goals: Set<RelationshipGoal>) {
+    func completeOnboarding(goals: Set<RelationshipGoal>, stage: RelationshipStage? = nil) {
         profile.goals = goals
+        profile.stage = stage
         profile.hasCompletedOnboarding = true
         store.save()
         dataVersion += 1
@@ -74,6 +75,33 @@ final class AppModel {
     private func applyFeedbackPreferences() {
         feedback.soundEnabled = profile.soundEnabled
         feedback.hapticsEnabled = profile.hapticsEnabled
+        feedback.ambientEnabled = profile.ambientMusicEnabled
+    }
+
+    // MARK: Favorites & last played
+
+    func isFavorite(_ item: ContentItem) -> Bool {
+        _ = dataVersion
+        return store.isFavorite(item.id)
+    }
+
+    func toggleFavorite(_ item: ContentItem) {
+        if store.toggleFavorite(item.id) { feedback.tap() }
+        dataVersion += 1
+    }
+
+    /// Favorite prompts, newest first. Items no longer in the bundle are skipped.
+    var favorites: [ContentItem] {
+        _ = dataVersion
+        return store.favoriteIDs().compactMap(library.item(id:))
+    }
+
+    /// "Last played Reignite the Spark, yesterday", or nil before the first session.
+    var lastPlayedNote: String? {
+        _ = dataVersion
+        guard let last = store.sessionRecords().first, let game = last.gameID else { return nil }
+        let when = RelativeDateTimeFormatter().localizedString(for: last.endedAt, relativeTo: Date())
+        return "Last played \(GameCatalog.definition(for: game).title), \(when)"
     }
 
     // MARK: Reminders

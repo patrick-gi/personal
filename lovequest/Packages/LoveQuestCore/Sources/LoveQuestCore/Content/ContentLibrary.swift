@@ -62,10 +62,10 @@ public struct ContentLibrary: Sendable {
             .sorted { ($0.dayNumber ?? 0) < ($1.dayNumber ?? 0) }
     }
 
-    /// The featured game for a given calendar day rotates through the catalog deterministically.
-    public func featuredGame(on date: Date, calendar: Calendar = .current) -> GameID {
+    /// The featured game for a given calendar day rotates deterministically through the games that suit the stage.
+    public func featuredGame(on date: Date, stage: RelationshipStage? = nil, calendar: Calendar = .current) -> GameID {
         let day = calendar.ordinality(of: .day, in: .era, for: date) ?? 0
-        let games = GameID.allCases.filter { $0 != .thirtyDays }
+        let games = GameCatalog.featuredRotation(for: stage)
         return games[day % games.count]
     }
 }

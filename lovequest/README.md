@@ -2,7 +2,7 @@
 
 **HinovaIQ LLC** · *Reconnect. Reignite. Fall in Love Again.*
 
-A native SwiftUI couples game for iPhone and iPad. Two partners play together on one device, fully offline, with no account. It includes ten games, 500 original curated prompts, StoreKit 2 one-time purchases, and local-only data.
+A native SwiftUI couples game for iPhone and iPad. Two partners play together on one device, fully offline, with no account. It includes eleven games, 650 original curated prompts, a "Where are you together?" choice (Getting closer or Already in love), StoreKit 2 one-time purchases, and local-only data.
 
 > **Status:** source complete for the Week 1 to 3 scope, with Week 4 docs drafted. The pure-Swift core (content, engine, entitlements) **builds and passes 44 tests** on Swift 6.1 (Linux). The iOS app layer has **not been compiled yet**, because that needs Xcode on a Mac. See [Docs/BUILD_RESULTS.md](Docs/BUILD_RESULTS.md).
 
@@ -37,12 +37,13 @@ To sign for a device or TestFlight, set `DEVELOPMENT_TEAM` in `project.yml` (or 
 
 ## Editing content
 
-Prompts live in `Tools/content/<game>.txt`, one item per line: `category|comfort|goals|minutes|text`. Run `python3 Tools/generate_content.py` to rebuild `content.json`, then `swift test` in the package to validate it (uniqueness, schema, counts, 30 daily activities, free samples, disallowed wording). **Only append lines.** IDs come from line positions, so reordering would change saved progress references.
+Prompts live in `Tools/content/<game>.txt`, one item per line: `category|comfort|goals|minutes|text|stage`, where stage is `any`, `new` (fits two people early on) or `established` (assumes shared history). Run `python3 Tools/generate_content.py` to rebuild `content.json`, then `swift test` in the package to validate it (uniqueness, schema, counts, 30 daily activities, free samples, disallowed wording). **Only append lines.** IDs come from line positions, so reordering would change saved progress references.
 
 ## Key decisions
 
 - **Bundle ID** `com.hinovaiq.lovequest` and product IDs `com.hinovaiq.lovequest.<suffix>` are placeholders until the real bundle ID is registered. Change them in `project.yml`, `LoveQuest.storekit` and `StoreProduct.defaultBundleIdentifier`. The app derives product IDs from `Bundle.main.bundleIdentifier` at runtime.
-- **Free tier:** 15 cards in each of 9 games, plus days 1 to 7 and 5 bonus activities of 30 Days of Love (147 free items in total).
+- **Free tier:** 25 cards in each of 9 original games, 20 in Getting Closer, plus days 1 to 10 and 5 bonus activities of 30 Days of Love (265 free items in total). Paid packs hold 385 items. The free/paid split of the first 50 lines per game is frozen; appended lines are free for the first 5, then paid.
+- **Two audiences:** the optional stage in onboarding and Settings filters out cards that don't fit (for example "our first home" for a new couple) and changes the featured game and Home wording. With no stage chosen, everything shows. Copy says the app helps two people who both want to get closer; it never claims to make anyone fall in love, and the validator rejects wording like "make them fall" or "seduce".
 - **Store data is excluded from backups** because it can hold saved reflections. The trade-off is that progress does not move to a new phone. Revisit this if users ask for it.
 - **Swift 5 language mode** for the app target, to keep the first Xcode build low-risk. The core package already compiles with the Swift 6.1 compiler (in Swift 5 mode, tools version 5.10).
 

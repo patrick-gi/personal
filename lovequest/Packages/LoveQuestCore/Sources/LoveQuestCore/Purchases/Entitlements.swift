@@ -51,7 +51,7 @@ public enum StoreProduct: String, Codable, CaseIterable, Sendable, Identifiable 
     public var entitlementDescription: String {
         switch self {
         case .coreLibrary:
-            return "Unlocks the base content of all ten games. Does not include the Romantic or Marriage Reconnection expansions, or 30 Days of Love days 8 to 30."
+            return "Unlocks the base content of all eleven games. Does not include the Romantic or Marriage Reconnection expansions, or 30 Days of Love days 11 to 30."
         case .romancePack:
             return "Adds 30 romantic cards to Reignite the Spark, Romantic Truth or Dare and Love Language Challenge."
         case .reconnectPack:

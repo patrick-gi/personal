@@ -27,7 +27,7 @@ final class EntitlementTests: XCTestCase {
         let library = try ContentLibrary.bundled()
         let unlocked = library.items.filter(EntitlementPolicy.freeOnly.isUnlocked)
         XCTAssertTrue(unlocked.allSatisfy { $0.entitlement == .free })
-        XCTAssertGreaterThanOrEqual(unlocked.count, 100)
+        XCTAssertEqual(unlocked.count, 265)
     }
 
     func testEntitlementDescriptionsMatchContentCounts() throws {
@@ -104,9 +104,9 @@ final class JourneyTests: XCTestCase {
         XCTAssertEqual(p.suggestedDay(unlockedDays: Set(1...30)), 2)
         let library = try ContentLibrary.bundled()
         let freeDays = ThirtyDayProgress.unlockedDays(library: library, policy: .freeOnly)
-        XCTAssertEqual(freeDays, Set(1...7))
+        XCTAssertEqual(freeDays, Set(1...10))
         XCTAssertEqual(ThirtyDayProgress.unlockedDays(library: library, policy: EntitlementPolicy(ownedProducts: [.thirtyDays])), Set(1...30))
-        for d in 1...7 { p.markCompleted(day: d) }
+        for d in 1...10 { p.markCompleted(day: d) }
         XCTAssertNil(p.suggestedDay(unlockedDays: freeDays))
         XCTAssertFalse(p.isComplete)
     }

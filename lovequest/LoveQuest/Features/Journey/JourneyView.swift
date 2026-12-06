@@ -48,6 +48,31 @@ struct JourneyView: View {
             }
 
             Section {
+                let favorites = app.favorites
+                if favorites.isEmpty {
+                    Text("Tap the heart on any card to keep it here.")
+                        .foregroundStyle(Theme.secondaryText)
+                } else {
+                    ForEach(favorites) { item in
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(item.text)
+                                .foregroundStyle(Theme.primaryText)
+                            Text(GameCatalog.definition(for: item.gameId).title)
+                                .font(.caption)
+                                .foregroundStyle(Theme.secondaryText)
+                        }
+                    }
+                    .onDelete { offsets in
+                        for index in offsets { app.toggleFavorite(favorites[index]) }
+                    }
+                }
+            } header: {
+                Text("Favorite prompts")
+            } footer: {
+                Text("Stored only on this device. Swipe to remove.")
+            }
+
+            Section {
                 if reflections.isEmpty {
                     Text("Reflections you choose to save after a session appear here.")
                         .foregroundStyle(Theme.secondaryText)

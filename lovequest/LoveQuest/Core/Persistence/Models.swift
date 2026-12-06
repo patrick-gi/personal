@@ -7,11 +7,14 @@ import LoveQuestCore
 final class UserProfile {
     var hasCompletedOnboarding: Bool = false
     var goalsRaw: [String] = []
+    /// "" means not chosen; otherwise a RelationshipStage raw value.
+    var stageRaw: String = ""
     var nicknameA: String = ""
     var nicknameB: String = ""
     var defaultComfortRaw: String = ComfortLevel.gentle.rawValue
     var defaultDurationMinutes: Int = 10
     var soundEnabled: Bool = false   // No autoplay audio by default.
+    var ambientMusicEnabled: Bool = false   // Opt-in only; plays during sessions once turned on.
     var hapticsEnabled: Bool = true
     var remindersEnabled: Bool = false
     var reminderHour: Int = 19
@@ -23,6 +26,11 @@ final class UserProfile {
     var goals: Set<RelationshipGoal> {
         get { Set(goalsRaw.compactMap(RelationshipGoal.init(rawValue:))) }
         set { goalsRaw = newValue.map(\.rawValue).sorted() }
+    }
+
+    var stage: RelationshipStage? {
+        get { RelationshipStage(rawValue: stageRaw) }
+        set { stageRaw = newValue?.rawValue ?? "" }
     }
 
     var defaultComfort: ComfortLevel {
@@ -79,6 +87,18 @@ final class ThirtyDayEntry {
     }
 }
 
+/// A prompt the couple hearted. Stores the content ID only.
+@Model
+final class FavoritePrompt {
+    @Attribute(.unique) var itemID: String = ""
+    var savedAt: Date = Date()
+
+    init(itemID: String, savedAt: Date = Date()) {
+        self.itemID = itemID
+        self.savedAt = savedAt
+    }
+}
+
 /// The interrupted session, if any. Holds an encoded `SessionSnapshot` (no private answers).
 @Model
 final class ActiveSessionRecord {
@@ -94,5 +114,6 @@ final class ActiveSessionRecord {
 enum PersistenceSchema {
     static let models: [any PersistentModel.Type] = [
         UserProfile.self, SessionRecord.self, SavedReflection.self, ThirtyDayEntry.self, ActiveSessionRecord.self,
+        FavoritePrompt.self,
     ]
 }
