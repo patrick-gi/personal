@@ -1,0 +1,93 @@
+import XCTest
+import SwiftData
+import LoveQuestCore
+@testable import LoveQuest
+
+@MainActor
+final class LocalStoreTests: XCTestCase {
+    var app: AppModel!
+
+    override func setUp() async throws {
+        let connectivity = ConnectivityMonitor()
+        app = AppModel(library: try ContentLibrary.bundled(),
+                       store: try LocalStore(inMemory: true),
+                       purchases: PurchaseManager(cache: InMemoryEntitlementCache(), connectivity: connectivity),
+                       connectivity: connectivity,
+                       reminders: FakeReminders(),
+                       feedback: FeedbackManager())
+    }
+
+    func testFreshInstallNeedsOnboardingWithoutAccount() {
+        XCTAssertFalse(app.profile.hasCompletedOnboarding)
+        app.completeOnboarding(goals: [.fun, .romance])
+        XCTAssertTrue(app.profile.hasCompletedOnboarding)
+        XCTAssertEqual(app.profile.goals, [.fun, .romance])
+    }
+
+    func testSoundIsOffByDefault() {
+        XCTAssertFalse(app.profile.soundEnabled)
+        XCTAssertFalse(app.feedback.soundEnabled)
+    }
+
+    func testInterruptedSessionSurvivesAndExcludesPrivateAnswers() throws {
+        var session = app.makeSession(config: SessionConfig(gameID: .knowYourPartner, seed: 3))
+        session.send(.begin)
+        session.send(.confirmHandoff)
+        session.send(.submitAnswer("our secret"))
+        app.persistActive(session)
+
+        let raw = try XCTUnwrap(try app.store.context.fetch(FetchDescriptorHelper.activeSessions()).first)
+        XCTAssertFalse(String(decoding: raw.snapshotData, as: UTF8.self).contains("our secret"))
+        let restored = try XCTUnwrap(app.resumeActiveSession())
+        XCTAssertTrue(restored.isPaused)
+        XCTAssertFalse(restored.holdsPrivateText)
+    }
+
+    func testFinishingRecordsParticipationAndThirtyDayProgress() {
+        let day1 = app.library.dailyActivities[0]
+        var session = app.makeSession(config: SessionConfig(gameID: .thirtyDays, filter: DeckFilter(maxComfort: .bold, itemIDs: [day1.id]), seed: 1))
+        session.send(.begin)
+        session.send(.complete)
+        let summary = app.finish(session)
+        XCTAssertEqual(summary.completedItemIDs, [day1.id])
+        XCTAssertEqual(app.store.thirtyDayProgress().completedDays, [1])
+        XCTAssertEqual(app.store.journeyStats().sessionsPlayed, 1)
+        XCTAssertNil(app.activeSnapshot)
+    }
+
+    func testEraseRemovesEverythingButKeepsPurchaseCache() throws {
+        let cache = InMemoryEntitlementCache(EntitlementSnapshot(productIDs: ["com.hinovaiq.lovequest.lifetime"], verifiedAt: Date()))
+        let connectivity = ConnectivityMonitor()
+        let purchases = PurchaseManager(bundleIdentifier: "com.hinovaiq.lovequest", cache: cache, connectivity: connectivity)
+        app = AppModel(library: app.library, store: try LocalStore(inMemory: true), purchases: purchases,
+                       connectivity: connectivity, reminders: FakeReminders(), feedback: FeedbackManager())
+        app.completeOnboarding(goals: [.fun])
+        app.saveReflection("We laughed a lot", game: .reigniteSpark)
+        app.store.markDayCompleted(2)
+        var session = app.makeSession(config: SessionConfig(gameID: .reigniteSpark, seed: 1))
+        session.send(.begin)
+        app.persistActive(session)
+
+        try app.eraseLocalData()
+
+        XCTAssertFalse(app.profile.hasCompletedOnboarding)
+        XCTAssertTrue(app.store.reflections().isEmpty)
+        XCTAssertTrue(app.store.thirtyDayProgress().completedDays.isEmpty)
+        XCTAssertNil(app.activeSnapshot)
+        XCTAssertEqual(app.store.journeyStats().sessionsPlayed, 0)
+        XCTAssertEqual(app.policy.ownedProducts, [.lifetime], "purchases are not local data")
+        XCTAssertTrue((app.reminders as? FakeReminders)?.cancelled ?? false)
+    }
+}
+
+final class FakeReminders: ReminderScheduling {
+    var cancelled = false
+    var scheduled: (Int, Int)?
+    func requestPermission() async -> Bool { true }
+    func scheduleDailyReminder(hour: Int, minute: Int) async { scheduled = (hour, minute) }
+    func cancelAll() { cancelled = true }
+}
+
+enum FetchDescriptorHelper {
+    static func activeSessions() -> FetchDescriptor<ActiveSessionRecord> { FetchDescriptor<ActiveSessionRecord>() }
+}

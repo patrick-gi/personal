@@ -1,0 +1,99 @@
+{
+  "identifier" : "7C1E8C52-3B57-4C35-9E5E-6A2B1D9F4A10",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "14.99",
+      "familyShareable" : false,
+      "internalID" : "6740000001",
+      "localizations" : [
+        {
+          "description" : "Base content of all ten games. Excludes expansions and 30 Days days 8-30.",
+          "displayName" : "Full Core Game Library",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.hinovaiq.lovequest.core_library",
+      "referenceName" : "Core Library",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "2.99",
+      "familyShareable" : false,
+      "internalID" : "6740000002",
+      "localizations" : [
+        {
+          "description" : "30 romantic cards across three games.",
+          "displayName" : "Romantic Expansion",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.hinovaiq.lovequest.romance_pack",
+      "referenceName" : "Romance Pack",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : false,
+      "internalID" : "6740000003",
+      "localizations" : [
+        {
+          "description" : "40 reconnection cards across four games.",
+          "displayName" : "Marriage Reconnection Expansion",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.hinovaiq.lovequest.reconnect_pack",
+      "referenceName" : "Reconnect Pack",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : false,
+      "internalID" : "6740000004",
+      "localizations" : [
+        {
+          "description" : "All 30 daily activities and 20 bonus activities.",
+          "displayName" : "Full 30 Days of Love",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.hinovaiq.lovequest.thirty_days",
+      "referenceName" : "Thirty Days",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "29.99",
+      "familyShareable" : false,
+      "internalID" : "6740000005",
+      "localizations" : [
+        {
+          "description" : "Core library, both expansions and the full 30 Days of Love.",
+          "displayName" : "All-Access Bundle",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.hinovaiq.lovequest.lifetime",
+      "referenceName" : "Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "6740000000",
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

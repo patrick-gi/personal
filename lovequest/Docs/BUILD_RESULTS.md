@@ -1,0 +1,41 @@
+# Build and test results
+
+Recorded 6 December 2026. Environment: Linux x86_64 (Ubuntu 24.04) in a cloud container, Swift 6.1.3 (`swift:6.1-noble` Docker image). No macOS, Xcode, iOS SDK or Apple Developer credentials were available.
+
+## What ran, and the results
+
+| Check | Command | Result |
+|---|---|---|
+| Core package build and tests | `cd Packages/LoveQuestCore && swift test` | ✅ **44 tests, 0 failures** |
+| Content generation | `python3 Tools/generate_content.py` | ✅ 500 items, 50 per game, 500 unique texts |
+| Syntax check of all 24 app, test and UI-test Swift files | `swiftc -parse <file>` per file | ✅ no syntax errors |
+| JSON/plist validity | `python3 -m json.tool LoveQuest.storekit`, `plistlib` on Info.plist and PrivacyInfo.xcprivacy | ✅ valid |
+| No logging or network calls in app/core source | `grep` for `print(`, `os_log`, `Logger(`, `URLSession`, `http` | ✅ none found |
+
+Core test output (summary):
+
+```
+Swift version 6.1.3 (swift-6.1.3-RELEASE)
+Test Suite 'ContentTests' passed            Executed 11 tests, with 0 failures
+Test Suite 'ContrastTests' passed           Executed 3 tests, with 0 failures
+Test Suite 'EntitlementTests' passed        Executed 8 tests, with 0 failures
+Test Suite 'GameSessionTests' passed        Executed 19 tests, with 0 failures
+Test Suite 'JourneyTests' passed            Executed 2 tests, with 0 failures
+Test Suite 'ValidatorWordMatchTests' passed Executed 1 test,  with 0 failures
+Test Suite 'All tests' passed               Executed 44 tests, with 0 failures
+```
+
+One defect was found and fixed during this run. The content validator matched "loser" inside "closer" (items `un-023` and `td30-049`), so it now matches whole words, and a regression test was added.
+
+## What could not run, and why
+
+| Check | Blocker |
+|---|---|
+| Type-check and compile the iOS app target (SwiftUI, SwiftData, StoreKit, UIKit) | Needs Xcode and the iOS SDK on macOS |
+| `LoveQuestTests` (SwiftData store, `SKTestSession` purchase/refund/Ask to Buy/restore) | Needs Xcode and an iOS simulator |
+| `LoveQuestUITests` | Needs Xcode and an iOS simulator |
+| Generating `LoveQuest.xcodeproj` | XcodeGen wasn't available here; run `xcodegen generate` on a Mac |
+| Airplane-mode, offline-entitlement, VoiceOver, Dynamic Type and Reduce Motion checks | Need a physical device |
+| Sandbox purchases, TestFlight, App Store Connect | Need HinovaIQ LLC's Apple Developer account |
+
+**Not claimed:** the app has not been built, launched or tested on iOS. Expect a few compile fixes on the first Xcode build. The engine and rules underneath it are tested.
