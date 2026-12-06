@@ -1,29 +1,45 @@
 # TestFlight instructions
 
-These steps need HinovaIQ LLC's Apple Developer account and a Mac with Xcode 16 or later. Nothing here has been run yet.
+You don't need a Mac. GitHub builds, signs and uploads the app for you with the **LoveQuest TestFlight upload** workflow (`.github/workflows/lovequest-testflight.yml`). It only runs when you start it yourself. Never paste keys or passwords into a chat; they go only into Apple's and GitHub's own pages.
 
-## One-time setup
+## One-time setup (about 30 minutes, all in a web browser)
 
-1. **Enroll** HinovaIQ LLC in the Apple Developer Program (organization enrollment needs a D-U-N-S number). The fee is about $99/year; check current pricing.
-2. **Register the bundle ID** (for example `com.hinovaiq.lovequest`) in Certificates, Identifiers & Profiles. No special capabilities are needed. In-App Purchase is enabled by default.
-3. If the bundle ID differs from `com.hinovaiq.lovequest`, update `project.yml`, `LoveQuest/Resources/LoveQuest.storekit` and `StoreProduct.defaultBundleIdentifier`.
-4. Set `DEVELOPMENT_TEAM` in `project.yml` to the Team ID, then run `xcodegen generate`.
-5. In **App Store Connect**, create the app record, then accept the Paid Apps agreement and complete banking and tax details. Purchases can't be tested in the sandbox until this is done.
-6. Create the five **non-consumable** in-app purchases with the exact product IDs from `Docs/APP_STORE_LISTING.md`, set prices (proposed: $14.99, $2.99, $4.99, $4.99, $29.99), and add display names, descriptions and review screenshots.
+1. **Find your Team ID.** Go to developer.apple.com › Account › Membership details. Copy the 10-character Team ID.
+2. **Register the bundle ID.** Go to Certificates, Identifiers & Profiles › Identifiers › **+** › App IDs › App. Use the description "LoveQuest" and the explicit Bundle ID `com.hinovaiq.lovequest`. Under Capabilities, tick **Game Center** (In-App Purchase is on by default). Then Continue › Register.
+3. **Create the app record.** Go to appstoreconnect.apple.com › Apps › **+** › New App. Choose platform iOS, name "Hinova LoveQuest", primary language English (U.S.), the bundle ID from step 2, and any SKU (for example `lovequest-ios`). Choose Full Access.
+4. **Agreements.** Go to App Store Connect › Business. Accept the **Paid Apps** agreement and complete the banking and tax forms. In-app purchases can't be tested until this is done.
+5. **In-app purchases.** In your app › Monetization › In-App Purchases, create five **Non-Consumable** products with exactly these product IDs:
+   - `com.hinovaiq.lovequest.core_library`: Full Core Game Library (proposed $14.99)
+   - `com.hinovaiq.lovequest.romance_pack`: Romantic Expansion Pack (proposed $2.99)
+   - `com.hinovaiq.lovequest.reconnect_pack`: Marriage Reconnection Pack (proposed $4.99)
+   - `com.hinovaiq.lovequest.thirty_days`: 30 Days of Love (proposed $4.99)
+   - `com.hinovaiq.lovequest.lifetime`: All-Access Bundle (proposed $29.99)
 
-## Each build
+   Give each a price, a display name and description (see `Docs/APP_STORE_LISTING.md`), and a review screenshot of the Premium screen.
+6. **Game Center.** In your app › Services (or Features) › Game Center, make sure it's enabled for the app.
+7. **API key for GitHub.** Go to App Store Connect › Users and Access › Integrations › App Store Connect API › Team Keys › **+**. Name it "GitHub LoveQuest" with access **Admin**. Admin is needed so Xcode can create the distribution certificate and profile for you. Download the `.p8` file; Apple lets you download it only once. Note the **Key ID** and the **Issuer ID** shown above the list.
+8. **Add four secrets in GitHub.** Go to github.com/patrick-gi/personal › Settings › Secrets and variables › Actions › **New repository secret** and add:
+   - `APPLE_TEAM_ID`: the Team ID from step 1
+   - `ASC_KEY_ID`: the Key ID from step 7
+   - `ASC_ISSUER_ID`: the Issuer ID from step 7
+   - `ASC_KEY_P8`: open the `.p8` file in a text editor and paste all of it, including the BEGIN and END lines
 
-1. Bump `CURRENT_PROJECT_VERSION` (and `MARKETING_VERSION` for new versions).
-2. Run **⌘U** and confirm all tests pass on an iOS 17 simulator.
-3. Choose **Product › Archive** with the "Any iOS Device" destination.
-4. In the Organizer, choose **Distribute App › App Store Connect › Upload**.
-5. Wait for processing, then answer the export compliance question. `ITSAppUsesNonExemptEncryption` is already `NO`: the app uses no encryption beyond Apple's.
-6. **Internal testing:** add team members, who can install with the TestFlight app.
-7. **External testing:** create a group and submit the build for Beta App Review with test notes (see below).
+   Then delete the `.p8` file from your Downloads, or keep it somewhere safe.
+
+## Uploading a build
+
+1. Go to GitHub › Actions › **LoveQuest TestFlight upload** › Run workflow. Choose the branch, type `upload` in the confirm box, and run it.
+2. It takes about 10 to 15 minutes. Build numbers come from the workflow run number, so each upload is unique.
+3. The build appears in App Store Connect › your app › TestFlight after Apple's processing, usually 5 to 30 minutes later. `ITSAppUsesNonExemptEncryption` is already `NO`, so there's no export compliance question.
+4. **Internal testing:** add yourself and your team under Internal Testing, then install from the TestFlight app on your iPhone.
+5. **External testing:** create a group and submit the build for Beta App Review with the notes below.
+
+Submitting to the App Store itself stays a separate, manual step in App Store Connect.
 
 ## Suggested test notes for testers
 
-- Play each of the ten games: start, next, skip, pause, exit.
+- Play each of the eleven games: start, next, skip, pause, exit. Try both "Where are you together?" choices.
+- Remote play (needs two iPhones with different Apple Accounts, both signed in to Game Center): invite, play a few rounds of each kind of game, Know Your Partner reveal, pause, leave, and turn on Airplane Mode mid-session.
 - Know Your Partner: confirm the answer is hidden while passing the device and only shows after both partners agree.
 - Turn on **Airplane Mode** and play free games. Buy something in the sandbox, force-quit, then reopen offline: purchased cards should still be unlocked.
 - Kill the app mid-session, reopen, and choose **Continue**.
