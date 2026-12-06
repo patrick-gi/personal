@@ -1,0 +1,50 @@
+conversation|gentle|ro,co|3|What small gesture from me makes you feel most loved?
+conversation|gentle|ro,rc|3|When did you last feel butterflies around me, and what caused them?
+conversation|gentle|ro|3|Which song reminds you of us, and why?
+conversation|gentle|ro,co|3|What is one compliment you have wanted to give me but never said out loud?
+conversation|gentle|ro,rc|3|What was the moment you knew you wanted to keep seeing me?
+conversation|warm|ro,in|4|Describe the outfit or look of mine that you find most attractive.
+conversation|gentle|ro,qt|3|If we had a free evening tonight with no chores, how would you want to spend it with me?
+conversation|warm|ro,in|4|What kind of touch helps you feel close to me without words?
+conversation|gentle|ro,fu|3|What is the most romantic scene from a movie or book that you would like to recreate with me?
+conversation|gentle|ro,co|3|Tell me one thing I did this month that made you smile.
+conversation|warm|ro,rc|4|What do you miss most about the early days of us, and how could we bring a little of it back?
+conversation|gentle|ro|3|Which of my habits secretly charms you?
+conversation|warm|ro,in|4|Where is the most memorable place we have kissed?
+conversation|gentle|ro,co|3|How do you like to be greeted when one of us comes home?
+conversation|warm|ro,in|4|What makes you feel desired by me?
+activity|gentle|ro,fu|5|Slow dance together to one song of your choice, right where you are.
+activity|gentle|ro|3|Hold hands and look into each other's eyes for one minute without talking. Then share one word for how it felt.
+activity|gentle|ro,co|4|Each write a two-line love note on your phone or on paper and read it aloud to your partner.
+activity|warm|ro,in|5|Give your partner a two-minute shoulder or hand massage, asking what pressure feels best.
+activity|gentle|ro,fu|5|Recreate your first photo together, or take a new photo that captures how you feel today.
+activity|gentle|ro|3|Take turns finishing the sentence "I fell for you a little more when..." three times each.
+activity|gentle|ro,fu|5|Plan a surprise for your partner this week. Share only a single hint now.
+activity|warm|ro,in|3|Share a long, unhurried hug. Agree together when to let go.
+activity|gentle|ro,qt|5|Light a candle or dim the lights and spend five minutes talking about nothing but each other.
+activity|gentle|ro,fu|4|Choose a nickname for each other that you have never used before and explain why it fits.
+activity|warm|ro,in|4|Whisper three things you find attractive about your partner.
+activity|gentle|ro,co|4|Describe your partner to them as if you were introducing them to a close friend for the first time.
+activity|gentle|ro,fu|5|Create a mini playlist of three songs that describe your relationship. Play one now.
+activity|warm|ro,in|3|Trace a word or a heart on your partner's palm or back and let them guess it.
+activity|gentle|ro|4|Each name one thing you will do tomorrow to make the other feel appreciated.
+conversation|gentle|ro,co|3|What romantic gesture feels too cheesy for others but would secretly delight you?
+conversation|gentle|ro,qt|3|What kind of date makes you feel most like yourself with me?
+conversation|warm|ro,in|4|What is a memory of us that still gives you a warm feeling every time you think about it?
+conversation|gentle|ro,rc|3|What is one way I have grown that makes you proud?
+conversation|gentle|ro|3|If you could bottle one feeling you get with me, which one would it be?
+conversation|warm|ro,in|4|What is something new you would like us to try together that feels romantic and comfortable to you?
+conversation|gentle|ro,co|3|Which words of affection from me mean the most to you?
+conversation|gentle|ro,fu|3|If we wrote a love song together, what would the title be?
+conversation|warm|ro,rc|4|When do you feel most connected to me during an ordinary day?
+conversation|gentle|ro|3|Which of my facial expressions do you love the most?
+activity|gentle|ro,fu|5|Plan a ten-minute date in the room you are in right now, then go on it.
+activity|warm|ro,in|4|Sit close together and share one wish for your relationship each, holding hands.
+activity|gentle|ro,co|4|Text your partner a sweet message while sitting next to them. Read them aloud at the same time.
+activity|bold|ro,in|5|Share a kiss that lasts longer than your usual hello kiss, only if you both want to.
+activity|bold|ro,in|5|Tell your partner one romantic fantasy for a future date, keeping it to what you are both comfortable hearing.
+activity|warm|ro,fu|5|Give each other a dramatic movie-style compliment, then switch roles and try to top it.
+activity|bold|ro,in|4|Agree on a secret signal that means "I am thinking about you" to use in public this week.
+activity|warm|ro,qt|5|Cook or prepare a simple snack together and feed each other the first bite.
+activity|bold|ro,in|5|Describe what a perfect romantic evening at home would look like for you, from start to finish.
+activity|warm|ro|4|Write three words on a slip of paper that describe how your partner makes you feel. Swap and keep them.

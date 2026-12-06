@@ -1,0 +1,50 @@
+memory|gentle|rc,ro|4|What do you remember about our first date?
+memory|gentle|rc|3|What was your very first impression of me?
+memory|gentle|rc,fu|4|What is the funniest thing that happened to us in our first year together?
+memory|gentle|rc,ro|4|Describe the moment you realized you loved me.
+memory|gentle|rc|3|What was the first gift you remember from me, and how did it make you feel?
+memory|gentle|rc,qt|4|What trip or outing together would you love to relive for one day?
+memory|gentle|rc,co|4|What challenge did we get through together that made you trust me more?
+memory|gentle|rc,fu|3|What inside joke of ours still makes you laugh?
+memory|gentle|rc|3|Where were we when we said "I love you" for the first time? What do you remember about it?
+memory|warm|rc,ro|4|What is a quiet, ordinary moment with me that you still treasure?
+memory|gentle|rc|3|What song or smell instantly takes you back to the beginning of us?
+memory|gentle|rc,fu|4|What is the most adventurous thing we have done together?
+memory|gentle|rc|4|What did you tell your friends or family about me after we first met?
+memory|warm|rc,co|4|When did you feel most supported by me?
+memory|gentle|rc,qt|3|What meal together stands out in your memory?
+memory|gentle|rc|3|What holiday or celebration together felt the most special?
+memory|warm|rc,ro|4|What is something I said once that you have never forgotten?
+memory|gentle|rc,fu|3|What is the silliest argument we ever had, looking back now?
+memory|gentle|rc|4|What did our first home or shared space feel like to you?
+memory|warm|rc,in|4|When did you feel closest to me in the past year?
+memory|gentle|rc,fu|4|What surprised you most about me once you got to know me?
+memory|gentle|rc|3|What photo of us do you love most, and what was happening when it was taken?
+memory|gentle|rc,ro|3|What did you notice first about me when we met?
+memory|warm|rc,co|4|Describe a time I made you feel completely understood.
+memory|gentle|rc,qt|4|What tradition have we created together that you hope we keep forever?
+memory|gentle|rc|3|What was the most memorable weather we have experienced together?
+memory|gentle|rc,fu|4|What hobby or activity did I introduce you to, or you to me?
+memory|warm|rc,ro|4|What was the best surprise either of us has given the other?
+memory|gentle|rc|3|What everyday routine of ours do you secretly love?
+memory|gentle|rc,co|4|What lesson have you learned from loving me?
+activity|gentle|rc,qt|5|Scroll back through your photos together and each pick one picture to tell the story behind.
+activity|gentle|rc,fu|5|Retell the story of how you met, taking turns adding one sentence at a time.
+activity|gentle|rc,ro|4|Each name three moments from your relationship you would put in a highlight reel.
+activity|warm|rc,ro|5|Write down the date of a favorite memory and plan to celebrate it as a mini anniversary.
+activity|gentle|rc,fu|4|Act out a two-line scene from an early memory and let your partner guess which one.
+activity|gentle|rc,qt|5|Make a list together of five places that are meaningful to your story.
+activity|warm|rc,co|5|Share one thing you appreciated about your partner then that you appreciate even more now.
+activity|gentle|rc,fu|4|Guess what your partner was wearing on your first date, then compare memories.
+activity|gentle|rc|4|Hum or sing a song that was popular when you first met.
+activity|warm|rc,ro|5|Describe a future memory you would like to make together this year.
+memory|warm|rc,co|4|When was a time we repaired things well after a disagreement? What helped?
+memory|warm|rc|4|Which season of our relationship do you think shaped us the most?
+memory|warm|rc,ro|4|What do you love about me now that you did not know about me at the start?
+memory|warm|rc,co|4|When have you felt proud to be my partner?
+memory|warm|rc,in|4|What moment made you feel truly at home with me?
+activity|warm|rc,ro|5|Write a short letter starting with "Remember when..." and read it to your partner.
+activity|warm|rc,qt|5|Plan a return visit to a place from your early days, even if it is just a walk past it.
+memory|warm|rc,co|4|What hard season are you grateful we went through together?
+activity|warm|rc,ro|5|Tell your partner three reasons you would choose them again today.
+memory|warm|rc|4|What is a small kindness from me, early on, that told you I was someone special?

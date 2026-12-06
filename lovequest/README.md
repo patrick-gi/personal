@@ -1,0 +1,49 @@
+# Hinova LoveQuest (offline iOS MVP)
+
+**HinovaIQ LLC** · *Reconnect. Reignite. Fall in Love Again.*
+
+A native SwiftUI couples game for iPhone and iPad. Two partners play together on one device, fully offline, with no account. It includes ten games, 500 original curated prompts, StoreKit 2 one-time purchases, and local-only data.
+
+> **Status:** source complete for the Week 1 to 3 scope, with Week 4 docs drafted. The pure-Swift core (content, engine, entitlements) **builds and passes 44 tests** on Swift 6.1 (Linux). The iOS app layer has **not been compiled yet**, because that needs Xcode on a Mac. See [Docs/BUILD_RESULTS.md](Docs/BUILD_RESULTS.md).
+
+## What's inside
+
+| Path | What it is |
+|---|---|
+| `LoveQuest/` | iOS app (SwiftUI, SwiftData, StoreKit 2, UserNotifications, AVFoundation) |
+| `Packages/LoveQuestCore/` | Platform-independent Swift package: models, bundled `content.json`, game engine, entitlement policy, journey, colour-contrast checks |
+| `Tests/` | App unit tests (SwiftData store, erase, StoreKit purchase/refund/Ask to Buy/restore via `LoveQuest.storekit`) |
+| `UITests/` | XCUITest flows: onboarding without login, start/next/skip/pause/exit, private prediction reveal, roulette, erase data, store |
+| `Tools/` | Content source files and generators (`generate_content.py`, `generate_audio.py`, `generate_icon.py`) |
+| `Docs/` | Architecture, privacy policy draft, App Store listing copy, TestFlight guide, release checklist, build results |
+| `project.yml` | XcodeGen spec that generates `LoveQuest.xcodeproj` |
+
+## Getting it running on a Mac
+
+Requirements: macOS 14 or later, Xcode 16 or later, iOS 17 simulator or device.
+
+```bash
+brew install xcodegen          # one time
+cd LoveQuest
+xcodegen generate              # creates LoveQuest.xcodeproj from project.yml
+open LoveQuest.xcodeproj
+```
+
+1. Select the **LoveQuest** scheme and an iPhone simulator, then press Run. The scheme uses `LoveQuest.storekit`, so the store works locally with no App Store Connect setup.
+2. Press **⌘U** to run all tests: core package tests, app unit tests and UI tests.
+3. Core tests also run without Xcode: `cd Packages/LoveQuestCore && swift test`.
+
+To sign for a device or TestFlight, set `DEVELOPMENT_TEAM` in `project.yml` (or in Xcode › Signing & Capabilities) to HinovaIQ LLC's Team ID after Apple Developer enrollment.
+
+## Editing content
+
+Prompts live in `Tools/content/<game>.txt`, one item per line: `category|comfort|goals|minutes|text`. Run `python3 Tools/generate_content.py` to rebuild `content.json`, then `swift test` in the package to validate it (uniqueness, schema, counts, 30 daily activities, free samples, disallowed wording). **Only append lines.** IDs come from line positions, so reordering would change saved progress references.
+
+## Key decisions
+
+- **Bundle ID** `com.hinovaiq.lovequest` and product IDs `com.hinovaiq.lovequest.<suffix>` are placeholders until the real bundle ID is registered. Change them in `project.yml`, `LoveQuest.storekit` and `StoreProduct.defaultBundleIdentifier`. The app derives product IDs from `Bundle.main.bundleIdentifier` at runtime.
+- **Free tier:** 15 cards in each of 9 games, plus days 1 to 7 and 5 bonus activities of 30 Days of Love (147 free items in total).
+- **Store data is excluded from backups** because it can hold saved reflections. The trade-off is that progress does not move to a new phone. Revisit this if users ask for it.
+- **Swift 5 language mode** for the app target, to keep the first Xcode build low-risk. The core package already compiles with the Swift 6.1 compiler (in Swift 5 mode, tools version 5.10).
+
+See [Docs/ARCHITECTURE.md](Docs/ARCHITECTURE.md) for the full design.

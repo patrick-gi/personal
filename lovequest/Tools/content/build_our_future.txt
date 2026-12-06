@@ -1,0 +1,50 @@
+dreams|gentle|rc,co|4|What experience would we like to save for together?
+dreams|gentle|rc,fu|4|Where would we love to travel together in the next three years?
+home|gentle|co,qt|4|Describe a cozy corner you would love to have in our home.
+habits|gentle|qt,co|4|What new weekly ritual could we start together this month?
+dreams|gentle|fu,rc|4|If we took a year off together, how would we spend it?
+growth|gentle|co|4|What is one skill we could learn together?
+home|gentle|qt|4|What would our ideal Sunday morning look like five years from now?
+habits|gentle|co|4|Which shared goal would make our daily life feel lighter?
+dreams|gentle|ro,rc|4|How would we like to celebrate our next anniversary?
+growth|gentle|co,rc|4|What is one thing we could do to support each other's personal goals?
+choice|gentle|fu,qt|3|Choose together: a road trip, a city break or a nature retreat for our next getaway.
+choice|gentle|qt|3|Choose together: one new hobby to try this season.
+choice|gentle|co,qt|3|Choose together: one evening a week to keep free just for us.
+choice|gentle|fu|3|Choose together: a fun "us" project to finish this year.
+choice|gentle|rc|3|Choose together: one tradition from each of our families to keep.
+home|gentle|qt,fu|4|If we could design one room together with no limits, what would it be?
+dreams|gentle|fu|4|What adventure feels a little scary but exciting to do together someday?
+habits|gentle|qt,rc|4|How can we make our mornings or evenings feel more connected?
+growth|gentle|co|4|What is a healthy habit we could encourage in each other?
+dreams|gentle|rc|4|What would make next year our best year together so far?
+home|warm|co,rc|5|What does "home" mean to each of us, beyond a place?
+growth|warm|co,rc|5|What is one way we have grown as a couple that we want to keep building on?
+habits|warm|co|5|How would we like to handle busy seasons so we still feel connected?
+dreams|warm|rc,ro|5|What would we like people to say about our relationship in twenty years?
+choice|warm|co,rc|4|Choose together: one money goal that would give us peace of mind.
+growth|warm|co|5|What is one thing we could do better together when life gets stressful?
+home|warm|co,qt|5|How do we each want to share responsibilities at home in a way that feels fair?
+dreams|warm|rc,qt|5|What milestone are we most excited to reach together?
+habits|warm|qt,in|5|What kind of regular date would we like to protect, no matter what?
+choice|warm|co,qt|4|Choose together: a monthly budget-friendly date idea to repeat.
+growth|warm|co,rc|5|What is a value we want to guide our big decisions?
+home|warm|rc,qt|5|What sounds, smells or objects would make our home feel like ours?
+dreams|warm|fu,rc|5|Plan an imaginary dream day for our tenth or next big anniversary, hour by hour.
+habits|warm|co|5|How do we want to check in with each other about how we are doing?
+choice|warm|rc|4|Choose together: one thing to stop doing that drains our time together.
+growth|warm|co|5|What is one fear about the future we could make a plan for together?
+dreams|warm|rc,co|5|What legacy would we like to create, for family, friends or our community?
+home|warm|fu,qt|5|If we could live anywhere for one year, where would we pick and why?
+habits|warm|ro,qt|5|What small daily gesture do we want to promise each other?
+choice|warm|fu,rc|4|Choose together: a "someday" list item to move into "this year".
+growth|warm|co,rc|5|How can we keep learning about each other as we change over time?
+dreams|warm|ro,rc|5|What would a perfect "renewal" weekend for our relationship include?
+habits|warm|co,rc|5|What should we do on the first day of every new year to set intentions together?
+choice|warm|co|4|Choose together: one shared savings goal and a name for it.
+home|warm|co,rc|5|What would we like guests to feel when they visit our home?
+growth|warm|co,rc|5|What support would each of us need to take a big personal leap?
+dreams|warm|rc,qt|5|Describe a slow, happy day in our retirement or far future together.
+habits|warm|qt,rc|5|What is one boundary we could set to protect our time together from work or screens?
+choice|warm|rc,co|4|Choose together: one promise for the next twelve months.
+dreams|warm|rc,ro|5|Write a one-sentence mission statement for our relationship.
