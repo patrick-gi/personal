@@ -2,7 +2,7 @@
 
 **HinovaIQ LLC** · *Reconnect. Reignite. Fall in Love Again.*
 
-A native SwiftUI couples game for iPhone and iPad. Two partners play together on one device, fully offline, with no account. It includes eleven games, 650 original curated prompts, a "Where are you together?" choice (Getting closer or In love for a while), StoreKit 2 one-time purchases, and local-only data.
+A native SwiftUI couples game for iPhone and iPad. Two partners play together on one device, fully offline, with no account. It includes eleven games, 650 original curated prompts, a "Where are you together?" choice (Getting closer or Already in love), StoreKit 2 one-time purchases, and local-only data.
 
 > **Status:** source complete for the Week 1 to 3 scope, with Week 4 docs drafted. The pure-Swift core (content, engine, entitlements) **builds and passes 44 tests** on Swift 6.1 (Linux). The iOS app layer has **not been compiled yet**, because that needs Xcode on a Mac. See [Docs/BUILD_RESULTS.md](Docs/BUILD_RESULTS.md).
 

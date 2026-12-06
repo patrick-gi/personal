@@ -35,7 +35,7 @@ public enum RelationshipStage: String, Codable, CaseIterable, Sendable, Identifi
     public var displayName: String {
         switch self {
         case .gettingCloser: return "Getting closer"
-        case .inLove: return "In love for a while"
+        case .inLove: return "Already in love"
         }
     }
 
