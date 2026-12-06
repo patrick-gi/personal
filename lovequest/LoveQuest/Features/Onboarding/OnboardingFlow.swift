@@ -41,6 +41,9 @@ private struct WelcomeStep: View {
                     Text("Reconnect. Reignite. Fall in Love Again.")
                         .font(.title3.italic())
                         .foregroundStyle(Theme.secondaryText)
+                    Text("Get closer to your crush.")
+                        .font(.body.italic())
+                        .foregroundStyle(Theme.secondaryText)
                 }
                 .multilineTextAlignment(.center)
                 VStack(alignment: .leading, spacing: 14) {
