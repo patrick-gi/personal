@@ -58,3 +58,12 @@ New app code (favorites, last played note, card flip and swipe, ambient music) i
 | `swiftc -parse` on all app, test and UI-test Swift files | ✅ no syntax errors |
 
 The onboarding stage step, Settings picker and Home wording are in the not-yet-compiled iOS layer. New app test: the stage is optional and saved.
+
+## Update: real-time remote play over Game Center (6 December 2026)
+
+| Check | Result |
+|---|---|
+| `swift test` in `Packages/LoveQuestCore`, including 8 new remote play tests (same deck on both phones, turn ownership, forged requests rejected, answers not on the wire before both reveal, out-of-order and duplicate messages, host's library, leaving, handshake) | ✅ 58 tests, 0 failures |
+| `swiftc -parse` on all app, test and UI-test Swift files | ✅ no syntax errors |
+
+Not verified here: the GameKit controller and remote play screen (need Xcode), and a real match between two devices signed in to Game Center (needs two iPhones and the Game Center capability on the App ID).

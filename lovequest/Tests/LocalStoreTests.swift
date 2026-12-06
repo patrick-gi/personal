@@ -86,6 +86,27 @@ final class LocalStoreTests: XCTestCase {
         XCTAssertNil(app.activeSnapshot)
     }
 
+    func testRemoteSessionIsRecordedWithoutTouchingPausedLocalGame() {
+        var local = app.makeSession(config: SessionConfig(gameID: .reigniteSpark, seed: 2))
+        local.send(.begin)
+        local.send(.confirmHandoff)
+        app.persistActive(local)
+
+        var remote = app.makeSession(config: SessionConfig(gameID: .theUnspoken, seed: 4))
+        remote.send(.begin)
+        remote.send(.confirmHandoff)
+        remote.send(.complete)
+        remote.send(.end)
+        app.recordRemote(remote)
+        XCTAssertEqual(app.store.journeyStats().sessionsPlayed, 1)
+        XCTAssertNotNil(app.activeSnapshot, "the paused local game is still there")
+    }
+
+    func testRemotePlayStaysIdleUntilUsed() {
+        XCTAssertEqual(app.remote.stage, .idle)
+        XCTAssertFalse(app.remote.isPresented)
+    }
+
     func testEraseRemovesEverythingButKeepsPurchaseCache() throws {
         let cache = InMemoryEntitlementCache(EntitlementSnapshot(productIDs: ["com.hinovaiq.lovequest.lifetime"], verifiedAt: Date()))
         let connectivity = ConnectivityMonitor()

@@ -2,7 +2,7 @@
 
 *Draft for review by HinovaIQ LLC and its legal advisor before publication. Last updated: [DATE].*
 
-HinovaIQ LLC ("we") makes Hinova LoveQuest ("the app"). This policy explains what the app does with information. In short, **the app does not collect, transmit or sell any personal data. Everything you enter stays on your device.**
+HinovaIQ LLC ("we") makes Hinova LoveQuest ("the app"). This policy explains what the app does with information. In short, **we do not collect or sell any personal data, and we run no servers. Everything you enter stays on your device**, except what you choose to share with your partner during optional remote play (see below), which goes straight to their device through Apple Game Center.
 
 ## What the app stores, and where
 
@@ -15,18 +15,19 @@ The app stores the following **only on your device**:
 
 This data is protected by iOS data protection and excluded from iCloud and computer backups. We have no servers and cannot access it.
 
-**Answers typed in "Know Your Partner"** are held in memory only for the current round. They are never saved to storage.
+**Answers typed in "Know Your Partner"** are held in memory only for the current round. They are never saved to storage. In remote play, a typed answer is sent to your partner's device only after you both tap Reveal, and it is cleared when you move to the next card.
 
 ## What the app does not do
 
 - No account, sign-up, email or password.
 - No analytics, advertising, tracking or third-party SDKs.
-- No sending of your content or usage to us or anyone else.
+- No sending of your content or usage to us. The only thing ever sent anywhere is remote play data to your partner, described below.
 - No AI services.
 
 ## Apple services
 
 - **Purchases:** in-app purchases are processed by Apple. We receive no payment details. The app asks Apple's StoreKit which purchases your Apple Account owns and keeps a record of verified purchases on the device (in the Keychain) so they work offline. Apple's privacy policy applies to purchases: https://www.apple.com/legal/privacy/
+- **Game Center (optional remote play):** if you choose "Play from different places" or accept an invite, the app signs in to Apple Game Center and uses it to connect your device to your partner's. Game Center shows your Game Center name and lets you pick who to invite; Apple's privacy policy applies to Game Center. During the session, the app sends your partner's device only what the game needs: your display name, which game and cards are being played, button taps (such as Next, Skip, Pause), and, in Know Your Partner, your typed answer or guess, **only after both of you tap Reveal**. These messages travel between your two devices through Apple's network. We never receive them, and the app does not save typed answers on either device. Remote play needs an internet connection; everything else in the app works without one, and Game Center is never used unless you start or accept remote play.
 - **Reminders:** if you turn on reminders, the app schedules local notifications on your device. They contain neutral text only.
 
 ## Deleting your data

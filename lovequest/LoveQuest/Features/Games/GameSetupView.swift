@@ -93,6 +93,12 @@ struct GameSetupView: View {
                     .disabled(available == 0)
                     .listRowBackground(Color.clear)
                     .accessibilityIdentifier("startGame")
+                Button("Play from different places") { startRemote() }
+                    .buttonStyle(.lqSecondary)
+                    .disabled(available == 0)
+                    .listRowBackground(Color.clear)
+                    .accessibilityIdentifier("startRemote")
+                    .accessibilityHint("Invite your partner through Game Center. Needs internet on both phones.")
                 if available == 0 {
                     Text("No unlocked cards match these settings. Try a higher comfort level, fewer filters, or see Premium.")
                         .font(.footnote)
@@ -147,5 +153,12 @@ struct GameSetupView: View {
         let config = SessionConfig(gameID: game, nicknames: [nicknameA, nicknameB], durationMinutes: duration,
                                    filter: filter, firstPlayer: firstPlayer)
         presented = PresentedSession(session: app.makeSession(config: config))
+    }
+
+    /// Invite a partner on another phone. Your unlocked cards are used for both of you during the session.
+    private func startRemote() {
+        let config = SessionConfig(gameID: game, durationMinutes: duration, filter: filter, firstPlayer: 0)
+        app.remote.startHosting(config: config, products: app.policy.ownedProducts,
+                                localName: nicknameA.trimmingCharacters(in: .whitespaces))
     }
 }

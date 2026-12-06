@@ -102,3 +102,15 @@ The cache is a JSON `EntitlementSnapshot` in the **Keychain** (`AfterFirstUnlock
 | `LoveQuestCoreTests` (44) | `swift test` on macOS or Linux, and Xcode ⌘U | content counts, uniqueness and schema; every game's start/next/skip/pause/exit; prediction privacy; exhaustion; seeded determinism; restoration; entitlements and overlap; offline reconciliation; milestones; contrast |
 | `LoveQuestTests` | Xcode, iOS simulator | SwiftData store, restoration without private text, erase keeps purchases, StoreKit purchase/Ask to Buy/failure/refund/restore with `SKTestSession` |
 | `LoveQuestUITests` | Xcode, iOS simulator | onboarding without login, game flows, hidden-answer handoff, roulette, erase, store |
+
+## Remote play (Game Center)
+
+`LoveQuestCore/Remote/RemotePlay.swift` holds the protocol and is fully unit-tested on Linux; `LoveQuest/Core/Remote/RemotePlayController.swift` carries it over a `GKMatch`.
+
+- **Handshake:** each side sends `hello(protocolVersion, contentFingerprint, nickname)`. A version or content mismatch stops the session with "Update LoveQuest on both phones".
+- **Start:** the host (inviter, player 0) sends `start(config, hostProducts)`. Both phones build the same `GameSession`, so decks match without sending card text.
+- **Authority:** the guest sends `request(action)`; the host checks it's the guest's turn (`RemoteSession.isAllowed`), applies it and broadcasts `accepted(seq, action)`. The guest applies accepted actions strictly in sequence, holding out-of-order ones and ignoring duplicates.
+- **Turns:** turn steps (ready, truth/dare choice, answer, guess, own reveal) belong to one person; Next, Skip, Pause, Spin and End are open to both.
+- **Private text:** the shared session only holds a placeholder. Each phone keeps its own answer or guess in memory and sends it once as `revealText` after both confirmed the reveal; it's cleared on the next card.
+- **Leaving:** `leave` or a Game Center disconnect ends the session on both sides. Finished remote sessions are recorded in Journey without touching a paused local game.
+- **Isolation:** nothing in offline play imports GameKit. The controller is created at launch but stays idle until used.

@@ -29,6 +29,11 @@ ELEVEN GAMES FOR TWO
 • Walk in My Shoes: see everyday situations from both sides
 • 30 Days of Love: one small daily activity, at your own pace
 
+PLAY TOGETHER FROM DIFFERENT PLACES
+• Invite your partner through Game Center and play the same game live on two phones
+• Turns and reveals stay in sync; typed answers stay hidden until you both tap Reveal
+• Needs internet only for remote play. Everything else works offline
+
 MADE FOR REAL COUPLES
 • Tell it where you are together, and it picks cards that fit
 • 650 original, curated prompts and activities
@@ -38,7 +43,7 @@ MADE FOR REAL COUPLES
 
 PRIVATE BY DESIGN
 • No account, no sign-up
-• Works fully offline after installation
+• Works fully offline after installation (remote play needs internet)
 • Your progress and reflections stay on your device
 • No ads and no tracking
 
@@ -70,6 +75,8 @@ Each in-app purchase needs a review screenshot of the store screen.
 ## App Privacy ("nutrition label") answers, based on the current implementation
 
 - **Data collection:** "No, we do not collect data from this app." The app transmits nothing to the developer. Data kept only on device is not "collected" under Apple's definition, and Apple-processed purchases are covered by Apple.
+- **Remote play (Game Center):** match messages (display name, card IDs, taps, and Know Your Partner text after both reveal) go device to device through Apple's Game Center network and never reach HinovaIQ, so they should not count as "collected" either. *To confirm before submission:* re-read Apple's current App Privacy guidance on data sent through Apple services, and note in App Review notes that remote play uses Game Center with no developer server.
+- **Capabilities:** enable Game Center for the App ID in the Apple Developer portal, and turn on Game Center for the app in App Store Connect. `LoveQuest.entitlements` already requests it.
 - **Tracking:** No.
 - Re-check these answers if any SDK, analytics or network call is added.
 
