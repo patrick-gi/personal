@@ -4,9 +4,9 @@ name: LoveQuest iOS
 on:
   push:
     branches: [lovequest-ios-mvp, lovequest-remote-play, main]
-    paths: ['lovequest/**', '.github/workflows/lovequest-ios.yml']
+    paths: ['lovequest/**', '!lovequest/Docs/**', '!lovequest/**/*.md', '.github/workflows/lovequest-ios.yml']
   pull_request:
-    paths: ['lovequest/**', '.github/workflows/lovequest-ios.yml']
+    paths: ['lovequest/**', '!lovequest/Docs/**', '!lovequest/**/*.md', '.github/workflows/lovequest-ios.yml']
   workflow_dispatch:
 
 concurrency:
