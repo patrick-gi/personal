@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- App Store screenshot compositions for Hinova LoveQuest.
+     Rendered by render_screenshots.js: ?s=<screen>&d=phone|tablet
+     The in-frame UI mirrors the SwiftUI app and the clickable prototype (colors, type, copy). -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--b:#581C35;--deep:#2E0D1C;--mid:#25152E;--rose:#E88DA5;--gold:#D4AF77;--cream:#FFF5F0}
+*{box-sizing:border-box;margin:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{font-family:Inter,system-ui,sans-serif;color:var(--b)}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.canvas{position:relative;width:100%;height:100%;overflow:hidden;display:flex;flex-direction:column;align-items:center}
+.canvas.dark{background:radial-gradient(120% 80% at 50% 0%,#7A2A4B 0%,#581C35 45%,#2E0D1C 100%);color:var(--cream)}
+.canvas.light{background:linear-gradient(180deg,#FFF5F0 0%,#F7E1E3 100%)}
+.cap{text-align:center;padding:0 7%;}
+.cap h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.08;letter-spacing:-.01em}
+.cap p{font-weight:500;opacity:.88;margin-top:.6em}
+.dark .cap h1{color:#FFF5F0}.dark .cap p{color:#F1DBB0}
+.light .cap h1{color:var(--b)}.light .cap p{color:#7A4258}
+/* phone */
+.phone{position:relative;background:#120A0E;border-radius:62px;padding:12px;box-shadow:0 40px 80px rgba(37,21,46,.35),0 0 0 2px rgba(212,175,119,.5)}
+.screen{color:var(--b);position:relative;width:390px;height:844px;border-radius:50px;overflow:hidden;background:var(--cream);display:flex;flex-direction:column}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:122px;height:35px;border-radius:20px;background:#000;z-index:9}
+.status{height:52px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:6px 32px 0 40px;font:600 16px Inter;color:var(--mid)}
+.status .r{display:flex;gap:6px;align-items:center}
+.bat{width:26px;height:12px;border:1.5px solid var(--mid);border-radius:4px;position:relative}.bat::after{content:"";position:absolute;inset:1.5px;right:5px;background:var(--mid);border-radius:1.5px}
+/* tablet */
+.tablet{position:relative;background:#120A0E;border-radius:44px;padding:18px;box-shadow:0 40px 80px rgba(37,21,46,.35),0 0 0 2px rgba(212,175,119,.5)}
+.tablet .screen{width:834px;height:1112px;border-radius:28px}
+.tablet .island{display:none}
+.tablet .screen>*{zoom:1.35}.tablet .app{max-width:470px;margin:0 auto;width:100%}
+/* app UI */
+.app{flex:1;display:flex;flex-direction:column;padding:6px 20px 0;min-height:0}
+.nav{display:flex;justify-content:space-between;align-items:center;min-height:44px;font:600 15px Inter}
+.ttl{font:700 32px 'Playfair Display';margin:4px 0 14px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:999px;background:var(--b);color:var(--cream);font:600 17px Inter}
+.btn2{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:999px;border:1.5px solid var(--b);color:var(--b);font:600 17px Inter}
+.card{background:#fff;border:1px solid rgba(232,141,165,.55);border-radius:24px;padding:20px;box-shadow:0 6px 18px rgba(37,21,46,.08)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#F3E4E0;font:600 13px Inter;color:var(--b)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:#fff;border:1px solid rgba(232,141,165,.55);border-radius:20px;padding:14px;min-height:104px;display:flex;flex-direction:column;gap:6px}
+.tile b{font:600 15px Inter;line-height:1.2}.tile span{font:13px Inter;color:#6A4A57;line-height:1.3}
+.ic{width:34px;height:34px;border-radius:11px;background:#F7E1E3;display:grid;place-items:center}
+.ic svg{width:20px;height:20px}
+.lock{font:600 11px Inter;color:#9A7A5A}
+.tabbar{flex:none;display:flex;border-top:1px solid rgba(232,141,165,.4);background:#FFF5F0;padding:6px 10px 26px}
+.tabbar div{flex:1;text-align:center;font:600 11px Inter;color:#9D8090;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabbar div.on{color:var(--b)}
+.tabbar svg{width:24px;height:24px}
+.muted{color:#6A4A57}
+.grid30{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
+.grid30 div{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;font:600 15px Inter;background:#fff;border:1px solid rgba(232,141,165,.55)}
+.grid30 .done{background:var(--b);color:var(--cream);border-color:var(--b)}
+.grid30 .next{border:2px solid var(--gold);color:var(--b)}
+.grid30 .lk{background:#F3E4E0;color:#B39AA5;border-color:transparent}
+.opt{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:22px;background:#fff;border:1.5px solid rgba(232,141,165,.55)}
+.opt.sel{border:2px solid var(--b);background:var(--b);box-shadow:0 8px 20px rgba(88,28,53,.12)}
+.radio{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--b);display:grid;place-items:center;margin-top:2px}
+.opt.sel .radio{border-color:#FFF5F0;background:#FFF5F0}.opt.sel .radio::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--b)}
+.price{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-radius:20px;background:#fff;border:1px solid rgba(232,141,165,.55)}
+.price b{font:600 16px Inter}.price small{display:block;font:13px Inter;color:#6A4A57;margin-top:2px}
+.pill{min-width:84px;text-align:center;padding:9px 14px;border-radius:999px;background:var(--b);color:var(--cream);font:600 15px Inter}
+.badge{font:600 11px Inter;background:var(--gold);color:var(--deep);padding:3px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:700 22px 'Playfair Display';color:var(--cream)}
+</style>
+</head>
+<body>
+<div id="root" class="canvas"></div>
+<script>
+{
+const q=new URLSearchParams(location.search), S=q.get('s')||'welcome', D=q.get('d')||'phone';
+const I={
+ heart:'<path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3.2 4.5 7 4.5c2.1 0 3.6 1.1 5 2.9 1.4-1.8 2.9-2.9 5-2.9 3.8 0 6.1 3.9 4.6 7.3C19.5 16.4 12 21 12 21z" fill="currentColor"/>',
+ star:'<path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/>',
+ chat:'<path d="M4 5h11a3 3 0 013 3v5a3 3 0 01-3 3H9l-4 3v-3H4a3 3 0 01-3-3V8a3 3 0 013-3z" fill="currentColor"/><path d="M20 9h1a2 2 0 012 2v4a2 2 0 01-2 2v2l-3-2h-4" stroke="currentColor" stroke-width="1.6" fill="none"/>',
+ eye:'<path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/>',
+ flame:'<path d="M12 2s6 5 6 11a6 6 0 01-12 0c0-3 2-5 2-5s0 3 2 3c0-4 2-9 2-9z" fill="currentColor"/>',
+ dice:'<rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/><circle cx="16" cy="16" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/>',
+ home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z" fill="currentColor"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"/>',
+ book:'<path d="M4 4h6a3 3 0 013 3v13a2 2 0 00-2-2H4zM20 4h-6a3 3 0 00-3 3v13a2 2 0 012-2h7z" fill="none" stroke="currentColor" stroke-width="2"/>',
+ gear:'<circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2"/>',
+ globe:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+ lock:'<rect x="5" y="10" width="14" height="11" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2"/>'
+};
+const svg=(n,c='currentColor')=>`<svg viewBox="0 0 24 24" style="color:${c}">${I[n]}</svg>`;
+const tab=on=>`<div class="tabbar">${[['home','Play'],['book','Journey'],['star','Premium'],['gear','Settings']].map(([i,l])=>`<div class="${l===on?'on':''}">${svg(i)}${l}</div>`).join('')}</div>`;
+
+const screens={
+ welcome:{bg:'dark',h:'Games for two who want to grow closer',p:'Talk, laugh and play together, offline',ui:`
+  <div class="app" style="background:radial-gradient(90% 60% at 50% 30%,#F7E1E3,#FFF5F0);justify-content:center;text-align:center;padding:0 32px 40px">
+   <div style="margin:0 auto 26px;width:132px;height:132px;border-radius:30px;overflow:hidden;box-shadow:0 18px 40px rgba(88,28,53,.3)"><img src="../../Marketing/icon/AppStore-1024.png" style="width:100%;height:100%"></div>
+   <div class="serif" style="font-size:36px;font-weight:700;line-height:1.1">Hinova LoveQuest</div>
+   <div style="font:500 18px Inter;margin-top:14px;line-height:1.45">Reconnect. Reignite. Fall in Love Again.</div>
+   <div style="font:500 17px Inter;margin-top:6px;color:#8A4A62">Get closer to your crush.</div>
+   <div style="display:flex;gap:8px;justify-content:center;margin:26px 0 34px;flex-wrap:wrap"><span class="chip">No account</span><span class="chip">Works offline</span><span class="chip">No ads</span></div>
+   <div class="btn">Start Playing</div>
+  </div>`},
+ stage:{bg:'light',h:'For new sparks and long-time loves',p:'Cards that fit where you are together',ui:`
+  <div class="app"><div class="nav"><span>Back</span><span></span></div>
+   <div class="ttl" style="margin-top:10px">Where are you together?</div>
+   <p class="muted" style="font-size:15px;line-height:1.45;margin-bottom:22px">Optional. This picks the cards and games that fit you best. You can change it anytime in Settings.</p>
+   <div class="opt" style="margin-bottom:12px"><div class="radio"></div><div><b style="font:600 18px Inter">Getting closer</b><p class="muted" style="font-size:14px;margin-top:4px;line-height:1.4">You're early on and both want to know each other better.</p></div></div>
+   <div class="opt sel"><div class="radio"></div><div><b style="font:600 18px Inter;color:#FFF5F0">Already in love</b><p style="font-size:14px;margin-top:4px;line-height:1.4;color:#F3E2DC">You've built a life or a history together and want to reconnect.</p></div></div>
+   <div style="margin-top:auto;padding-bottom:40px"><div class="btn">Continue</div></div></div>`},
+ library:{bg:'dark',h:'Eleven games, 650 original prompts',p:'From gentle questions to playful dares',ui:`
+  <div class="app"><div class="ttl" style="margin-bottom:8px">LoveQuest</div>
+   <div class="card" style="padding:16px;margin-bottom:14px;background:linear-gradient(135deg,#581C35,#7A2A4B);color:#FFF5F0;border:none"><div style="font:600 12px Inter;color:#F1DBB0">Featured today</div><div class="serif" style="font-size:21px;font-weight:600;margin:4px 0">Getting Closer</div><div style="font-size:14px;opacity:.9">“When do you feel most like yourself?”</div></div>
+   <div style="font:600 15px Inter;margin-bottom:10px">Game library</div>
+   <div class="tiles">${[['chat','Getting Closer','Questions that gently deepen'],['flame','Reignite the Spark','Romantic prompts and moments'],['eye','Know Your Partner','Guess, then reveal together'],['heart','Fall in Love Again','Relive your favorite memories'],['dice','Date Night Roulette','Spin for a date idea'],['star','Romantic Truth or Dare','Pick your comfort level']].map(([i,t,s])=>`<div class="tile"><div class="ic">${svg(i,'#581C35')}</div><b>${t}</b><span>${s}</span></div>`).join('')}</div>
+  </div>${tab('Play')}`},
+ prompt:{bg:'light',h:'Real conversations, made easy',p:'Pass the phone. Skip anything, anytime.',ui:`
+  <div class="app"><div class="nav" style="border-bottom:1px solid rgba(232,141,165,.4);margin:0 -20px;padding:0 20px 8px"><span>Exit</span><span class="serif" style="font-size:17px">Reignite the Spark</span><span>Pause</span></div>
+   <div style="display:flex;justify-content:space-between;margin:16px 0 18px"><span class="chip">${svg('heart','#581C35').replace('<svg','<svg width=14 height=14')} Comfort level: Gentle</span><span></span></div>
+   <div class="card" style="flex:1;max-height:440px;display:flex;flex-direction:column;justify-content:center;padding:30px;text-align:center;border-radius:30px">
+    <div style="font:600 13px Inter;color:#9A7A5A;margin-bottom:18px">Sam's card</div>
+    <div class="serif" style="font-size:29px;line-height:1.25;font-weight:600">When did you last feel butterflies around me, and what caused them?</div>
+    <div class="muted" style="margin-top:22px;font-size:14px">About 3 min</div></div>
+   <div style="display:flex;gap:12px;margin:22px 0 40px"><div class="btn2" style="flex:1">Skip, no problem</div><div class="btn" style="flex:1">Next</div></div></div>`},
+ reveal:{bg:'dark',h:'Guess, then reveal together',p:'Answers stay hidden until you both tap Reveal',ui:`
+  <div class="app"><div class="nav" style="border-bottom:1px solid rgba(232,141,165,.4);margin:0 -20px;padding:0 20px 8px"><span>Exit</span><span class="serif" style="font-size:17px">Know Your Partner</span><span>Pause</span></div>
+   <div class="card" style="margin:18px 0 14px;text-align:center"><div style="font:600 13px Inter;color:#9A7A5A">Round 3</div><div class="serif" style="font-size:24px;font-weight:600;margin-top:8px;line-height:1.25">What would my perfect birthday celebration include?</div></div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    ${[['Alex','#581C35','Alex answered'],['Sam','#B0566F','Sam guessed']].map(([n,c,l])=>`<div class="card" style="padding:16px;text-align:center"><div class="avatar" style="background:${c};margin:0 auto 10px">${n[0]}</div><b style="font:600 15px Inter">${l}</b><div style="margin:12px auto 0;height:62px;border-radius:14px;background:repeating-linear-gradient(45deg,#F3E4E0 0 8px,#FBEFEF 8px 16px);display:grid;place-items:center">${svg('lock','#B39AA5').replace('<svg','<svg width=22 height=22')}</div></div>`).join('')}
+   </div>
+   <div class="serif" style="text-align:center;font-size:22px;font-weight:600;margin:20px 0 6px">Ready to reveal?</div><p class="muted" style="text-align:center;font-size:14px;margin:0 10px;line-height:1.45">Both answers stay hidden until you both agree. You can also skip without revealing.</p>
+   <div style="margin-top:auto;padding-bottom:34px;display:flex;flex-direction:column;gap:10px"><div class="btn">Reveal</div><div class="btn2">Skip without revealing</div></div></div>`},
+ remote:{bg:'light',h:'Play together from anywhere',p:'Invite your partner through Game Center',ui:`
+  <div class="app"><div class="nav"><span>Leave</span><span class="serif" style="font-size:17px">Playing from afar</span><span style="width:40px"></span></div>
+   <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin:22px 0 8px">
+    <div class="avatar" style="background:#581C35">J</div><div style="display:flex;gap:5px">${'<span style="width:7px;height:7px;border-radius:50%;background:#D4AF77"></span>'.repeat(4)}</div><div class="avatar" style="background:#B0566F">R</div></div>
+   <p style="text-align:center;font:600 15px Inter">Getting Closer with Riley</p>
+   <p class="muted" style="text-align:center;font-size:13px;margin:4px 0 16px">Connected · Live on both phones</p>
+   <div class="card" style="text-align:center;padding:26px;border-radius:28px"><div style="font:600 13px Inter;color:#9A7A5A;margin-bottom:12px">Riley's turn to answer</div>
+    <div class="serif" style="font-size:26px;line-height:1.25;font-weight:600">If you could master one instrument overnight, which would it be and why?</div></div>
+   <div style="display:flex;gap:12px;margin:18px 0 0"><div class="btn2" style="flex:1">Skip this card</div><div class="btn" style="flex:1.3">Next</div></div>
+   <p class="muted" style="text-align:center;font-size:13px;margin:16px 0 40px">Only remote play uses the internet.</p></div>`},
+ days:{bg:'dark',h:'One small moment a day',p:'30 Days of Love, at your own pace',ui:`
+  <div class="app"><div class="ttl" style="margin-bottom:6px">30 Days of Love</div>
+   <p class="muted" style="font-size:15px;line-height:1.45;margin-bottom:16px">One small activity a day, whenever it suits you. Missed a day? Just pick up where you like.</p>
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font:600 15px Inter">7 of 30 days completed</b></div>
+   <div style="height:8px;border-radius:99px;background:#F3E4E0;margin-bottom:18px"><div style="width:23%;height:100%;border-radius:99px;background:linear-gradient(90deg,#D4AF77,#E88DA5)"></div></div>
+   <div class="grid30">${Array.from({length:30},(_,i)=>{const d=i+1;return `<div class="${d<=7?'done':d==8?'next':d>10?'lk':''}">${d}</div>`}).join('')}</div>
+   <div class="card" style="margin-top:18px;padding:16px"><div style="font:600 12px Inter;color:#9A7A5A">Up next · Day 8</div><div style="font:600 16px Inter;margin:6px 0 12px;line-height:1.35">Each share a high point and a low point from the past week.</div><div class="btn" style="min-height:46px;font-size:15px">Start Day 8</div></div>
+  </div>${tab('Play')}`},
+ private:{bg:'light',h:'Private by design',p:'No account, no ads, no subscriptions',ui:`
+  <div class="app"><div class="ttl" style="margin-bottom:6px">Premium</div>
+   <p class="muted" style="font-size:15px;line-height:1.45;margin-bottom:16px">Every game includes free cards. Premium packs are one-time purchases, not subscriptions.</p>
+   <div style="display:flex;flex-direction:column;gap:10px">
+    <div class="price" style="border:2px solid #D4AF77"><div><b>All-Access Bundle</b><small>Everything available at launch</small></div><span class="pill">Buy</span></div>
+    ${[['Full Core Game Library','Base content of all eleven games'],['Romantic Expansion','30 romantic cards in three games'],['Marriage Reconnection','40 reconnection cards'],['Full 30 Days of Love','All 30 days plus 20 bonus']].map(([t,s])=>`<div class="price"><div><b>${t}</b><small>${s}</small></div><span class="pill" style="background:#fff;color:#581C35;border:1.5px solid #581C35">Buy</span></div>`).join('')}
+   </div>
+   <p style="text-align:center;font:600 15px Inter;margin-top:16px">Restore Purchases</p><p class="muted" style="text-align:center;font-size:12.5px;line-height:1.4;margin-top:6px">Purchases are tied to your Apple Account and can be restored on any of your devices. Payments are handled by Apple; LoveQuest never sees your card details.</p>
+  </div>${tab('Premium')}`}
+};
+const s=screens[S];
+const root=document.getElementById('root');
+root.className='canvas '+s.bg;
+const tablet=D==='tablet';
+const capH=tablet?80:42, capP=tablet?34:20, top=tablet?76:60;
+const device=tablet
+ ?`<div class="tablet"><div class="screen"><div class="status" style="padding:10px 36px 0"><span>9:41</span><span class="r">100% <span class="bat"></span></span></div>${s.ui}</div></div>`
+ :`<div class="phone"><div class="screen"><div class="island"></div><div class="status"><span>9:41</span><span class="r"><span class="bat"></span></span></div>${s.ui}</div></div>`;
+root.innerHTML=`<div class="cap" style="padding-top:${top}px"><h1 style="font-size:${capH}px">${s.h}</h1><p style="font-size:${capP}px">${s.p}</p></div>
+ <div style="margin-top:${tablet?44:30}px;transform-origin:top center;transform:scale(${tablet?1.0:1.0})">${device}</div>`;
+}
+</script>
+</body>
+</html>
