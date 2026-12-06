@@ -1,0 +1,92 @@
+# Builds and tests the LoveQuest iOS app on a GitHub-hosted Mac (no code signing).
+name: LoveQuest iOS
+
+on:
+  push:
+    branches: [lovequest-ios-mvp, lovequest-remote-play, main]
+    paths: ['lovequest/**', '.github/workflows/lovequest-ios.yml']
+  pull_request:
+    paths: ['lovequest/**', '.github/workflows/lovequest-ios.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: lovequest-ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: macos-15
+    timeout-minutes: 75
+    defaults:
+      run:
+        working-directory: lovequest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Tool versions
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Core package tests (macOS)
+        working-directory: lovequest/Packages/LoveQuestCore
+        run: swift test
+
+      - name: Install XcodeGen and generate the project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Pick an iPhone simulator
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          data = json.load(sys.stdin)["devices"]
+          runtimes = sorted((r for r in data if "iOS" in r), reverse=True)
+          for r in runtimes:
+              for d in data[r]:
+                  if d["name"].startswith("iPhone"):
+                      print(d["udid"]); sys.exit()
+          ')
+          echo "Using simulator $UDID"
+          xcrun simctl list devices | grep "$UDID" || true
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+
+      - name: Build for testing
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing \
+            -project LoveQuest.xcodeproj -scheme LoveQuest \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath DerivedData \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            | tee build.log | grep -E "error:|warning: .*LoveQuest|BUILD" || true
+          grep -q "TEST BUILD SUCCEEDED\|BUILD SUCCEEDED" build.log
+
+      - name: Unit and UI tests
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building \
+            -project LoveQuest.xcodeproj -scheme LoveQuest \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath DerivedData \
+            -resultBundlePath TestResults.xcresult \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee test.log | grep -E "error:|Test Case .*(passed|failed)|Executed|TEST" || true
+          grep -q "TEST EXECUTE SUCCEEDED\|TEST SUCCEEDED" test.log
+
+      - name: Upload logs and results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lovequest-ios-results
+          path: |
+            lovequest/build.log
+            lovequest/test.log
+            lovequest/TestResults.xcresult
+          if-no-files-found: ignore
