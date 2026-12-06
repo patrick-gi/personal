@@ -5,10 +5,16 @@ struct RootView: View {
     @Environment(AppModel.self) private var app
 
     var body: some View {
-        if app.profile.hasCompletedOnboarding {
-            MainTabView()
-        } else {
-            OnboardingFlow()
+        @Bindable var remote = app.remote
+        Group {
+            if app.profile.hasCompletedOnboarding {
+                MainTabView()
+            } else {
+                OnboardingFlow()
+            }
+        }
+        .fullScreenCover(isPresented: $remote.isPresented) {
+            RemotePlayView()
         }
     }
 }

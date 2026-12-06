@@ -14,6 +14,8 @@ final class AppModel {
     let connectivity: ConnectivityMonitor
     let reminders: ReminderScheduling
     let feedback: FeedbackManager
+    /// Real-time play from different places (Game Center). Does nothing until used.
+    let remote: RemotePlayController
 
     private(set) var profile: UserProfile
     private(set) var activeSnapshot: SessionSnapshot?
@@ -28,9 +30,11 @@ final class AppModel {
         self.connectivity = connectivity
         self.reminders = reminders
         self.feedback = feedback
+        self.remote = RemotePlayController(library: library)
         self.profile = store.profile()
         self.activeSnapshot = store.activeSession()
         applyFeedbackPreferences()
+        remote.onFinished = { [weak self] session in self?.recordRemote(session) }
     }
 
     /// Builds the live app, or the isolated in-memory variant used by UI tests (`-ui-testing`).
@@ -167,6 +171,14 @@ final class AppModel {
         discardActiveSession()
         dataVersion += 1
         return summary
+    }
+
+    /// Records a finished remote session in Journey. Unlike `finish`, it leaves any paused local session alone.
+    func recordRemote(_ session: GameSession) {
+        let summary = session.summary(at: Date())
+        guard !summary.completedItemIDs.isEmpty || !summary.skippedItemIDs.isEmpty else { return }
+        store.record(summary)
+        dataVersion += 1
     }
 
     func saveReflection(_ text: String, game: GameID) {

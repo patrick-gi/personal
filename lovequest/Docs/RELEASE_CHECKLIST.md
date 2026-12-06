@@ -30,6 +30,8 @@ Status key: ✅ done here · ⬜ needs the owner, a Mac or Apple credentials
 - ⬜ Publish privacy policy and support pages (static pages are enough), and add the URLs
 - ⬜ Age rating questionnaire; App Privacy questionnaire ("Data Not Collected"; verify)
 - ⬜ Screenshots (iPhone and iPad sizes), listing copy (draft in APP_STORE_LISTING.md)
+- ⬜ Enable Game Center on the App ID and in App Store Connect (remote play)
+- ⬜ Test remote play on two real iPhones with different Apple Accounts: invite, every game, Know Your Partner reveal, pause, leave, airplane mode mid-session
 - ⬜ TestFlight internal, then external testing
 - ⬜ Verify current Apple requirements, pricing and SDK minimums before submission
 - ⬜ Owner approval, then Submit for Review (not done by Claude)
@@ -40,4 +42,5 @@ Status key: ✅ done here · ⬜ needs the owner, a Mac or Apple credentials
 - Content is English only.
 - Data is excluded from backups (privacy over portability). Progress does not transfer to a new device.
 - iPad uses the same layout with a max content width; no iPad-specific design yet.
-- The content wording review was done by the author only. A second human review of all 500 items is recommended.
+- The content wording review was done by the author only. A second human review of all 650 items is recommended.
+- Remote play uses the inviter's unlocked cards for both people (a guess to confirm). It needs internet and Game Center on both phones; there is no reconnect after a drop yet, the session simply ends.

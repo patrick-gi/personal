@@ -11,86 +11,113 @@ struct StoreView: View {
 
     var body: some View {
         List {
-            Section {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Every game includes free cards. Premium packs are one-time purchases, not subscriptions.")
-                        .foregroundStyle(Theme.secondaryText)
-                    if !app.connectivity.isOnline {
-                        Label("You're offline. Purchased content still works; connect to buy or restore.", systemImage: "wifi.slash")
-                            .font(.footnote)
-                            .foregroundStyle(Theme.primaryText)
-                    }
-                }
-                .listRowBackground(Color.clear)
-            }
-
-            Section {
-                ForEach(StoreProduct.allCases) { item in
-                    ProductRow(item: item,
-                               product: purchases.product(for: item),
-                               owned: purchases.owns(item),
-                               covered: purchases.policy.isFullyCovered(item),
-                               isPurchasing: purchases.purchaseInProgress == item,
-                               notice: purchases.policy.overlapNotice(for: item)) {
-                        if purchases.policy.overlapNotice(for: item) != nil {
-                            pendingConfirmation = item
-                        } else {
-                            Task { await purchases.purchase(item) }
-                        }
-                    }
-                }
-                if purchases.isLoadingProducts {
-                    HStack { ProgressView(); Text("Loading prices…") }
-                } else if let error = purchases.productLoadError {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(error).foregroundStyle(Theme.secondaryText)
-                        Button("Try again") { Task { await purchases.loadProducts() } }
-                    }
-                }
-            } footer: {
-                Text("The All-Access Bundle includes the core library, both expansions and the full 30 Days of Love. It covers launch content only; we'll always say clearly whether any future pack is included. Prices are shown in your local currency by the App Store.")
-            }
-
-            Section {
-                Button {
-                    Task { await purchases.restorePurchases() }
-                } label: {
-                    HStack {
-                        Text("Restore Purchases")
-                        if purchases.isRestoring { Spacer(); ProgressView() }
-                    }
-                }
-                .disabled(purchases.isRestoring)
-                .accessibilityIdentifier("restorePurchases")
-            } footer: {
-                Text("Purchases are tied to your Apple Account and can be restored on any of your devices. Payments are handled by Apple; LoveQuest never sees your card details.")
-            }
+            introSection
+            productsSection
+            restoreSection
         }
         .scrollContentBackground(.hidden)
         .lqScreenBackground()
         .navigationTitle("Premium")
         .refreshable { await purchases.loadProducts() }
         .task { if purchases.products.isEmpty { await purchases.loadProducts() } }
-        .confirmationDialog(pendingConfirmation.map { purchases.policy.overlapNotice(for: $0) ?? "" } ?? "",
-                            isPresented: Binding(get: { pendingConfirmation != nil }, set: { if !$0 { pendingConfirmation = nil } }),
-                            titleVisibility: .visible) {
+        .confirmationDialog(confirmationTitle, isPresented: confirmationShown, titleVisibility: .visible) {
             if let item = pendingConfirmation, !purchases.policy.isFullyCovered(item) {
                 Button("Buy anyway") { Task { await purchases.purchase(item) } }
             }
             Button("Cancel", role: .cancel) {}
         }
-        .alert(purchaseAlertTitle ?? "", isPresented: Binding(get: { purchaseAlertTitle != nil }, set: { if !$0 { purchases.lastPurchaseOutcome = nil } }),
-               presenting: purchases.lastPurchaseOutcome) { _ in
+        .alert(purchaseAlertTitle ?? "", isPresented: purchaseAlertShown, presenting: purchases.lastPurchaseOutcome) { _ in
+            Button("OK", role: .cancel) {}
+        } message: { (outcome: PurchaseManager.PurchaseOutcome) in
+            Text(message(for: outcome))
+        }
+        .alert(restoreAlertTitle ?? "", isPresented: restoreAlertShown, presenting: purchases.lastRestoreOutcome) { _ in
             Button("OK", role: .cancel) {}
         } message: { outcome in
             Text(message(for: outcome))
         }
-        .alert(restoreAlertTitle ?? "", isPresented: Binding(get: { restoreAlertTitle != nil }, set: { if !$0 { purchases.lastRestoreOutcome = nil } }),
-               presenting: purchases.lastRestoreOutcome) { _ in
-            Button("OK", role: .cancel) {}
-        } message: { outcome in
-            Text(message(for: outcome))
+    }
+
+    @ViewBuilder private var introSection: some View {
+        Section {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Every game includes free cards. Premium packs are one-time purchases, not subscriptions.")
+                    .foregroundStyle(Theme.secondaryText)
+                if !app.connectivity.isOnline {
+                    Label("You're offline. Purchased content still works; connect to buy or restore.", systemImage: "wifi.slash")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.primaryText)
+                }
+            }
+            .listRowBackground(Color.clear)
         }
+    }
+
+    @ViewBuilder private var productsSection: some View {
+        Section {
+            ForEach(StoreProduct.allCases) { item in
+                ProductRow(item: item,
+                           product: purchases.product(for: item),
+                           owned: purchases.owns(item),
+                           covered: purchases.policy.isFullyCovered(item),
+                           isPurchasing: purchases.purchaseInProgress == item,
+                           notice: purchases.policy.overlapNotice(for: item)) {
+                    buy(item)
+                }
+            }
+            if purchases.isLoadingProducts {
+                HStack { ProgressView(); Text("Loading prices…") }
+            } else if let error = purchases.productLoadError {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(error).foregroundStyle(Theme.secondaryText)
+                    Button("Try again") { Task { await purchases.loadProducts() } }
+                }
+            }
+        } footer: {
+            Text("The All-Access Bundle includes the core library, both expansions and the full 30 Days of Love. It covers launch content only; we'll always say clearly whether any future pack is included. Prices are shown in your local currency by the App Store.")
+        }
+    }
+
+    @ViewBuilder private var restoreSection: some View {
+        Section {
+            Button {
+                Task { await purchases.restorePurchases() }
+            } label: {
+                HStack {
+                    Text("Restore Purchases")
+                    if purchases.isRestoring { Spacer(); ProgressView() }
+                }
+            }
+            .disabled(purchases.isRestoring)
+            .accessibilityIdentifier("restorePurchases")
+        } footer: {
+            Text("Purchases are tied to your Apple Account and can be restored on any of your devices. Payments are handled by Apple; LoveQuest never sees your card details.")
+        }
+    }
+
+    private func buy(_ item: StoreProduct) {
+        if purchases.policy.overlapNotice(for: item) != nil {
+            pendingConfirmation = item
+        } else {
+            Task { await purchases.purchase(item) }
+        }
+    }
+
+    private var confirmationTitle: String {
+        guard let item = pendingConfirmation else { return "" }
+        return purchases.policy.overlapNotice(for: item) ?? ""
+    }
+
+    private var confirmationShown: Binding<Bool> {
+        Binding(get: { pendingConfirmation != nil }, set: { if !$0 { pendingConfirmation = nil } })
+    }
+
+    private var purchaseAlertShown: Binding<Bool> {
+        Binding(get: { purchaseAlertTitle != nil }, set: { if !$0 { purchases.lastPurchaseOutcome = nil } })
+    }
+
+    private var restoreAlertShown: Binding<Bool> {
+        Binding(get: { restoreAlertTitle != nil }, set: { if !$0 { purchases.lastRestoreOutcome = nil } })
     }
 
     private var purchaseAlertTitle: String? {

@@ -13,6 +13,19 @@ final class LoveQuestUITests: XCTestCase {
         return app
     }
 
+    /// Lists and forms only create rows near the screen, so swipe until the button exists and can be tapped.
+    @discardableResult
+    private func reveal(_ id: String, in app: XCUIApplication, maxSwipes: Int = 8) -> XCUIElement {
+        let button = app.buttons[id]
+        var swipes = 0
+        while !(button.exists && button.isHittable) && swipes < maxSwipes {
+            app.swipeUp()
+            swipes += 1
+        }
+        XCTAssertTrue(button.waitForExistence(timeout: 3), "\(id) not found")
+        return button
+    }
+
     func testFreshInstallOnboardingNeedsNoAccount() {
         let app = launch(skipOnboarding: false)
         XCTAssertTrue(app.buttons["startPlaying"].waitForExistence(timeout: 5))
@@ -27,7 +40,7 @@ final class LoveQuestUITests: XCTestCase {
     func testTurnGameStartNextSkipPauseExit() {
         let app = launch()
         app.buttons["game_reignite_spark"].tap()
-        app.buttons["startGame"].tap()
+        reveal("startGame", in: app).tap()
         app.buttons["confirmHandoff"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["promptText"].waitForExistence(timeout: 3))
         app.buttons["favoriteToggle"].tap()
@@ -45,9 +58,8 @@ final class LoveQuestUITests: XCTestCase {
 
     func testPredictionAnswerHiddenUntilBothAgree() {
         let app = launch()
-        app.swipeUp()
-        app.buttons["game_know_your_partner"].tap()
-        app.buttons["startGame"].tap()
+        reveal("game_know_your_partner", in: app).tap()
+        reveal("startGame", in: app).tap()
         app.buttons["confirmHandoff"].tap()
         let entry = app.descendants(matching: .any)["privateEntry"]
         XCTAssertTrue(entry.waitForExistence(timeout: 3))
@@ -72,9 +84,8 @@ final class LoveQuestUITests: XCTestCase {
 
     func testDateNightRouletteSpin() {
         let app = launch()
-        app.swipeUp()
-        app.buttons["game_date_night_roulette"].tap()
-        app.buttons["startGame"].tap()
+        reveal("game_date_night_roulette", in: app).tap()
+        reveal("startGame", in: app).tap()
         app.buttons["spin"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["promptText"].waitForExistence(timeout: 3))
         app.buttons["spin"].tap()
@@ -85,8 +96,7 @@ final class LoveQuestUITests: XCTestCase {
     func testEraseDataReturnsToOnboarding() {
         let app = launch()
         app.tabBars.buttons["Settings"].tap()
-        app.swipeUp()
-        app.buttons["eraseData"].tap()
+        reveal("eraseData", in: app).tap()
         app.buttons["Erase everything"].tap()
         XCTAssertTrue(app.buttons["startPlaying"].waitForExistence(timeout: 5))
     }
@@ -94,6 +104,7 @@ final class LoveQuestUITests: XCTestCase {
     func testStoreShowsRestorePurchases() {
         let app = launch()
         app.tabBars.buttons["Premium"].tap()
-        XCTAssertTrue(app.buttons["restorePurchases"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.navigationBars["Premium"].waitForExistence(timeout: 5))
+        reveal("restorePurchases", in: app)
     }
 }

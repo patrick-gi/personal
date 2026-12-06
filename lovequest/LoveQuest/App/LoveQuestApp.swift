@@ -15,7 +15,12 @@ struct LoveQuestApp: App {
             case .success(let model):
                 RootView()
                     .environment(model)
-                    .task { await model.purchases.start() }
+                    .task {
+                        if !ProcessInfo.processInfo.arguments.contains("-ui-testing") {
+                            model.remote.restoreIfPreviouslyUsed()
+                        }
+                        await model.purchases.start()
+                    }
                     .tint(Theme.accent)
             case .failure(let error):
                 LaunchErrorView(error: error)

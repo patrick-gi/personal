@@ -1,0 +1,117 @@
+# Signs LoveQuest and uploads it to App Store Connect (TestFlight). Runs ONLY when started by hand.
+# Needs these repository secrets (Settings › Secrets and variables › Actions):
+#   APPLE_TEAM_ID      10-character Team ID (Apple Developer › Membership details)
+#   ASC_KEY_ID         App Store Connect API key ID
+#   ASC_ISSUER_ID      App Store Connect API issuer ID
+#   ASC_KEY_P8         full text of the downloaded AuthKey_XXXX.p8 file
+# See lovequest/Docs/TESTFLIGHT.md for how to create them.
+name: LoveQuest TestFlight upload
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type "upload" to sign the app and send it to App Store Connect / TestFlight'
+        required: true
+      marketing_version:
+        description: 'Version shown to users (leave empty to keep the one in project.yml)'
+        required: false
+
+jobs:
+  upload:
+    if: ${{ github.event.inputs.confirm == 'upload' }}
+    runs-on: macos-15
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: lovequest
+    env:
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Check secrets are set
+        run: |
+          missing=0
+          for v in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID; do
+            if [ -z "${!v}" ]; then echo "::error::Repository secret $v is missing"; missing=1; fi
+          done
+          if [ -z "${{ secrets.ASC_KEY_P8 != '' && 'set' || '' }}" ]; then echo "::error::Repository secret ASC_KEY_P8 is missing"; missing=1; fi
+          exit $missing
+
+      - name: Write the API key to a temporary file
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/asc"
+          printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/asc/AuthKey.p8"
+          chmod 600 "$RUNNER_TEMP/asc/AuthKey.p8"
+
+      - name: Generate the project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Archive (signed by Xcode cloud signing with the API key)
+        run: |
+          set -o pipefail
+          EXTRA=()
+          if [ -n "${{ github.event.inputs.marketing_version }}" ]; then EXTRA+=("MARKETING_VERSION=${{ github.event.inputs.marketing_version }}"); fi
+          xcodebuild archive \
+            -project LoveQuest.xcodeproj -scheme LoveQuest -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath "$RUNNER_TEMP/LoveQuest.xcarchive" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Automatic \
+            CURRENT_PROJECT_VERSION="${{ github.run_number }}" "${EXTRA[@]}" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            | tee archive.log | grep -E "error:|ARCHIVE" || true
+          grep -q "ARCHIVE SUCCEEDED" archive.log
+
+      - name: Export and upload to App Store Connect
+        run: |
+          set -o pipefail
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/LoveQuest.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            | tee export.log | grep -E "error:|EXPORT|Upload" || true
+          grep -q "EXPORT SUCCEEDED" export.log
+          echo "Uploaded build ${{ github.run_number }}. It appears in App Store Connect › TestFlight after Apple finishes processing (usually 5 to 30 minutes)."
+
+      - name: Remove the API key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/asc"
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testflight-logs
+          path: |
+            lovequest/archive.log
+            lovequest/export.log
+          if-no-files-found: ignore

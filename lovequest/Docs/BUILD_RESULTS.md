@@ -58,3 +58,33 @@ New app code (favorites, last played note, card flip and swipe, ambient music) i
 | `swiftc -parse` on all app, test and UI-test Swift files | ✅ no syntax errors |
 
 The onboarding stage step, Settings picker and Home wording are in the not-yet-compiled iOS layer. New app test: the stage is optional and saved.
+
+## Update: real-time remote play over Game Center (6 December 2026)
+
+| Check | Result |
+|---|---|
+| `swift test` in `Packages/LoveQuestCore`, including 8 new remote play tests (same deck on both phones, turn ownership, forged requests rejected, answers not on the wire before both reveal, out-of-order and duplicate messages, host's library, leaving, handshake) | ✅ 58 tests, 0 failures |
+| `swiftc -parse` on all app, test and UI-test Swift files | ✅ no syntax errors |
+
+Not verified here: the GameKit controller and remote play screen (need Xcode), and a real match between two devices signed in to Game Center (needs two iPhones and the Game Center capability on the App ID).
+
+## Update: first real iOS build and test run in the cloud (6 December 2026)
+
+GitHub Actions workflow `LoveQuest iOS` (`.github/workflows/lovequest-ios.yml`) on a `macos-15` runner with Xcode 26.3 and Swift 6.2.4. XcodeGen 2.49 generates the project, which then builds for an iPhone simulator without signing and runs every test.
+
+| Check | Result |
+|---|---|
+| `swift test` for LoveQuestCore on macOS | ✅ 58 tests, 0 failures |
+| `xcodebuild build-for-testing` (app, unit tests, UI tests) | ✅ succeeded |
+| App unit tests (LocalStore, PurchaseManager with StoreKit Test) on the simulator | ✅ 17 tests, 0 failures |
+| UI tests on the simulator (onboarding, turn game, Know Your Partner hiding, roulette, erase data, store) | ✅ 6 tests, 0 failures |
+| LoveQuestCore tests on the simulator | ✅ 58 tests, 0 failures |
+
+Green run: https://github.com/patrick-gi/personal/actions/runs/47674868880
+
+It took three fixes to get green:
+- Swift 6.2 flagged an overlapping access in the truth-or-dare draw (`GameSession`). Swift 6.1 on Linux had accepted it.
+- `StoreView`'s body was too big to type-check in reasonable time. It is now split into sections.
+- Three UI tests tapped buttons that lists only create once they're scrolled into view. The tests now scroll to them.
+
+Still not verified: a real device, sandbox purchases, and a live Game Center match between two phones.

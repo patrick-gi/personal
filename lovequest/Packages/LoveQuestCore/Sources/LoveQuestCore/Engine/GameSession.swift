@@ -229,6 +229,7 @@ public struct GameSession: Sendable {
             return true
 
         case (.choose(let choice), .choosingTruthOrDare(let player)):
+            let library = self.library // avoid overlapping access to self while mutating deck
             if let id = deck.draw(where: { library.item(id: $0)?.category == choice.rawValue }) {
                 phase = .card(itemID: id, player: player)
             } else if deckHasPlayableCards {
