@@ -13,7 +13,7 @@ Everything needed around the app for an App Store launch. Nothing here has been 
 
 ## Fill in before publishing the site
 
-Search `site/` for `[support email]` and `[mailing address]` and replace them with real HinovaIQ LLC contact details. Apple requires a working contact method on the support page. Then have someone review the privacy policy wording (it matches the app as built with remote play).
+The support email is filled in. Search `site/` for `[mailing address]` and replace it with HinovaIQ LLC's address, or remove that line. Then have someone review the privacy policy wording (it matches the app as built with remote play).
 
 ## Hosting the site
 
