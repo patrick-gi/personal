@@ -1,0 +1,63 @@
+{
+ "locale": "en-US",
+ "name": "Hinova LoveQuest",
+ "subtitle": "Couples games to reconnect",
+ "primaryCategory": "LIFESTYLE",
+ "secondaryCategory": "ENTERTAINMENT",
+ "supportUrl": "https://patrick-gi.github.io/personal/lovequest/site/",
+ "privacyPolicyUrl": "https://patrick-gi.github.io/personal/lovequest/site/privacy.html",
+ "marketingUrl": "https://patrick-gi.github.io/personal/lovequest/site/",
+ "promotionalText": "Eleven cozy games for two, 650 original prompts, no account and no internet needed. For new couples getting closer and long-time partners reconnecting.",
+ "description": "Rediscover the love that brought you together.\n\nHinova LoveQuest is a collection of games for two, played together on one phone or iPad. Whether you're just getting to know each other or have been together for decades, it gives you easy, warm ways to talk, laugh and feel closer. Both of you choose to play, and either of you can skip anything.\n\nELEVEN GAMES FOR TWO\n• Getting Closer: questions that deepen gradually, for two people early on\n• Reignite the Spark: romantic prompts and small shared activities\n• Fall in Love Again: relive your favorite memories together\n• Know Your Partner: predict each other's answers, then reveal together\n• Romantic Truth or Dare: choose your comfort level, skip freely\n• The Unspoken: guided listening and gentle sharing\n• Love Language Challenge: practice showing appreciation\n• Date Night Roulette: spin for an offline date idea\n• Build Our Future: dream and plan as a team\n• Walk in My Shoes: see everyday situations from both sides\n• 30 Days of Love: one small daily activity, at your own pace\n\nPLAY TOGETHER FROM DIFFERENT PLACES\n• Invite your partner through Game Center and play the same game live on two phones\n• Turns and reveals stay in sync; typed answers stay hidden until you both tap Reveal\n• Needs internet only for remote play. Everything else works offline\n\nMADE FOR REAL COUPLES\n• Tell it where you are together, and it picks cards that fit\n• 650 original, curated prompts and activities\n• Comfort levels from gentle to bold, and you can skip anything, anytime\n• No scores, ever. LoveQuest never rates your relationship\n• Optional relationship goals tailor which cards come first\n\nPRIVATE BY DESIGN\n• No account, no sign-up\n• Works fully offline after installation (remote play needs internet)\n• Your progress and reflections stay on your device\n• No ads and no tracking\n\nFREE TO START\nEvery game includes free cards. Unlock more with one-time purchases, not subscriptions: the Full Core Library, the Romantic and Marriage Reconnection expansions, the full 30 Days of Love, or the All-Access Bundle with everything at launch.\n\nLoveQuest is for entertainment and is not a substitute for counseling or therapy.",
+ "keywords": "couples,relationship,date night,romance,marriage,love language,questions,truth or dare,games for two",
+ "copyright": "2026 HinovaIQ LLC",
+ "versionString": "1.0.0",
+ "releaseType": "MANUAL",
+ "reviewNotes": "Hinova LoveQuest is a set of conversation and activity games for two adults who both choose to play together, usually on one phone passed back and forth. It is designed for couples, and for two people early on who both want to get to know each other. It never matches, introduces or connects strangers, and it does not claim to make anyone fall in love.\n\nContent: 650 original, curated prompts, all bundled in the app. Content is romantic and sometimes lightly suggestive (for example, kissing or affectionate dares), but never sexual or explicit. Before first play, a consent screen asks both players to agree that they both chose to play; either can skip, pause or stop at any time, there are no scores, and the app says it is entertainment, not therapy. Comfort levels (gentle to bold) let players choose intensity, and \"Skip, no problem\" is on every card.\n\nNo account, no backend, no analytics, no ads, no third-party SDKs. All data stays on the device; the app works fully offline.\n\nGame Center (optional \"Play from different places\"): two people who know each other can play the same game live on two iPhones. The inviter picks their partner with the standard Game Center invite UI (GKMatchmakerViewController). Match data travels device to device over Game Center: display name, card IDs, button taps, and in Know Your Partner a typed answer, only after both players tap Reveal. Nothing reaches our servers (we have none), and typed answers are never saved. There is no matchmaking with strangers and no open chat. To test it you need two devices signed in to different Game Center accounts; everything else can be reviewed on one device.\n\nIn-app purchases: five non-consumables (no subscriptions). Every game has free cards, so the whole app can be reviewed without buying. Restore Purchases is on the Premium screen. Sandbox purchases unlock content right away.\n\nSuggested path: Start Playing › pick \"Already in love\" or \"Getting closer\" › accept the consent screen › open any game from the library › Premium tab for purchases.",
+ "iaps": [
+  {
+   "productId": "com.hinovaiq.lovequest.romance_pack",
+   "referenceName": "Romance Pack",
+   "name": "Romantic Expansion",
+   "description": "30 romantic cards in three games",
+   "price": "2.99"
+  },
+  {
+   "productId": "com.hinovaiq.lovequest.reconnect_pack",
+   "referenceName": "Reconnect Pack",
+   "name": "Marriage Reconnection",
+   "description": "40 reconnection cards in four games",
+   "price": "3.99"
+  },
+  {
+   "productId": "com.hinovaiq.lovequest.thirty_days",
+   "referenceName": "Thirty Days",
+   "name": "Full 30 Days of Love",
+   "description": "All 30 days plus 20 bonus activities",
+   "price": "3.99"
+  },
+  {
+   "productId": "com.hinovaiq.lovequest.core_library",
+   "referenceName": "Core Library",
+   "name": "Full Core Game Library",
+   "description": "Base content of all eleven games",
+   "price": "9.99"
+  },
+  {
+   "productId": "com.hinovaiq.lovequest.lifetime",
+   "referenceName": "Lifetime",
+   "name": "All-Access Bundle",
+   "description": "Everything available at launch",
+   "price": "12.99"
+  }
+ ],
+ "screenshots": {
+  "APP_IPHONE_67": "Marketing/screenshots/iphone-6.9in_1320x2868",
+  "APP_IPHONE_65": "Marketing/screenshots/iphone-6.5in_1284x2778",
+  "APP_IPAD_PRO_3GEN_129": "Marketing/screenshots/ipad-13in_2064x2752"
+ },
+ "ageRating": {
+  "matureOrSuggestiveThemes": "FREQUENT",
+  "messagingAndChat": true
+ }
+}

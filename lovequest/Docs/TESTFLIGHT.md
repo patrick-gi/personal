@@ -9,11 +9,11 @@ You don't need a Mac. GitHub builds, signs and uploads the app for you with the 
 3. **Create the app record.** Go to appstoreconnect.apple.com › Apps › **+** › New App. Choose platform iOS, name "Hinova LoveQuest", primary language English (U.S.), the bundle ID from step 2, and any SKU (for example `lovequest-ios`). Choose Full Access.
 4. **Agreements.** Go to App Store Connect › Business. Accept the **Paid Apps** agreement and complete the banking and tax forms. In-app purchases can't be tested until this is done.
 5. **In-app purchases.** In your app › Monetization › In-App Purchases, create five **Non-Consumable** products with exactly these product IDs:
-   - `com.hinovaiq.lovequest.core_library`: Full Core Game Library (proposed $14.99)
-   - `com.hinovaiq.lovequest.romance_pack`: Romantic Expansion Pack (proposed $2.99)
-   - `com.hinovaiq.lovequest.reconnect_pack`: Marriage Reconnection Pack (proposed $4.99)
-   - `com.hinovaiq.lovequest.thirty_days`: 30 Days of Love (proposed $4.99)
-   - `com.hinovaiq.lovequest.lifetime`: All-Access Bundle (proposed $29.99)
+   - `com.hinovaiq.lovequest.core_library`: Full Core Game Library ($9.99)
+   - `com.hinovaiq.lovequest.romance_pack`: Romantic Expansion Pack ($2.99)
+   - `com.hinovaiq.lovequest.reconnect_pack`: Marriage Reconnection Pack ($3.99)
+   - `com.hinovaiq.lovequest.thirty_days`: 30 Days of Love ($3.99)
+   - `com.hinovaiq.lovequest.lifetime`: All-Access Bundle ($12.99)
 
    Give each a price, a display name and description (see `Docs/APP_STORE_LISTING.md`), and a review screenshot of the Premium screen.
 6. **Game Center.** In your app › Services (or Features) › Game Center, make sure it's enabled for the app.

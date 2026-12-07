@@ -5,7 +5,7 @@
   ],
   "products" : [
     {
-      "displayPrice" : "14.99",
+      "displayPrice" : "9.99",
       "familyShareable" : false,
       "internalID" : "6740000001",
       "localizations" : [
@@ -35,7 +35,7 @@
       "type" : "NonConsumable"
     },
     {
-      "displayPrice" : "4.99",
+      "displayPrice" : "3.99",
       "familyShareable" : false,
       "internalID" : "6740000003",
       "localizations" : [
@@ -50,7 +50,7 @@
       "type" : "NonConsumable"
     },
     {
-      "displayPrice" : "4.99",
+      "displayPrice" : "3.99",
       "familyShareable" : false,
       "internalID" : "6740000004",
       "localizations" : [
@@ -65,7 +65,7 @@
       "type" : "NonConsumable"
     },
     {
-      "displayPrice" : "29.99",
+      "displayPrice" : "12.99",
       "familyShareable" : false,
       "internalID" : "6740000005",
       "localizations" : [

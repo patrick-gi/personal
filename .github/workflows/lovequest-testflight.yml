@@ -11,8 +11,11 @@ on:
   workflow_dispatch:
     inputs:
       confirm:
-        description: 'Type "upload" to sign and send the app to TestFlight, or "status" to see build processing'
+        description: 'upload = send to TestFlight; status = build processing; release-plan / release-apply / release-submit = App Store version and review'
         required: true
+      build_number:
+        description: 'Build to put on the App Store version (release-* modes)'
+        required: false
       marketing_version:
         description: 'Version shown to users (leave empty to keep the one in project.yml)'
         required: false
@@ -315,3 +318,38 @@ jobs:
           print("App Store Connect Game Center:", "ON" if (s == 200 and gcd) else f"OFF or unknown (HTTP {s})",
                 "|", json.dumps((gcd or {}).get("attributes", {}))[:300] if gcd else json.dumps(gc)[:300])
           PY
+
+  release:
+    # App Store listing, in-app purchases and review submission (Tools/asc/asc_release.py).
+    # release-plan only reads. release-apply writes metadata. release-submit sends to App Review: owner's go-ahead only.
+    if: ${{ startsWith(github.event.inputs.confirm, 'release-') }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    defaults:
+      run:
+        working-directory: lovequest
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      BUILD_NUMBER: ${{ github.event.inputs.build_number || '32' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the Premium screen screenshot from the latest green app test run
+        continue-on-error: true
+        run: |
+          RUN=$(gh api "repos/${{ github.repository }}/actions/workflows/lovequest-ios.yml/runs?branch=${{ github.ref_name }}&status=success&per_page=1" --jq '.workflow_runs[0].id')
+          echo "test run: $RUN"
+          gh run download "$RUN" -R "${{ github.repository }}" -n lovequest-ios-results -D "$RUNNER_TEMP/results"
+          SHOT=$(find "$RUNNER_TEMP/results" -name store.png | head -1)
+          echo "screenshot: ${SHOT:-none}"
+          [ -n "$SHOT" ] && echo "STORE_SCREENSHOT=$SHOT" >> "$GITHUB_ENV"
+      - name: App Store Connect
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography
+          MODE="${{ github.event.inputs.confirm }}"
+          "$RUNNER_TEMP/venv/bin/python" Tools/asc/asc_release.py "${MODE#release-}"

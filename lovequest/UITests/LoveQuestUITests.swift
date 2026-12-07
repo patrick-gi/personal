@@ -105,6 +105,18 @@ final class LoveQuestUITests: XCTestCase {
         let app = launch()
         app.tabBars.buttons["Premium"].tap()
         XCTAssertTrue(app.navigationBars["Premium"].waitForExistence(timeout: 5))
+        saveStoreScreenshot(app)
         reveal("restorePurchases", in: app)
+    }
+
+    /// Saves the Premium screen (with local StoreKit prices) for the in-app purchase review screenshot.
+    /// Written to the Mac running the simulator; CI uploads it. Never fails the test.
+    private func saveStoreScreenshot(_ app: XCUIApplication) {
+        guard let home = ProcessInfo.processInfo.environment["SIMULATOR_HOST_HOME"] else { return }
+        _ = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '$'")).firstMatch
+            .waitForExistence(timeout: 10)
+        let folder = URL(fileURLWithPath: home).appendingPathComponent("lq-shots")
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try? XCUIScreen.main.screenshot().pngRepresentation.write(to: folder.appendingPathComponent("store.png"))
     }
 }
