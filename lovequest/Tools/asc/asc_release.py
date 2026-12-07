@@ -15,7 +15,7 @@ import jwt
 BUNDLE = "Com.hinovaiq.lovequest"
 BUILD_NUMBER = os.environ.get("BUILD_NUMBER", "32")
 MODE = sys.argv[1] if len(sys.argv) > 1 else "plan"
-WRITE = MODE in ("apply", "submit")
+WRITE = MODE in ("apply", "submit", "iaps")
 META = json.load(open("Tools/asc/metadata.json"))
 LOC = META["locale"]
 TODO = []      # things only the person can do
@@ -316,6 +316,20 @@ for want in META["iaps"]:
             upload_asset("inAppPurchaseAppStoreReviewScreenshots", "inAppPurchaseV2", "inAppPurchases", iid, store_shot)
     else:
         print("     review screenshot: missing (no store screenshot file given)")
+
+# ---------- in-app purchases into review only ----------
+if MODE == "iaps":
+    section("Review submissions")
+    for x in get_all(f"/v1/reviewSubmissions?filter[app]={APP}&filter[platform]=IOS"):
+        print("   submission", x["id"][:8], x["attributes"].get("state"), x["attributes"].get("submittedDate"))
+    section("Add in-app purchases to review")
+    for pid, iid in iap_ids:
+        s, j = call("POST", "/v1/inAppPurchaseSubmissions", {"data": {"type": "inAppPurchaseSubmissions",
+                    "relationships": {"inAppPurchaseV2": rel("inAppPurchases", iid)}}}, quiet=True)
+        print(f"   {pid}: {'submitted' if s in (200, 201) else str(s) + ' ' + json.dumps(j.get('errors', []))[:600]}")
+        s, j = get(f"/v2/inAppPurchases/{iid}")
+        print(f"     state now: {(j.get('data') or {}).get('attributes', {}).get('state')}")
+    sys.exit(0)
 
 # ---------- version ----------
 section("App Store version")
