@@ -15,7 +15,7 @@ import jwt
 BUNDLE = "Com.hinovaiq.lovequest"
 BUILD_NUMBER = os.environ.get("BUILD_NUMBER", "32")
 MODE = sys.argv[1] if len(sys.argv) > 1 else "plan"
-WRITE = MODE in ("apply", "submit", "iaps")
+WRITE = MODE in ("apply", "submit", "iaps", "resubmit")
 META = json.load(open("Tools/asc/metadata.json"))
 LOC = META["locale"]
 TODO = []      # things only the person can do
@@ -331,6 +331,23 @@ if MODE == "iaps":
         print(f"     state now: {(j.get('data') or {}).get('attributes', {}).get('state')}")
     sys.exit(0)
 
+# ---------- pull back a waiting review (resubmit mode) ----------
+if MODE == "resubmit":
+    section("Pull back the waiting review")
+    for x in get_all(f"/v1/reviewSubmissions?filter[app]={APP}&filter[platform]=IOS"):
+        if x["attributes"].get("state") == "WAITING_FOR_REVIEW":
+            s, _ = call("PATCH", f"/v1/reviewSubmissions/{x['id']}", {"data": {"type": "reviewSubmissions", "id": x["id"],
+                        "attributes": {"canceled": True}}})
+            print("   cancel requested:", s)
+    for _ in range(24):
+        vs = get_all(f"/v1/apps/{APP}/appStoreVersions?filter[platform]=IOS&limit=50")
+        states = [v["attributes"].get("appStoreState") for v in vs]
+        print("   version state:", states)
+        if any(st in ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED") for st in states):
+            break
+        time.sleep(10)
+    MODE = "submit"
+
 # ---------- version ----------
 section("App Store version")
 versions = get_all(f"/v1/apps/{APP}/appStoreVersions?filter[platform]=IOS&limit=50")
@@ -418,10 +435,6 @@ if version:
     # ---------- submit ----------
     if MODE == "submit":
         section("Submit for review")
-        for pid, iid in iap_ids:
-            s, j = call("POST", "/v1/inAppPurchaseSubmissions", {"data": {"type": "inAppPurchaseSubmissions",
-                        "relationships": {"inAppPurchaseV2": rel("inAppPurchases", iid)}}}, quiet=True)
-            print(f"   {pid}: {'added to the review' if s in (200, 201) else 'not added (' + str(s) + ') ' + json.dumps(j.get('errors', [{}])[0].get('detail', ''))[:200]}")
         open_subs = [x for x in get_all(f"/v1/reviewSubmissions?filter[app]={APP}&filter[platform]=IOS")
                      if x["attributes"].get("state") in ("READY_FOR_REVIEW", "UNRESOLVED_ISSUES")]
         if open_subs:
@@ -435,9 +448,20 @@ if version:
             if not any((i.get("relationships", {}).get("appStoreVersion", {}).get("data") or {}).get("id") == VID for i in items):
                 call("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
                     "reviewSubmission": rel("reviewSubmissions", sub["id"]), "appStoreVersion": rel("appStoreVersions", VID)}}})
-            s, j = call("PATCH", f"/v1/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions", "id": sub["id"],
-                        "attributes": {"submitted": True}}})
-            print("   SUBMITTED FOR REVIEW" if s == 200 else "   ! submission not accepted, see errors above")
+            all_iaps_in = True
+            for pid, iid in iap_ids:
+                s, j = call("POST", "/v1/inAppPurchaseSubmissions", {"data": {"type": "inAppPurchaseSubmissions",
+                            "relationships": {"inAppPurchaseV2": rel("inAppPurchases", iid)}}}, quiet=True)
+                ok = s in (200, 201)
+                all_iaps_in &= ok
+                print(f"   {pid}: {'added to the review' if ok else str(s) + ' ' + json.dumps(j.get('errors', []))[:500]}")
+            if not all_iaps_in and os.environ.get("REQUIRE_IAPS", "1") == "1":
+                print("   ! not submitting: the purchases could not be added (set REQUIRE_IAPS=0 to submit without them)")
+                PROBLEMS.append("purchases not added; version left unsubmitted")
+            else:
+                s, j = call("PATCH", f"/v1/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions", "id": sub["id"],
+                            "attributes": {"submitted": True}}})
+                print("   SUBMITTED FOR REVIEW" if s == 200 else "   ! submission not accepted, see errors above")
 else:
     print("   ! no editable version")
 
