@@ -26,6 +26,8 @@ You don't need a Mac. GitHub builds, signs and uploads the app for you with the 
 
    Then delete the `.p8` file from your Downloads, or keep it somewhere safe.
 
+> **Note:** the bundle ID was registered in App Store Connect as `Com.hinovaiq.lovequest`, with a capital C. Apple treats it as the same ID as the lowercase one, so the project uses that exact spelling. In-app purchase product IDs stay lowercase: `com.hinovaiq.lovequest.core_library` and so on.
+
 ## Uploading a build
 
 1. Go to GitHub › Actions › **LoveQuest TestFlight upload** › Run workflow. Choose the branch, type `upload` in the confirm box, and run it.

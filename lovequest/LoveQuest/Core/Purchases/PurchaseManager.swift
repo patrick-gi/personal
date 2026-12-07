@@ -39,7 +39,8 @@ final class PurchaseManager {
     private var snapshot: EntitlementSnapshot?
     private var updatesTask: Task<Void, Never>?
 
-    init(bundleIdentifier: String = Bundle.main.bundleIdentifier ?? StoreProduct.defaultBundleIdentifier,
+    // Lowercased: the App Store record is "Com.hinovaiq.lovequest", but product IDs are lowercase.
+    init(bundleIdentifier: String = (Bundle.main.bundleIdentifier ?? StoreProduct.defaultBundleIdentifier).lowercased(),
          cache: EntitlementCaching = KeychainEntitlementCache(),
          connectivity: ConnectivityMonitor) {
         self.bundleIdentifier = bundleIdentifier
