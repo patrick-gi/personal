@@ -19,7 +19,7 @@ on:
 
 jobs:
   upload:
-    if: ${{ github.event.inputs.confirm == 'upload' }}
+    if: ${{ github.event.inputs.confirm == 'upload' || github.event.inputs.confirm == 'inspect' }}
     runs-on: macos-15
     timeout-minutes: 60
     defaults:
@@ -183,7 +183,34 @@ jobs:
             | tee archive.log | grep -E "error:|ARCHIVE" || true
           grep -q "ARCHIVE SUCCEEDED" archive.log
 
+      - name: Export a local copy and show its entitlements
+        run: |
+          cat > "$RUNNER_TEMP/ExportLocal.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>export</string>
+            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/LoveQuest.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportLocal.plist" -exportPath "$RUNNER_TEMP/local" \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" > export-local.log 2>&1 || { tail -30 export-local.log; exit 1; }
+          cd "$RUNNER_TEMP/local" && unzip -q -o *.ipa
+          APP=$(ls -d Payload/*.app)
+          echo "Entitlements of the signed app:"
+          codesign -d --entitlements - --xml "$APP" 2>/dev/null | plutil -p - || codesign -d --entitlements - "$APP"
+          if codesign -d --entitlements - --xml "$APP" 2>/dev/null | grep -q "com.apple.developer.game-center"; then
+            echo "GAME CENTER ENTITLEMENT: present"
+          else
+            echo "::warning::GAME CENTER ENTITLEMENT: missing from the signed app"
+          fi
+
       - name: Export and upload to App Store Connect
+        if: ${{ github.event.inputs.confirm == 'upload' }}
         run: |
           set -o pipefail
           cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
@@ -267,4 +294,7 @@ jobs:
                     f"external={beta.get('externalBuildState')} uploaded={a['uploadedDate']} expired={a['expired']}")
           if not builds.get("data"):
               print("No builds yet (Apple may still be ingesting the upload).")
+          s, bids = get("/v1/bundleIds?filter[identifier]=Com.hinovaiq.lovequest&include=bundleIdCapabilities")
+          caps = [c["attributes"].get("capabilityType") for c in bids.get("included", []) if c["type"] == "bundleIdCapabilities"]
+          print("Bundle ID capabilities:", caps or "none listed", "| GAME_CENTER on:", "GAME_CENTER" in caps)
           PY
