@@ -168,7 +168,7 @@ jobs:
           brew install xcodegen
           xcodegen generate
 
-      - name: Archive (locally signed; App Store signing happens at export)
+      - name: Archive (unsigned; App Store signing happens at export)
         run: |
           set -o pipefail
           EXTRA=()
@@ -178,7 +178,7 @@ jobs:
             -destination "generic/platform=iOS" \
             -archivePath "$RUNNER_TEMP/LoveQuest.xcarchive" \
             DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
-            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="-" PROVISIONING_PROFILE_SPECIFIER="" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             CURRENT_PROJECT_VERSION="${{ github.run_number }}" "${EXTRA[@]}" \
             | tee archive.log | grep -E "error:|ARCHIVE" || true
           grep -q "ARCHIVE SUCCEEDED" archive.log
