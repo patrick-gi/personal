@@ -270,12 +270,16 @@ for want in META["iaps"]:
                  "attributes": {"locale": LOC, "name": want["name"], "description": want["description"]},
                  "relationships": {"inAppPurchaseV2": rel("inAppPurchases", iid)}}})
     # price
-    s, sched = get(f"/v2/inAppPurchases/{iid}/iapPriceSchedule?include=manualPrices&fields[inAppPurchasePrices]=startDate,endDate,inAppPurchasePricePoint", quiet=True)
+    # The price schedule shares the purchase's id.
+    s, mp = get(f"/v1/inAppPurchasePriceSchedules/{iid}/manualPrices?include=inAppPurchasePricePoint,territory&limit=50", quiet=True)
     current = None
     if s == 200:
-        ids = [p["relationships"]["inAppPurchasePricePoint"]["data"]["id"] for p in sched.get("included", [])
-               if p["type"] == "inAppPurchasePrices" and p.get("relationships", {}).get("inAppPurchasePricePoint", {}).get("data")]
-        current = ids
+        current = [p["relationships"]["inAppPurchasePricePoint"]["data"]["id"] for p in mp.get("data", [])
+                   if (p.get("relationships", {}).get("inAppPurchasePricePoint", {}).get("data"))]
+        shown = [f"{x['attributes'].get('customerPrice')}" for x in mp.get("included", []) if x["type"] == "inAppPurchasePricePoints"]
+        print(f"     price now: {', '.join(shown) or 'none'}")
+    else:
+        print(f"     price now: unknown ({s})")
     points = get_all(f"/v2/inAppPurchases/{iid}/pricePoints?filter[territory]=USA&limit=200")
     point = next((p for p in points if abs(float(p["attributes"].get("customerPrice", "-1")) - float(want["price"])) < 0.001), None)
     if not point:
