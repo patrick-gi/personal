@@ -183,6 +183,18 @@ jobs:
             | tee archive.log | grep -E "error:|ARCHIVE" || true
           grep -q "ARCHIVE SUCCEEDED" archive.log
 
+      # An unsigned archive carries no entitlements, and the export only keeps the entitlements it finds
+      # in the archived app. Without this step Game Center was dropped (build 27) and sign-in never worked.
+      - name: Put the app's entitlements (Game Center) into the archived app
+        run: |
+          APP=$(ls -d "$RUNNER_TEMP/LoveQuest.xcarchive/Products/Applications/"*.app)
+          find "$APP" -depth \( -name "*.framework" -o -name "*.dylib" -o -name "*.appex" \) -print0 | while IFS= read -r -d '' item; do
+            codesign --force --sign - --timestamp=none "$item"
+          done
+          codesign --force --sign - --timestamp=none --generate-entitlement-der \
+            --entitlements LoveQuest/Resources/LoveQuest.entitlements "$APP"
+          codesign -d --entitlements - "$APP"
+
       - name: Export a local copy and show its entitlements
         run: |
           cat > "$RUNNER_TEMP/ExportLocal.plist" <<PLIST
@@ -206,7 +218,8 @@ jobs:
           if codesign -d --entitlements - --xml "$APP" 2>/dev/null | grep -q "com.apple.developer.game-center"; then
             echo "GAME CENTER ENTITLEMENT: present"
           else
-            echo "::warning::GAME CENTER ENTITLEMENT: missing from the signed app"
+            echo "::error::GAME CENTER ENTITLEMENT: missing from the signed app, so nothing is uploaded"
+            exit 1
           fi
 
       - name: Export and upload to App Store Connect
