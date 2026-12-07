@@ -15,7 +15,8 @@ import jwt
 BUNDLE = "Com.hinovaiq.lovequest"
 BUILD_NUMBER = os.environ.get("BUILD_NUMBER", "32")
 MODE = sys.argv[1] if len(sys.argv) > 1 else "plan"
-WRITE = MODE in ("apply", "submit", "iaps", "resubmit")
+WRITE = MODE in ("apply", "submit", "iaps", "resubmit", "pullback")
+PREPARE_ONLY = MODE == "pullback"  # attach everything to a review draft but let the owner press Submit
 META = json.load(open("Tools/asc/metadata.json"))
 LOC = META["locale"]
 TODO = []      # things only the person can do
@@ -332,7 +333,7 @@ if MODE == "iaps":
     sys.exit(0)
 
 # ---------- pull back a waiting review (resubmit mode) ----------
-if MODE == "resubmit":
+if MODE in ("resubmit", "pullback"):
     section("Pull back the waiting review")
     for x in get_all(f"/v1/reviewSubmissions?filter[app]={APP}&filter[platform]=IOS"):
         if x["attributes"].get("state") == "WAITING_FOR_REVIEW":
@@ -455,7 +456,10 @@ if version:
                 ok = s in (200, 201)
                 all_iaps_in &= ok
                 print(f"   {pid}: {'added to the review' if ok else str(s) + ' ' + json.dumps(j.get('errors', []))[:500]}")
-            if not all_iaps_in and os.environ.get("REQUIRE_IAPS", "1") == "1":
+            if PREPARE_ONLY:
+                print("   READY: version and purchases are in a review draft; the owner presses Submit for Review"
+                      if all_iaps_in else "   version is editable again; add the purchases on the version page, then Submit")
+            elif not all_iaps_in and os.environ.get("REQUIRE_IAPS", "1") == "1":
                 print("   ! not submitting: the purchases could not be added (set REQUIRE_IAPS=0 to submit without them)")
                 PROBLEMS.append("purchases not added; version left unsubmitted")
             else:
