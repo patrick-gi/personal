@@ -126,6 +126,15 @@ jobs:
           for err in body.get("errors", []):
               print(" -", err.get("title"), ":", err.get("detail"))
           if status == 401:
+              # Is it an Individual key? Those are signed without an issuer.
+              token = jwt.encode({"sub": "user", "iat": int(time.time()), "exp": int(time.time()) + 600,
+                                  "aud": "appstoreconnect-v1"}, key, algorithm="ES256",
+                                 headers={"kid": os.environ["ASC_KEY_ID"].strip(), "typ": "JWT"})
+              ind_status, _ = get("/v1/apps?limit=1")
+              print("Trying it as an Individual key, Apple answered", ind_status)
+              if ind_status == 200:
+                  print("::error::This is an Individual key. Create a key on the Team Keys tab (Admin access) instead, then update ASC_KEY_ID and ASC_KEY_P8.")
+                  sys.exit(1)
               print("::error::Apple rejected the API key. Check that ASC_KEY_ID is this key's Key ID, ASC_ISSUER_ID is the Issuer ID from the Team Keys tab, and the key is a Team key that isn't revoked.")
               sys.exit(1)
           if status == 200:
