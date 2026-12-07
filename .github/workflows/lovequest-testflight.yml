@@ -50,7 +50,34 @@ jobs:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
           mkdir -p "$RUNNER_TEMP/asc"
-          printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/asc/AuthKey.p8"
+          # Rebuild a clean PEM whatever way the key was pasted (with or without header lines,
+          # Windows line endings, spaces, literal \n, or base64 of the whole file).
+          # Prints only shape information, never key content.
+          python3 - "$RUNNER_TEMP/asc/AuthKey.p8" <<'PY'
+          import base64, binascii, os, re, sys
+          raw = os.environ["ASC_KEY_P8"].replace("\r", "").replace("\\n", "\n").strip()
+          if "BEGIN" not in raw:
+              try:
+                  decoded = base64.b64decode(re.sub(r"\s+", "", raw), validate=False).decode("utf-8", "ignore")
+                  if "BEGIN" in decoded:
+                      raw = decoded.strip()
+              except (binascii.Error, ValueError):
+                  pass
+          had_begin, had_end = "BEGIN" in raw, "END" in raw
+          body = re.sub(r"-----(BEGIN|END)[^-]*-----", "", raw)
+          body = re.sub(r"\s+", "", body)
+          try:
+              der = base64.b64decode(body, validate=True)
+          except (binascii.Error, ValueError):
+              der = b""
+          print(f"Key shape: BEGIN line={had_begin}, END line={had_end}, body chars={len(body)}, decoded bytes={len(der)}")
+          if not der or der[0] != 0x30:
+              print("::error::ASC_KEY_P8 doesn't look like an App Store Connect .p8 key. Paste the whole AuthKey_XXXX.p8 file, from -----BEGIN PRIVATE KEY----- to -----END PRIVATE KEY-----.")
+              sys.exit(1)
+          lines = [body[i:i + 64] for i in range(0, len(body), 64)]
+          with open(sys.argv[1], "w") as f:
+              f.write("-----BEGIN PRIVATE KEY-----\n" + "\n".join(lines) + "\n-----END PRIVATE KEY-----\n")
+          PY
           chmod 600 "$RUNNER_TEMP/asc/AuthKey.p8"
 
       - name: Generate the project
