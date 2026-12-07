@@ -351,6 +351,7 @@ jobs:
           if [ -n "$SHOT" ]; then
             file "$SHOT"
             echo "STORE_SCREENSHOT=$SHOT" >> "$GITHUB_ENV"
+            command -v convert >/dev/null || sudo apt-get install -y -qq imagemagick >/dev/null
             convert "$SHOT" -resize 320x -quality 70 "$RUNNER_TEMP/preview.jpg" && echo "PREVIEW_B64 $(base64 -w0 "$RUNNER_TEMP/preview.jpg")"
           fi
       - name: App Store Connect
