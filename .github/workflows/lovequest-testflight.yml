@@ -310,4 +310,8 @@ jobs:
           s, bids = get("/v1/bundleIds?filter[identifier]=Com.hinovaiq.lovequest&include=bundleIdCapabilities")
           caps = [c["attributes"].get("capabilityType") for c in bids.get("included", []) if c["type"] == "bundleIdCapabilities"]
           print("Bundle ID capabilities:", caps or "none listed", "| GAME_CENTER on:", "GAME_CENTER" in caps)
+          s, gc = get(f"/v1/apps/{app_id}/gameCenterDetail")
+          gcd = gc.get("data") if isinstance(gc, dict) else None
+          print("App Store Connect Game Center:", "ON" if (s == 200 and gcd) else f"OFF or unknown (HTTP {s})",
+                "|", json.dumps((gcd or {}).get("attributes", {}))[:300] if gcd else json.dumps(gc)[:300])
           PY
