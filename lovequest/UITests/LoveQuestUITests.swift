@@ -75,10 +75,11 @@ final class LoveQuestUITests: XCTestCase {
         guess.tap()
         guess.typeText("Waffles")
         app.buttons["submitPrivate"].tap()
-        app.buttons["agreeReveal_0"].tap()
+        reveal("agreeReveal_0", in: app).tap()
         XCTAssertFalse(app.staticTexts["Pancakes"].exists, "one confirmation is not enough")
-        app.buttons["agreeReveal_1"].tap()
-        XCTAssertTrue(app.staticTexts["Pancakes"].waitForExistence(timeout: 3))
+        reveal("agreeReveal_1", in: app).tap()
+        // Slow CI simulators can take several seconds to redraw after the second confirmation.
+        XCTAssertTrue(app.staticTexts["Pancakes"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts["Waffles"].exists)
     }
 

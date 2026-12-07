@@ -338,15 +338,21 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - name: Get the Premium screen screenshot from the latest green app test run
+      - name: Get the Premium screen screenshot from the latest app test run
         continue-on-error: true
         run: |
-          RUN=$(gh api "repos/${{ github.repository }}/actions/workflows/lovequest-ios.yml/runs?branch=${{ github.ref_name }}&status=success&per_page=1" --jq '.workflow_runs[0].id')
-          echo "test run: $RUN"
-          gh run download "$RUN" -R "${{ github.repository }}" -n lovequest-ios-results -D "$RUNNER_TEMP/results"
-          SHOT=$(find "$RUNNER_TEMP/results" -name store.png | head -1)
-          echo "screenshot: ${SHOT:-none}"
-          [ -n "$SHOT" ] && echo "STORE_SCREENSHOT=$SHOT" >> "$GITHUB_ENV"
+          for RUN in $(gh api "repos/${{ github.repository }}/actions/workflows/lovequest-ios.yml/runs?branch=${{ github.ref_name }}&status=completed&per_page=5" --jq '.workflow_runs[].id'); do
+            rm -rf "$RUNNER_TEMP/results"
+            gh run download "$RUN" -R "${{ github.repository }}" -n lovequest-ios-results -D "$RUNNER_TEMP/results" 2>/dev/null || continue
+            SHOT=$(find "$RUNNER_TEMP/results" -name store.png | head -1)
+            [ -n "$SHOT" ] && break
+          done
+          echo "test run: $RUN screenshot: ${SHOT:-none}"
+          if [ -n "$SHOT" ]; then
+            file "$SHOT"
+            echo "STORE_SCREENSHOT=$SHOT" >> "$GITHUB_ENV"
+            convert "$SHOT" -resize 320x -quality 70 "$RUNNER_TEMP/preview.jpg" && echo "PREVIEW_B64 $(base64 -w0 "$RUNNER_TEMP/preview.jpg")"
+          fi
       - name: App Store Connect
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
