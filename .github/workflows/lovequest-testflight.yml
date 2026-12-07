@@ -37,15 +37,26 @@ jobs:
           xcode-version: latest-stable
 
       - name: Check secrets are set
+        id: secrets
+        continue-on-error: true   # report every problem, then still check the key with Apple
+        env:
+          HAS_P8: ${{ secrets.ASC_KEY_P8 != '' }}
         run: |
           missing=0
-          for v in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID; do
-            if [ -z "${!v}" ]; then echo "::error::Repository secret $v is missing"; missing=1; fi
-          done
-          if [ -z "${{ secrets.ASC_KEY_P8 != '' && 'set' || '' }}" ]; then echo "::error::Repository secret ASC_KEY_P8 is missing"; missing=1; fi
+          check() { # name, value, expected-length, example
+            local n=${#2}
+            if [ "$n" -eq 0 ]; then echo "::error::Repository secret $1 is missing"; missing=1
+            elif [ "$n" -ne "$3" ]; then echo "::error::$1 is $n characters long but should be $3 (like $4)"; missing=1
+            else echo "$1: set, $n characters (looks right)"; fi
+          }
+          check APPLE_TEAM_ID "$(echo -n "$APPLE_TEAM_ID" | tr -d '[:space:]')" 10 "A1B2C3D4E5"
+          check ASC_KEY_ID "$(echo -n "$ASC_KEY_ID" | tr -d '[:space:]')" 10 "2X9R4HXF34"
+          check ASC_ISSUER_ID "$(echo -n "$ASC_ISSUER_ID" | tr -d '[:space:]')" 36 "57246542-96fe-1a63-e053-0824d011072a"
+          if [ "$HAS_P8" != "true" ]; then echo "::error::Repository secret ASC_KEY_P8 is missing"; missing=1; else echo "ASC_KEY_P8: set"; fi
           exit $missing
 
       - name: Write the API key to a temporary file
+        if: ${{ !cancelled() }}
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
@@ -81,6 +92,7 @@ jobs:
           chmod 600 "$RUNNER_TEMP/asc/AuthKey.p8"
 
       - name: Check the API key with App Store Connect
+        if: ${{ !cancelled() }}
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography
@@ -122,6 +134,12 @@ jobs:
           for err in body.get("errors", []):
               print(" -", err.get("title"), ":", err.get("detail"))
           PY
+
+      - name: Stop if a secret needs fixing
+        if: ${{ steps.secrets.outcome != 'success' }}
+        run: |
+          echo "::error::Fix the secrets listed in 'Check secrets are set', then run this again."
+          exit 1
 
       - name: Generate the project
         run: |
