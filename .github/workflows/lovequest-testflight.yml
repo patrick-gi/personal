@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       confirm:
-        description: 'Type "upload" to sign the app and send it to App Store Connect / TestFlight'
+        description: 'Type "upload" to sign and send the app to TestFlight, or "status" to see build processing'
         required: true
       marketing_version:
         description: 'Version shown to users (leave empty to keep the one in project.yml)'
@@ -222,3 +222,49 @@ jobs:
             lovequest/archive.log
             lovequest/export.log
           if-no-files-found: ignore
+
+  # Read-only: type "status" in the confirm box to see the latest builds' processing state.
+  status:
+    if: ${{ github.event.inputs.confirm == 'status' }}
+    runs-on: ubuntu-latest
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - name: Latest builds in App Store Connect
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography
+          "$RUNNER_TEMP/venv/bin/python" - <<'PY'
+          import base64, json, os, re, time, urllib.request, urllib.error
+          import jwt
+          raw = os.environ["ASC_KEY_P8"].replace("\r", "")
+          body = re.sub(r"\s+", "", re.sub(r"-----(BEGIN|END)[^-]*-----", "", raw))
+          key = "-----BEGIN PRIVATE KEY-----\n" + "\n".join(body[i:i+64] for i in range(0, len(body), 64)) + "\n-----END PRIVATE KEY-----\n"
+          token = jwt.encode({"iss": os.environ["ASC_ISSUER_ID"].strip(), "iat": int(time.time()), "exp": int(time.time()) + 600,
+                              "aud": "appstoreconnect-v1"}, key, algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"].strip(), "typ": "JWT"})
+          def get(path):
+              req = urllib.request.Request("https://api.appstoreconnect.apple.com" + path, headers={"Authorization": "Bearer " + token})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      return r.status, json.load(r)
+              except urllib.error.HTTPError as e:
+                  return e.code, {}
+          s, apps = get("/v1/apps?filter[bundleId]=Com.hinovaiq.lovequest")
+          if s != 200 or not apps.get("data"):
+              print("App not found:", s); raise SystemExit(1)
+          app_id = apps["data"][0]["id"]
+          s, builds = get(f"/v1/builds?filter[app]={app_id}&sort=-uploadedDate&limit=5&include=buildBetaDetail"
+                          "&fields[builds]=version,uploadedDate,processingState,expired,usesNonExemptEncryption"
+                          "&fields[buildBetaDetails]=internalBuildState,externalBuildState")
+          details = {d["id"]: d["attributes"] for d in builds.get("included", []) if d["type"] == "buildBetaDetails"}
+          for b in builds.get("data", []):
+              a = b["attributes"]
+              rel = b.get("relationships", {}).get("buildBetaDetail", {}).get("data") or {}
+              beta = details.get(rel.get("id"), {})
+              print(f"BUILD {a['version']}: processing={a['processingState']} internal={beta.get('internalBuildState')} "
+                    f"external={beta.get('externalBuildState')} uploaded={a['uploadedDate']} expired={a['expired']}")
+          if not builds.get("data"):
+              print("No builds yet (Apple may still be ingesting the upload).")
+          PY
