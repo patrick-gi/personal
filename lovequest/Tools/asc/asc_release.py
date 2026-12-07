@@ -144,29 +144,44 @@ if s == 200 and ar.get("data"):
     # Apple mixes yes/no and none/infrequent/frequent questions, so each answer is tried in both shapes.
     skip = ("kidsAgeBand", "ageRatingOverride", "ageRatingOverrideV2", "koreaAgeRatingOverride",
             "developerAgeRatingInfoUrl", "gracRatingClassificationNumber", "socialMediaAgeRestricted")
-    for k, v in sorted(decl["attributes"].items()):
+    BOOLS = {"gambling", "lootBox", "unrestrictedWebAccess", "advertising", "ageAssurance", "messagingAndChat",
+             "parentalControls", "userGeneratedContent", "socialMedia", "sharedLocation", "healthOrWellnessTopics",
+             "datingAndRelationships"}
+    flip = set(json.loads(os.environ.get("AGE_FLIP", "[]")))  # attributes whose shape Apple rejected last time
+    answers = {}
+    for k in sorted(decl["attributes"]):
         if k in skip:
             continue
         want = META["ageRating"].get(k)
-        choices = [want] if want is not None and not isinstance(want, bool) else []
-        if want is True:
-            choices = [True, "INFREQUENT_OR_MILD"]
-        elif want is None:
-            choices = [False, "NONE"] if isinstance(v, bool) or k in ("gambling", "lootBox", "unrestrictedWebAccess") else ["NONE", False]
-        if v in choices:
-            continue
-        if not WRITE:
-            print(f"   age rating {k}: would set {choices[0]}")
-            continue
-        for c in choices:
-            s2, _ = call("PATCH", f"/v1/ageRatingDeclarations/{decl['id']}",
-                         {"data": {"type": "ageRatingDeclarations", "id": decl["id"], "attributes": {k: c}}}, quiet=True)
-            if s2 == 200:
-                print(f"   age rating {k}: {c}")
-                break
+        is_bool = (k in BOOLS) != (k in flip)
+        if want is None:
+            answers[k] = False if is_bool else "NONE"
+        elif want is True:
+            answers[k] = True if is_bool else "INFREQUENT_OR_MILD"
         else:
-            print(f"   ! age rating {k}: not accepted")
-            PROBLEMS.append(f"age rating {k} not accepted")
+            answers[k] = want
+    if all(decl["attributes"].get(k) == v for k, v in answers.items()):
+        print("   age rating answers: up to date")
+    elif not WRITE:
+        print("   age rating answers: would set", json.dumps(answers, sort_keys=True))
+    else:
+        for attempt in range(6):
+            s2, j2 = call("PATCH", f"/v1/ageRatingDeclarations/{decl['id']}",
+                          {"data": {"type": "ageRatingDeclarations", "id": decl["id"], "attributes": answers}}, quiet=True)
+            if s2 == 200:
+                print("   age rating answers: saved", json.dumps(answers, sort_keys=True))
+                break
+            errs = j2.get("errors", [])
+            print("   ! age rating rejected:", json.dumps(errs)[:1500])
+            bad = [e.get("source", {}).get("pointer", "").rsplit("/", 1)[-1] for e in errs]
+            bad = [b for b in bad if b in answers]
+            if not bad:
+                PROBLEMS.append("age rating answers not accepted (see log)")
+                break
+            for b in bad:  # switch the rejected answers to the other shape and retry
+                v = answers[b]
+                answers[b] = ("NONE" if v is False else "INFREQUENT_OR_MILD" if v is True
+                              else False if v == "NONE" else True)
     s2, ar2 = get(f"/v1/appInfos/{info['id']}")
     print("   age rating result:", (ar2.get("data") or {}).get("attributes", {}).get("appStoreAgeRating"))
 else:
@@ -180,6 +195,7 @@ print("   price schedule:", "set" if has_price else f"not set ({s})")
 if not has_price and WRITE:
     pts = get_all(f"/v1/apps/{APP}/appPricePoints?filter[territory]=USA&limit=200")
     free = next((p for p in pts if float(p["attributes"].get("customerPrice", "1")) == 0), None)
+    print("   free price point:", free["id"] if free else f"not found among {len(pts)}")
     if free:
         call("POST", "/v1/appPriceSchedules", {
             "data": {"type": "appPriceSchedules", "relationships": {
