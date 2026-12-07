@@ -57,7 +57,7 @@
   "APP_IPAD_PRO_3GEN_129": "Marketing/screenshots/ipad-13in_2064x2752"
  },
  "ageRating": {
-  "matureOrSuggestiveThemes": "FREQUENT",
+  "matureOrSuggestiveThemes": "FREQUENT_OR_INTENSE",
   "messagingAndChat": true
  }
 }

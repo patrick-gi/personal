@@ -140,20 +140,35 @@ s, ar = get(f"/v1/appInfos/{info['id']}/ageRatingDeclaration")
 if s == 200 and ar.get("data"):
     decl = ar["data"]
     print("   age rating answers now:", json.dumps(decl["attributes"], sort_keys=True))
-    # Answers from Docs/launch/AGE_RATING_AND_REVIEW_NOTES.md: everything None/No except these.
-    wanted = {}
-    for k, v in decl["attributes"].items():
-        if k in ("kidsAgeBand", "ageRatingOverride", "ageRatingOverrideV2", "koreaAgeRatingOverride", "developerAgeRatingInfoUrl"):
+    # Answers from Docs/launch/AGE_RATING_AND_REVIEW_NOTES.md: everything None/No except META["ageRating"].
+    # Apple mixes yes/no and none/infrequent/frequent questions, so each answer is tried in both shapes.
+    skip = ("kidsAgeBand", "ageRatingOverride", "ageRatingOverrideV2", "koreaAgeRatingOverride",
+            "developerAgeRatingInfoUrl", "gracRatingClassificationNumber", "socialMediaAgeRestricted")
+    for k, v in sorted(decl["attributes"].items()):
+        if k in skip:
             continue
-        if k in META["ageRating"]:
-            wanted[k] = META["ageRating"][k]
-        elif isinstance(v, bool) or k in ("gambling", "lootBox", "unrestrictedWebAccess", "seventeenPlus", "parentalControls",
-                                           "ageAssurance", "userGeneratedContent", "advertising", "healthOrWellnessTopics",
-                                           "socialMedia", "sharedLocation"):
-            wanted[k] = False
+        want = META["ageRating"].get(k)
+        choices = [want] if want is not None and not isinstance(want, bool) else []
+        if want is True:
+            choices = [True, "INFREQUENT_OR_MILD"]
+        elif want is None:
+            choices = [False, "NONE"] if isinstance(v, bool) or k in ("gambling", "lootBox", "unrestrictedWebAccess") else ["NONE", False]
+        if v in choices:
+            continue
+        if not WRITE:
+            print(f"   age rating {k}: would set {choices[0]}")
+            continue
+        for c in choices:
+            s2, _ = call("PATCH", f"/v1/ageRatingDeclarations/{decl['id']}",
+                         {"data": {"type": "ageRatingDeclarations", "id": decl["id"], "attributes": {k: c}}}, quiet=True)
+            if s2 == 200:
+                print(f"   age rating {k}: {c}")
+                break
         else:
-            wanted[k] = "NONE"
-    patch_if_different("age rating answers", decl, wanted)
+            print(f"   ! age rating {k}: not accepted")
+            PROBLEMS.append(f"age rating {k} not accepted")
+    s2, ar2 = get(f"/v1/appInfos/{info['id']}")
+    print("   age rating result:", (ar2.get("data") or {}).get("attributes", {}).get("appStoreAgeRating"))
 else:
     TODO.append("Age rating questionnaire could not be read by the API")
 
