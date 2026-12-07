@@ -41,7 +41,14 @@ jobs:
         continue-on-error: true   # report every problem, then still check the key with Apple
         env:
           HAS_P8: ${{ secrets.ASC_KEY_P8 != '' }}
+          SECRETS_JSON: ${{ toJSON(secrets) }}
         run: |
+          # Names only (values are never printed), to spot a misspelled or extra secret.
+          python3 -c 'import json,os; print("Secret names GitHub passes to this run:", sorted(k for k in json.loads(os.environ["SECRETS_JSON"]) if k != "github_token"))'
+          # Key and issuer IDs are public identifiers (they travel in every request header), so their
+          # last 4 characters are shown to compare with App Store Connect.
+          echo "ASC_KEY_ID ends in: ...$(echo -n "$ASC_KEY_ID" | tr -d '[:space:]' | tail -c 4)"
+          echo "ASC_ISSUER_ID ends in: ...$(echo -n "$ASC_ISSUER_ID" | tr -d '[:space:]' | tail -c 4)"
           missing=0
           check() { # name, value, expected-length, example
             local n=${#2}
