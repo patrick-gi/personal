@@ -41,7 +41,7 @@ final class MacScreenshotTests: XCTestCase {
         var tries = 0
         while !(element.exists && element.isHittable) && tries < maxScrolls {
             let scroller = app.scrollViews.firstMatch
-            if scroller.exists { scroller.scroll(byDeltaX: 0, byDeltaY: -250) } else { app.windows.firstMatch.scroll(byDeltaX: 0, byDeltaY: -250) }
+            if scroller.exists { scroller.scroll(byDeltaX: 0, deltaY: -250) } else { app.windows.firstMatch.scroll(byDeltaX: 0, deltaY: -250) }
             tries += 1
         }
     }
