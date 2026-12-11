@@ -99,6 +99,12 @@ struct GameSetupView: View {
                     .listRowBackground(Color.clear)
                     .accessibilityIdentifier("startRemote")
                     .accessibilityHint("Invite your partner through Game Center. Needs internet on both phones.")
+                Button("Play from different places with a code") { startRemote(withCode: true) }
+                    .buttonStyle(.lqSecondary)
+                    .disabled(available == 0)
+                    .listRowBackground(Color.clear)
+                    .accessibilityIdentifier("startRemoteCode")
+                    .accessibilityHint("Shows a code. Your partner taps Join your partner with a code on their phone and types it.")
                 if available == 0 {
                     Text("No unlocked cards match these settings. Try a higher comfort level, fewer filters, or see Premium.")
                         .font(.footnote)
@@ -156,9 +162,9 @@ struct GameSetupView: View {
     }
 
     /// Invite a partner on another phone. Your unlocked cards are used for both of you during the session.
-    private func startRemote() {
+    private func startRemote(withCode: Bool = false) {
         let config = SessionConfig(gameID: game, durationMinutes: duration, filter: filter, firstPlayer: 0)
         app.remote.startHosting(config: config, products: app.policy.ownedProducts,
-                                localName: nicknameA.trimmingCharacters(in: .whitespaces))
+                                localName: nicknameA.trimmingCharacters(in: .whitespaces), withCode: withCode)
     }
 }
