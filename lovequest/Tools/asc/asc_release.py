@@ -356,8 +356,9 @@ for v in versions:
     print("   version", v["attributes"].get("versionString"), v["attributes"].get("appStoreState") or v["attributes"].get("appVersionState"))
 EDITABLE = ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY")
 version = next((v for v in versions if (v["attributes"].get("appStoreState") in EDITABLE)), None)
-if not version and not versions:
-    print("   no version yet,", "creating" if WRITE else "would create", META["versionString"])
+IS_UPDATE = any(v["attributes"].get("versionString") != META["versionString"] for v in versions)
+if not version and not any(v["attributes"].get("versionString") == META["versionString"] for v in versions):
+    print("   no editable version,", "creating" if WRITE else "would create", META["versionString"])
     if WRITE:
         s, j = call("POST", "/v1/appStoreVersions", {"data": {"type": "appStoreVersions", "attributes": {
             "platform": "IOS", "versionString": META["versionString"], "releaseType": META["releaseType"],
@@ -387,6 +388,8 @@ if version:
     vlocs = get_all(f"/v1/appStoreVersions/{VID}/appStoreVersionLocalizations")
     vloc = next((l for l in vlocs if l["attributes"].get("locale") == LOC), None)
     wanted = {k: META[k] for k in ("description", "keywords", "promotionalText", "supportUrl", "marketingUrl")}
+    if IS_UPDATE and META.get("whatsNew"):
+        wanted["whatsNew"] = META["whatsNew"]
     if vloc:
         patch_if_different("description/keywords/URLs", vloc, wanted)
     else:
@@ -415,6 +418,27 @@ if version:
             for f in files:
                 ok = upload_asset("appScreenshots", "appScreenshotSet", "appScreenshotSets", st["id"], os.path.join(folder, f))
                 print(f"     {f}: {'ok' if ok else 'failed'}")
+    # Game Center is switched on per App Store version; remote play needs it on.
+    s, gj = get(f"/v1/appStoreVersions/{VID}/gameCenterAppVersion", quiet=True)
+    gcv = gj.get("data") if s == 200 else None
+    if gcv and gcv.get("attributes", {}).get("enabled"):
+        print("   Game Center for this version: ON")
+    else:
+        print("   Game Center for this version:", "off" if gcv else f"not set up (HTTP {s})", "->", "turning on" if WRITE else "would turn on")
+        if WRITE:
+            if not gcv:
+                s, j = call("POST", "/v1/gameCenterAppVersions", {"data": {"type": "gameCenterAppVersions",
+                            "relationships": {"appStoreVersion": rel("appStoreVersions", VID)}}})
+                gcv = j.get("data") if s in (200, 201) else None
+            if gcv and not gcv.get("attributes", {}).get("enabled"):
+                s, j = call("PATCH", f"/v1/gameCenterAppVersions/{gcv['id']}", {"data": {"type": "gameCenterAppVersions",
+                            "id": gcv["id"], "attributes": {"enabled": True}}})
+                gcv = j.get("data") if s == 200 else gcv
+            s, gj = get(f"/v1/appStoreVersions/{VID}/gameCenterAppVersion", quiet=True)
+            on = s == 200 and (gj.get("data") or {}).get("attributes", {}).get("enabled")
+            print("   Game Center for this version now:", "ON" if on else "STILL OFF")
+            if not on:
+                PROBLEMS.append("Game Center not enabled for this version")
     # review details
     s, rd = get(f"/v1/appStoreVersions/{VID}/appStoreReviewDetail", quiet=True)
     detail = rd.get("data") if s == 200 else None
@@ -451,6 +475,9 @@ if version:
                     "reviewSubmission": rel("reviewSubmissions", sub["id"]), "appStoreVersion": rel("appStoreVersions", VID)}}})
             all_iaps_in = True
             for pid, iid in iap_ids:
+                if (existing.get(pid) or {}).get("attributes", {}).get("state") == "APPROVED":
+                    print(f"   {pid}: already approved, nothing to submit")
+                    continue
                 s, j = call("POST", "/v1/inAppPurchaseSubmissions", {"data": {"type": "inAppPurchaseSubmissions",
                             "relationships": {"inAppPurchaseV2": rel("inAppPurchases", iid)}}}, quiet=True)
                 ok = s in (200, 201)
@@ -459,6 +486,8 @@ if version:
             if PREPARE_ONLY:
                 print("   READY: version and purchases are in a review draft; the owner presses Submit for Review"
                       if all_iaps_in else "   version is editable again; add the purchases on the version page, then Submit")
+            elif PROBLEMS and any("Game Center" in p for p in PROBLEMS):
+                print("   ! not submitting: Game Center isn't on for this version")
             elif not all_iaps_in and os.environ.get("REQUIRE_IAPS", "1") == "1":
                 print("   ! not submitting: the purchases could not be added (set REQUIRE_IAPS=0 to submit without them)")
                 PROBLEMS.append("purchases not added; version left unsubmitted")
