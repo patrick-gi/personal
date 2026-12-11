@@ -262,7 +262,7 @@ struct PromptCardView: View {
             Button("Skip, no problem", action: onSkip)
                 .buttonStyle(.lqSecondary)
                 .accessibilityIdentifier("skipCard")
-            Text("Tip: swipe right when you've done it, left to skip.")
+            Text(Self.swipeTip)
                 .font(.caption)
                 .foregroundStyle(Theme.secondaryText)
                 .accessibilityHidden(true)
@@ -630,4 +630,12 @@ struct PrivacyCover: View {
         }
         .accessibilityHidden(true)
     }
+}
+
+extension PromptCardView {
+    #if targetEnvironment(macCatalyst)
+    static let swipeTip = "Tip: drag the card right when you've done it, left to skip."
+    #else
+    static let swipeTip = "Tip: swipe right when you've done it, left to skip."
+    #endif
 }

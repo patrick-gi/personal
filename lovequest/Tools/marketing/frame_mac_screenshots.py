@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Puts real Mac window captures on 2880x1800 App Store canvases with a caption.
+"""Puts real Mac window captures on 1440x900 (an accepted Mac App Store size; the CI display is not Retina) App Store canvases with a caption.
 
 Usage: frame_mac_screenshots.py <captures-dir> <output-dir>
 Captures come from UITests/MacScreenshotTests.swift (01-onboarding.png ...). Needs Pillow.
@@ -7,7 +7,8 @@ Captures come from UITests/MacScreenshotTests.swift (01-onboarding.png ...). Nee
 import os, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-W, H = 2880, 1800
+W, H = 1440, 900
+K = W / 2880  # layout below was drawn for 2880 wide
 CAPTIONS = {
     "01-onboarding": "Already in love, or just getting closer",
     "02-library": "Eleven cozy games for two",
@@ -40,7 +41,7 @@ def background():
         d.line([(0, y), (W, y)], fill=tuple(round(TOP[i] + (BOTTOM[i] - TOP[i]) * t) for i in range(3)))
     glow = Image.new("L", (W, H), 0)
     ImageDraw.Draw(glow).ellipse([W * 0.2, H * 0.25, W * 0.8, H * 1.1], fill=60)
-    glow = glow.filter(ImageFilter.GaussianBlur(220))
+    glow = glow.filter(ImageFilter.GaussianBlur(220 * K))
     bg.paste(Image.new("RGB", (W, H), (150, 70, 100)), (0, 0), glow)
     return bg
 
@@ -49,20 +50,20 @@ def frame(src, caption, out):
     win = Image.open(src).convert("RGBA")
     bg = background().convert("RGBA")
     d = ImageDraw.Draw(bg)
-    f = font(112)
+    f = font(round(112 * K))
     tw = d.textlength(caption, font=f)
-    d.text(((W - tw) / 2, 110), caption, font=f, fill=CREAM)
-    d.line([(W / 2 - 90, 270), (W / 2 + 90, 270)], fill=GOLD, width=6)
-    max_w, max_h = W - 360, H - 400
+    d.text(((W - tw) / 2, 110 * K), caption, font=f, fill=CREAM)
+    d.line([(W / 2 - 90 * K, 270 * K), (W / 2 + 90 * K, 270 * K)], fill=GOLD, width=round(6 * K))
+    max_w, max_h = W - round(240 * K), H - round(400 * K)
     scale = min(max_w / win.width, max_h / win.height)
     win = win.resize((round(win.width * scale), round(win.height * scale)), Image.LANCZOS)
-    radius = 28
+    radius = round(28 * K)
     mask = Image.new("L", win.size, 0)
     ImageDraw.Draw(mask).rounded_rectangle([0, 0, win.width - 1, win.height - 1], radius, fill=255)
-    x, y = (W - win.width) // 2, 340 + (max_h - win.height) // 2
+    x, y = (W - win.width) // 2, round(340 * K) + (max_h - win.height) // 2
     shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).rounded_rectangle([x, y + 30, x + win.width, y + win.height + 30], radius, fill=(0, 0, 0, 140))
-    bg.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(40)))
+    ImageDraw.Draw(shadow).rounded_rectangle([x, y + round(30 * K), x + win.width, y + win.height + round(30 * K)], radius, fill=(0, 0, 0, 140))
+    bg.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(40 * K)))
     bg.paste(win, (x, y), mask)
     bg.convert("RGB").save(out, "PNG")
     print(f"{os.path.basename(out)}: window {Image.open(src).size} scaled x{scale:.2f}")

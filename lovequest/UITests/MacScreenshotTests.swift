@@ -3,7 +3,7 @@ import XCTest
 #if targetEnvironment(macCatalyst)
 /// Captures the Mac window for App Store screenshots. Runs only in the Mac build (CI job "Mac version").
 /// Each shot is kept as a test attachment and written to /tmp/lq-mac-shots; Tools/marketing/frame_mac_screenshots.py
-/// then places them on 2880x1800 App Store canvases with a caption.
+/// then places them on 1440x900 App Store canvases with a caption.
 final class MacScreenshotTests: XCTestCase {
     override func setUp() {
         continueAfterFailure = true
@@ -36,6 +36,16 @@ final class MacScreenshotTests: XCTestCase {
         if button.waitForExistence(timeout: 3) { button.tap() }
     }
 
+    /// Mac windows can't be swiped, so scroll the main scroll view until the element can be clicked.
+    private func scrollTo(_ element: XCUIElement, _ app: XCUIApplication, maxScrolls: Int = 10) {
+        var tries = 0
+        while !(element.exists && element.isHittable) && tries < maxScrolls {
+            let scroller = app.scrollViews.firstMatch
+            if scroller.exists { scroller.scroll(byDeltaX: 0, byDeltaY: -250) } else { app.windows.firstMatch.scroll(byDeltaX: 0, byDeltaY: -250) }
+            tries += 1
+        }
+    }
+
     @discardableResult
     private func tapWhenThere(_ element: XCUIElement, timeout: TimeInterval = 5) -> Bool {
         guard element.waitForExistence(timeout: timeout) else { return false }
@@ -59,8 +69,8 @@ final class MacScreenshotTests: XCTestCase {
         let app = launch()
         tapWhenThere(app.buttons["game_reignite_spark"])
         let start = app.buttons["startGame"]
-        var tries = 0
-        while !(start.exists && start.isHittable) && tries < 6 { app.swipeUp(); tries += 1 }
+        _ = start.waitForExistence(timeout: 5)
+        scrollTo(start, app)
         tapWhenThere(start)
         tapWhenThere(app.buttons["confirmHandoff"])
         _ = app.descendants(matching: .any)["promptText"].waitForExistence(timeout: 5)
@@ -70,12 +80,12 @@ final class MacScreenshotTests: XCTestCase {
     func test4Roulette() {
         let app = launch()
         let game = app.buttons["game_date_night_roulette"]
-        var tries = 0
-        while !(game.exists && game.isHittable) && tries < 8 { app.swipeUp(); tries += 1 }
+        _ = game.waitForExistence(timeout: 5)
+        scrollTo(game, app)
         tapWhenThere(game)
         let start = app.buttons["startGame"]
-        tries = 0
-        while !(start.exists && start.isHittable) && tries < 6 { app.swipeUp(); tries += 1 }
+        _ = start.waitForExistence(timeout: 5)
+        scrollTo(start, app)
         tapWhenThere(start)
         tapWhenThere(app.buttons["spin"])
         sleep(3)

@@ -99,7 +99,7 @@ jobs:
 
   # The Mac version (Mac Catalyst): builds, runs the unit tests on the Mac, and captures App Store
   # screenshots of the real app window. Started by hand with save_mac_screenshots, it commits the framed
-  # screenshots to lovequest/Marketing/screenshots/mac_2880x1800 on the branch it ran on.
+  # screenshots to lovequest/Marketing/screenshots/mac_1440x900 on the branch it ran on.
   mac-catalyst:
     runs-on: macos-15
     timeout-minutes: 75
@@ -132,6 +132,8 @@ jobs:
             | tee mac-build.log | grep -E "error:|warning: .*LoveQuest|BUILD" || true
           grep -q "TEST BUILD SUCCEEDED\|BUILD SUCCEEDED" mac-build.log
 
+      # PurchaseManagerTests use a local StoreKit test session, which loads no products in an unsigned Mac
+      # test host. The same purchase code is covered by the iOS job above.
       - name: Unit tests on the Mac
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
@@ -140,6 +142,7 @@ jobs:
             -project LoveQuest.xcodeproj -scheme LoveQuest \
             -destination "platform=macOS,variant=Mac Catalyst" \
             -derivedDataPath DerivedData -only-testing:LoveQuestTests \
+            -skip-testing:LoveQuestTests/PurchaseManagerTests \
             -resultBundlePath MacUnitTests.xcresult CODE_SIGNING_ALLOWED=NO \
             | tee mac-test.log | grep -E "error:|Test Case .*(passed|failed)|Executed|TEST" || true
           grep -q "TEST EXECUTE SUCCEEDED\|TEST SUCCEEDED" mac-test.log
@@ -179,9 +182,9 @@ jobs:
           fi
           ls -la "$RUNNER_TEMP/captures"
           python3 -m venv "$RUNNER_TEMP/venv" && "$RUNNER_TEMP/venv/bin/pip" install --quiet pillow
-          "$RUNNER_TEMP/venv/bin/python" Tools/marketing/frame_mac_screenshots.py "$RUNNER_TEMP/captures" Marketing/screenshots/mac_2880x1800
+          "$RUNNER_TEMP/venv/bin/python" Tools/marketing/frame_mac_screenshots.py "$RUNNER_TEMP/captures" Marketing/screenshots/mac_1440x900
           # Small previews in the log, so the shots can be checked without downloading the artifact.
-          for f in Marketing/screenshots/mac_2880x1800/*.png; do
+          for f in Marketing/screenshots/mac_1440x900/*.png; do
             sips -s format jpeg -s formatOptions 60 -Z 900 "$f" --out "$RUNNER_TEMP/p.jpg" >/dev/null
             echo "PREVIEW_B64 $(basename "$f") $(base64 -i "$RUNNER_TEMP/p.jpg" | tr -d '\n')"
           done
@@ -191,7 +194,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Marketing/screenshots/mac_2880x1800
+          git add Marketing/screenshots/mac_1440x900
           git diff --cached --quiet && { echo "No changes"; exit 0; }
           git commit -m "LoveQuest: Mac App Store screenshots from the real app (run ${{ github.run_number }})"
           git push origin "HEAD:${{ github.ref_name }}"
@@ -203,5 +206,5 @@ jobs:
           name: lovequest-mac-results
           path: |
             lovequest/mac-*.log
-            lovequest/Marketing/screenshots/mac_2880x1800
+            lovequest/Marketing/screenshots/mac_1440x900
           if-no-files-found: ignore
