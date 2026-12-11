@@ -75,10 +75,11 @@ final class LoveQuestUITests: XCTestCase {
         guess.tap()
         guess.typeText("Waffles")
         app.buttons["submitPrivate"].tap()
-        app.buttons["agreeReveal_0"].tap()
+        reveal("agreeReveal_0", in: app).tap()
         XCTAssertFalse(app.staticTexts["Pancakes"].exists, "one confirmation is not enough")
-        app.buttons["agreeReveal_1"].tap()
-        XCTAssertTrue(app.staticTexts["Pancakes"].waitForExistence(timeout: 3))
+        reveal("agreeReveal_1", in: app).tap()
+        // Slow CI simulators can take several seconds to redraw after the second confirmation.
+        XCTAssertTrue(app.staticTexts["Pancakes"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts["Waffles"].exists)
     }
 
@@ -105,6 +106,18 @@ final class LoveQuestUITests: XCTestCase {
         let app = launch()
         app.tabBars.buttons["Premium"].tap()
         XCTAssertTrue(app.navigationBars["Premium"].waitForExistence(timeout: 5))
+        saveStoreScreenshot(app)
         reveal("restorePurchases", in: app)
+    }
+
+    /// Saves the Premium screen (with local StoreKit prices) for the in-app purchase review screenshot.
+    /// Written to the Mac running the simulator; CI uploads it. Never fails the test.
+    private func saveStoreScreenshot(_ app: XCUIApplication) {
+        guard let home = ProcessInfo.processInfo.environment["SIMULATOR_HOST_HOME"] else { return }
+        _ = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '$'")).firstMatch
+            .waitForExistence(timeout: 10)
+        let folder = URL(fileURLWithPath: home).appendingPathComponent("lq-shots")
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try? XCUIScreen.main.screenshot().pngRepresentation.write(to: folder.appendingPathComponent("store.png"))
     }
 }

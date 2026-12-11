@@ -65,8 +65,17 @@ struct RemotePlayView: View {
             StatusBlock(symbol: "hourglass", title: "Connected with \(remote.partnerName)",
                         detail: "Waiting for them to start the game.")
         case .ended(let reason):
-            StatusBlock(symbol: "heart", title: "Session ended", detail: reason)
+            if remote.remote == nil {
+                StatusBlock(symbol: "exclamationmark.circle", title: "Couldn't start", detail: reason)
+            } else {
+                StatusBlock(symbol: "heart", title: "Session ended", detail: reason)
+            }
             if let session = remote.remote?.session { ParticipationLine(session: session) }
+            if remote.canRetry {
+                Button("Try again") { remote.retry() }
+                    .buttonStyle(.lqPrimary)
+                    .accessibilityIdentifier("remoteRetry")
+            }
         case .playing:
             if let r = remote.remote { playing(r) }
         }

@@ -1,5 +1,6 @@
 import XCTest
 import SwiftData
+import GameKit
 import LoveQuestCore
 @testable import LoveQuest
 
@@ -105,6 +106,18 @@ final class LocalStoreTests: XCTestCase {
     func testRemotePlayStaysIdleUntilUsed() {
         XCTAssertEqual(app.remote.stage, .idle)
         XCTAssertFalse(app.remote.isPresented)
+        XCTAssertFalse(app.remote.canRetry)
+    }
+
+    func testGameCenterSignInFailuresExplainWhatToDo() {
+        let unrecognized = NSError(domain: GKErrorDomain, code: GKError.Code.gameUnrecognized.rawValue)
+        XCTAssertTrue(RemotePlayController.signInMessage(for: unrecognized).contains("Apple's side"))
+        let cancelled = NSError(domain: GKErrorDomain, code: GKError.Code.cancelled.rawValue)
+        XCTAssertTrue(RemotePlayController.signInMessage(for: cancelled).contains("Settings"))
+        let offline = NSError(domain: NSURLErrorDomain, code: NSURLErrorNotConnectedToInternet)
+        XCTAssertTrue(RemotePlayController.signInMessage(for: offline).contains("internet"))
+        XCTAssertTrue(RemotePlayController.signInMessage(for: nil).contains("Settings"))
+        XCTAssertGreaterThan(RemotePlayController.signInTimeoutSeconds, 5)
     }
 
     func testEraseRemovesEverythingButKeepsPurchaseCache() throws {

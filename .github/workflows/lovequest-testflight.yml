@@ -11,15 +11,18 @@ on:
   workflow_dispatch:
     inputs:
       confirm:
-        description: 'Type "upload" to sign the app and send it to App Store Connect / TestFlight'
+        description: 'upload = send to TestFlight; status = build processing; release-plan / release-apply / release-submit = App Store version and review'
         required: true
+      build_number:
+        description: 'Build to put on the App Store version (release-* modes)'
+        required: false
       marketing_version:
         description: 'Version shown to users (leave empty to keep the one in project.yml)'
         required: false
 
 jobs:
   upload:
-    if: ${{ github.event.inputs.confirm == 'upload' }}
+    if: ${{ github.event.inputs.confirm == 'upload' || github.event.inputs.confirm == 'inspect' }}
     runs-on: macos-15
     timeout-minutes: 60
     defaults:
@@ -37,28 +40,138 @@ jobs:
           xcode-version: latest-stable
 
       - name: Check secrets are set
+        id: secrets
+        continue-on-error: true   # report every problem, then still check the key with Apple
+        env:
+          HAS_P8: ${{ secrets.ASC_KEY_P8 != '' }}
         run: |
+          # Key and issuer IDs are public identifiers (they travel in every request header), so their
+          # last 4 characters are shown to compare with App Store Connect.
+          echo "ASC_KEY_ID ends in: ...$(echo -n "$ASC_KEY_ID" | tr -d '[:space:]' | tail -c 4)"
+          echo "ASC_ISSUER_ID ends in: ...$(echo -n "$ASC_ISSUER_ID" | tr -d '[:space:]' | tail -c 4)"
           missing=0
-          for v in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID; do
-            if [ -z "${!v}" ]; then echo "::error::Repository secret $v is missing"; missing=1; fi
-          done
-          if [ -z "${{ secrets.ASC_KEY_P8 != '' && 'set' || '' }}" ]; then echo "::error::Repository secret ASC_KEY_P8 is missing"; missing=1; fi
+          check() { # name, value, expected-length, example
+            local n=${#2}
+            if [ "$n" -eq 0 ]; then echo "::error::Repository secret $1 is missing"; missing=1
+            elif [ "$n" -ne "$3" ]; then echo "::error::$1 is $n characters long but should be $3 (like $4)"; missing=1
+            else echo "$1: set, $n characters (looks right)"; fi
+          }
+          check APPLE_TEAM_ID "$(echo -n "$APPLE_TEAM_ID" | tr -d '[:space:]')" 10 "A1B2C3D4E5"
+          check ASC_KEY_ID "$(echo -n "$ASC_KEY_ID" | tr -d '[:space:]')" 10 "2X9R4HXF34"
+          check ASC_ISSUER_ID "$(echo -n "$ASC_ISSUER_ID" | tr -d '[:space:]')" 36 "57246542-96fe-1a63-e053-0824d011072a"
+          if [ "$HAS_P8" != "true" ]; then echo "::error::Repository secret ASC_KEY_P8 is missing"; missing=1; else echo "ASC_KEY_P8: set"; fi
           exit $missing
 
       - name: Write the API key to a temporary file
+        if: ${{ !cancelled() }}
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
           mkdir -p "$RUNNER_TEMP/asc"
-          printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/asc/AuthKey.p8"
+          # Rebuild a clean PEM whatever way the key was pasted (with or without header lines,
+          # Windows line endings, spaces, literal \n, or base64 of the whole file).
+          # Prints only shape information, never key content.
+          python3 - "$RUNNER_TEMP/asc/AuthKey.p8" <<'PY'
+          import base64, binascii, os, re, sys
+          raw = os.environ["ASC_KEY_P8"].replace("\r", "").replace("\\n", "\n").strip()
+          if "BEGIN" not in raw:
+              try:
+                  decoded = base64.b64decode(re.sub(r"\s+", "", raw), validate=False).decode("utf-8", "ignore")
+                  if "BEGIN" in decoded:
+                      raw = decoded.strip()
+              except (binascii.Error, ValueError):
+                  pass
+          had_begin, had_end = "BEGIN" in raw, "END" in raw
+          body = re.sub(r"-----(BEGIN|END)[^-]*-----", "", raw)
+          body = re.sub(r"\s+", "", body)
+          try:
+              der = base64.b64decode(body, validate=True)
+          except (binascii.Error, ValueError):
+              der = b""
+          print(f"Key shape: BEGIN line={had_begin}, END line={had_end}, body chars={len(body)}, decoded bytes={len(der)}")
+          if not der or der[0] != 0x30:
+              print("::error::ASC_KEY_P8 doesn't look like an App Store Connect .p8 key. Paste the whole AuthKey_XXXX.p8 file, from -----BEGIN PRIVATE KEY----- to -----END PRIVATE KEY-----.")
+              sys.exit(1)
+          lines = [body[i:i + 64] for i in range(0, len(body), 64)]
+          with open(sys.argv[1], "w") as f:
+              f.write("-----BEGIN PRIVATE KEY-----\n" + "\n".join(lines) + "\n-----END PRIVATE KEY-----\n")
+          PY
           chmod 600 "$RUNNER_TEMP/asc/AuthKey.p8"
+
+      - name: Check the API key with App Store Connect
+        if: ${{ !cancelled() }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography
+          "$RUNNER_TEMP/venv/bin/python" - "$RUNNER_TEMP/asc/AuthKey.p8" <<'PY'
+          import json, sys, time, urllib.error, urllib.request
+          import jwt
+          import os
+          key = open(sys.argv[1]).read()
+          token = jwt.encode({"iss": os.environ["ASC_ISSUER_ID"].strip(), "iat": int(time.time()),
+                              "exp": int(time.time()) + 600, "aud": "appstoreconnect-v1"},
+                             key, algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"].strip(), "typ": "JWT"})
+          def get(path):
+              req = urllib.request.Request("https://api.appstoreconnect.apple.com" + path,
+                                           headers={"Authorization": "Bearer " + token})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      return r.status, json.load(r)
+              except urllib.error.HTTPError as e:
+                  try:
+                      body = json.load(e)
+                  except Exception:
+                      body = {}
+                  return e.code, body
+          print(f"Key ID length {len(os.environ['ASC_KEY_ID'].strip())}, issuer ID length {len(os.environ['ASC_ISSUER_ID'].strip())}")
+          status, body = get("/v1/apps?filter[bundleId]=Com.hinovaiq.lovequest&fields[apps]=name,bundleId")
+          print("App Store Connect API answered", status)
+          for err in body.get("errors", []):
+              print(" -", err.get("title"), ":", err.get("detail"))
+          if status == 401:
+              # Is it an Individual key? Those are signed without an issuer.
+              token = jwt.encode({"sub": "user", "iat": int(time.time()), "exp": int(time.time()) + 600,
+                                  "aud": "appstoreconnect-v1"}, key, algorithm="ES256",
+                                 headers={"kid": os.environ["ASC_KEY_ID"].strip(), "typ": "JWT"})
+              ind_status, _ = get("/v1/apps?limit=1")
+              print("Trying it as an Individual key, Apple answered", ind_status)
+              if ind_status == 200:
+                  print("::error::This is an Individual key. Create a key on the Team Keys tab (Admin access) instead, then update ASC_KEY_ID and ASC_KEY_P8.")
+                  sys.exit(1)
+              print("::error::Apple rejected the API key. Check that ASC_KEY_ID is this key's Key ID, ASC_ISSUER_ID is the Issuer ID from the Team Keys tab, and the key is a Team key that isn't revoked.")
+              sys.exit(1)
+          if status == 200:
+              apps = body.get("data", [])
+              print("Apps with this bundle ID:", [a["attributes"]["name"] for a in apps] or "none")
+              if not apps:
+                  print("::warning::No App Store Connect app uses Com.hinovaiq.lovequest yet.")
+          status, body = get("/v1/bundleIds?filter[identifier]=Com.hinovaiq.lovequest")
+          print("Bundle ID lookup answered", status, "- registered:", bool(body.get("data")) if status == 200 else "unknown")
+          if status == 200:
+              print("Registered identifiers matching:", [(d["attributes"]["identifier"], d["attributes"].get("platform")) for d in body.get("data", [])])
+          s2, apps_all = get("/v1/apps?fields[apps]=name,bundleId&limit=20")
+          if s2 == 200:
+              print("Apps on this account:", [(a["attributes"]["name"], a["attributes"]["bundleId"]) for a in apps_all.get("data", [])])
+          if status == 200 and body.get("data"):
+              seed = body["data"][0]["attributes"].get("seedId", "")
+              team = os.environ.get("APPLE_TEAM_ID", "").strip()
+              print("Bundle ID's team prefix matches APPLE_TEAM_ID:", seed == team, f"(prefix ends in ...{seed[-3:]}, secret ends in ...{team[-3:]})")
+          for err in body.get("errors", []):
+              print(" -", err.get("title"), ":", err.get("detail"))
+          PY
+
+      - name: Stop if a secret needs fixing
+        if: ${{ steps.secrets.outcome != 'success' }}
+        run: |
+          echo "::error::Fix the secrets listed in 'Check secrets are set', then run this again."
+          exit 1
 
       - name: Generate the project
         run: |
           brew install xcodegen
           xcodegen generate
 
-      - name: Archive (signed by Xcode cloud signing with the API key)
+      - name: Archive (unsigned; App Store signing happens at export)
         run: |
           set -o pipefail
           EXTRA=()
@@ -67,16 +180,53 @@ jobs:
             -project LoveQuest.xcodeproj -scheme LoveQuest -configuration Release \
             -destination "generic/platform=iOS" \
             -archivePath "$RUNNER_TEMP/LoveQuest.xcarchive" \
-            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Automatic \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             CURRENT_PROJECT_VERSION="${{ github.run_number }}" "${EXTRA[@]}" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey.p8" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             | tee archive.log | grep -E "error:|ARCHIVE" || true
           grep -q "ARCHIVE SUCCEEDED" archive.log
 
+      # An unsigned archive carries no entitlements, and the export only keeps the entitlements it finds
+      # in the archived app. Without this step Game Center was dropped (build 27) and sign-in never worked.
+      - name: Put the app's entitlements (Game Center) into the archived app
+        run: |
+          APP=$(ls -d "$RUNNER_TEMP/LoveQuest.xcarchive/Products/Applications/"*.app)
+          find "$APP" -depth \( -name "*.framework" -o -name "*.dylib" -o -name "*.appex" \) -print0 | while IFS= read -r -d '' item; do
+            codesign --force --sign - --timestamp=none "$item"
+          done
+          codesign --force --sign - --timestamp=none --generate-entitlement-der \
+            --entitlements LoveQuest/Resources/LoveQuest.entitlements "$APP"
+          codesign -d --entitlements - "$APP"
+
+      - name: Export a local copy and show its entitlements
+        run: |
+          cat > "$RUNNER_TEMP/ExportLocal.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>export</string>
+            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/LoveQuest.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportLocal.plist" -exportPath "$RUNNER_TEMP/local" \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" > export-local.log 2>&1 || { tail -30 export-local.log; exit 1; }
+          cd "$RUNNER_TEMP/local" && unzip -q -o *.ipa
+          APP=$(ls -d Payload/*.app)
+          echo "Entitlements of the signed app:"
+          codesign -d --entitlements - --xml "$APP" 2>/dev/null | plutil -p - || codesign -d --entitlements - "$APP"
+          if codesign -d --entitlements - --xml "$APP" 2>/dev/null | grep -q "com.apple.developer.game-center"; then
+            echo "GAME CENTER ENTITLEMENT: present"
+          else
+            echo "::error::GAME CENTER ENTITLEMENT: missing from the signed app, so nothing is uploaded"
+            exit 1
+          fi
+
       - name: Export and upload to App Store Connect
+        if: ${{ github.event.inputs.confirm == 'upload' }}
         run: |
           set -o pipefail
           cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
@@ -115,3 +265,98 @@ jobs:
             lovequest/archive.log
             lovequest/export.log
           if-no-files-found: ignore
+
+  # Read-only: type "status" in the confirm box to see the latest builds' processing state.
+  status:
+    if: ${{ github.event.inputs.confirm == 'status' }}
+    runs-on: ubuntu-latest
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - name: Latest builds in App Store Connect
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography
+          "$RUNNER_TEMP/venv/bin/python" - <<'PY'
+          import base64, json, os, re, time, urllib.request, urllib.error
+          import jwt
+          raw = os.environ["ASC_KEY_P8"].replace("\r", "")
+          body = re.sub(r"\s+", "", re.sub(r"-----(BEGIN|END)[^-]*-----", "", raw))
+          key = "-----BEGIN PRIVATE KEY-----\n" + "\n".join(body[i:i+64] for i in range(0, len(body), 64)) + "\n-----END PRIVATE KEY-----\n"
+          token = jwt.encode({"iss": os.environ["ASC_ISSUER_ID"].strip(), "iat": int(time.time()), "exp": int(time.time()) + 600,
+                              "aud": "appstoreconnect-v1"}, key, algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"].strip(), "typ": "JWT"})
+          def get(path):
+              req = urllib.request.Request("https://api.appstoreconnect.apple.com" + path, headers={"Authorization": "Bearer " + token})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      return r.status, json.load(r)
+              except urllib.error.HTTPError as e:
+                  return e.code, {}
+          s, apps = get("/v1/apps?filter[bundleId]=Com.hinovaiq.lovequest")
+          if s != 200 or not apps.get("data"):
+              print("App not found:", s); raise SystemExit(1)
+          app_id = apps["data"][0]["id"]
+          s, builds = get(f"/v1/builds?filter[app]={app_id}&sort=-uploadedDate&limit=5&include=buildBetaDetail"
+                          "&fields[builds]=version,uploadedDate,processingState,expired,usesNonExemptEncryption"
+                          "&fields[buildBetaDetails]=internalBuildState,externalBuildState")
+          details = {d["id"]: d["attributes"] for d in builds.get("included", []) if d["type"] == "buildBetaDetails"}
+          for b in builds.get("data", []):
+              a = b["attributes"]
+              rel = b.get("relationships", {}).get("buildBetaDetail", {}).get("data") or {}
+              beta = details.get(rel.get("id"), {})
+              print(f"BUILD {a['version']}: processing={a['processingState']} internal={beta.get('internalBuildState')} "
+                    f"external={beta.get('externalBuildState')} uploaded={a['uploadedDate']} expired={a['expired']}")
+          if not builds.get("data"):
+              print("No builds yet (Apple may still be ingesting the upload).")
+          s, bids = get("/v1/bundleIds?filter[identifier]=Com.hinovaiq.lovequest&include=bundleIdCapabilities")
+          caps = [c["attributes"].get("capabilityType") for c in bids.get("included", []) if c["type"] == "bundleIdCapabilities"]
+          print("Bundle ID capabilities:", caps or "none listed", "| GAME_CENTER on:", "GAME_CENTER" in caps)
+          s, gc = get(f"/v1/apps/{app_id}/gameCenterDetail")
+          gcd = gc.get("data") if isinstance(gc, dict) else None
+          print("App Store Connect Game Center:", "ON" if (s == 200 and gcd) else f"OFF or unknown (HTTP {s})",
+                "|", json.dumps((gcd or {}).get("attributes", {}))[:300] if gcd else json.dumps(gc)[:300])
+          PY
+
+  release:
+    # App Store listing, in-app purchases and review submission (Tools/asc/asc_release.py).
+    # release-plan only reads. release-apply writes metadata. release-submit sends to App Review: owner's go-ahead only.
+    if: ${{ startsWith(github.event.inputs.confirm, 'release-') }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    defaults:
+      run:
+        working-directory: lovequest
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      BUILD_NUMBER: ${{ github.event.inputs.build_number || '32' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the Premium screen screenshot from the latest app test run
+        continue-on-error: true
+        run: |
+          for RUN in $(gh api "repos/${{ github.repository }}/actions/workflows/lovequest-ios.yml/runs?branch=${{ github.ref_name }}&status=completed&per_page=5" --jq '.workflow_runs[].id'); do
+            rm -rf "$RUNNER_TEMP/results"
+            gh run download "$RUN" -R "${{ github.repository }}" -n lovequest-ios-results -D "$RUNNER_TEMP/results" 2>/dev/null || continue
+            SHOT=$(find "$RUNNER_TEMP/results" -name store.png | head -1)
+            [ -n "$SHOT" ] && break
+          done
+          echo "test run: $RUN screenshot: ${SHOT:-none}"
+          if [ -n "$SHOT" ]; then
+            file "$SHOT"
+            echo "STORE_SCREENSHOT=$SHOT" >> "$GITHUB_ENV"
+            command -v convert >/dev/null || sudo apt-get install -y -qq imagemagick >/dev/null
+            convert "$SHOT" -resize 320x -quality 70 "$RUNNER_TEMP/preview.jpg" && echo "PREVIEW_B64 $(base64 -w0 "$RUNNER_TEMP/preview.jpg")"
+          fi
+      - name: App Store Connect
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography
+          MODE="${{ github.event.inputs.confirm }}"
+          "$RUNNER_TEMP/venv/bin/python" Tools/asc/asc_release.py "${MODE#release-}"

@@ -37,6 +37,18 @@ final class RemotePlayController: NSObject {
     @ObservationIgnored private var partnerVerified = false
     @ObservationIgnored private var listenerRegistered = false
     @ObservationIgnored private var recorded = false
+    /// The last game this device tried to host, kept so "Try again" can restart it after a failure.
+    @ObservationIgnored private var lastHosting: (config: SessionConfig, products: Set<StoreProduct>, localName: String)?
+    @ObservationIgnored private var pendingAuth: (presentingUI: Bool, completion: (Bool, Error?) -> Void)?
+    /// A Game Center sign-in screen GameKit offered while we weren't ready to show it (for example at launch).
+    @ObservationIgnored private var pendingSignInScreen: UIViewController?
+    @ObservationIgnored private var signInTimeout: Task<Void, Never>?
+
+    /// How long to wait for Game Center before telling the person what to do, instead of spinning forever.
+    static let signInTimeoutSeconds: Double = 20
+
+    /// True when the last attempt to host failed before a partner joined, so "Try again" makes sense.
+    private(set) var canRetry = false
 
     /// Remembered so invites still arrive after a relaunch. Holds a flag only, no personal data.
     private static let usedKey = "remotePlayUsed"
@@ -49,7 +61,7 @@ final class RemotePlayController: NSObject {
     /// so a first, offline launch never shows a Game Center prompt.
     func restoreIfPreviouslyUsed() {
         guard UserDefaults.standard.bool(forKey: Self.usedKey) else { return }
-        authenticate(presentingUI: false) { _ in }
+        authenticate(presentingUI: false) { _, _ in }
     }
 
     // MARK: Hosting
@@ -59,13 +71,26 @@ final class RemotePlayController: NSObject {
         reset()
         role = .host
         hostChoice = (config, products)
+        lastHosting = (config, products, localName)
         self.localName = localName
         isPresented = true
         stage = .signingIn
-        authenticate(presentingUI: true) { [weak self] ok in
+        startSignInTimeout()
+        authenticate(presentingUI: true) { [weak self] ok, error in
             guard let self, self.stage == .signingIn else { return }
-            ok ? self.presentInviteScreen() : self.end("Sign in to Game Center in the Settings app to play from different places.")
+            self.cancelSignInTimeout()
+            if ok {
+                self.presentInviteScreen()
+            } else {
+                self.fail(Self.signInMessage(for: error))
+            }
         }
+    }
+
+    /// Starts the last hosting attempt again, after a sign-in or connection failure.
+    func retry() {
+        guard let last = lastHosting else { return }
+        startHosting(config: last.config, products: last.products, localName: last.localName)
     }
 
     private func presentInviteScreen() {
@@ -74,7 +99,7 @@ final class RemotePlayController: NSObject {
         request.maxPlayers = 2
         request.inviteMessage = "Want to play LoveQuest together?"
         guard let vc = GKMatchmakerViewController(matchRequest: request) else {
-            end("Couldn't open the invite screen. Please try again.")
+            fail("Couldn't open the invite screen. Tap Try again.")
             return
         }
         vc.matchmakingMode = .inviteOnly
@@ -190,7 +215,15 @@ final class RemotePlayController: NSObject {
         }
     }
 
+    /// Ends before a session started, offering "Try again".
+    private func fail(_ reason: String) {
+        cancelSignInTimeout()
+        end(reason)
+        canRetry = role == .host && lastHosting != nil
+    }
+
     private func end(_ reason: String) {
+        cancelSignInTimeout()
         stage = .ended(reason)
         match?.disconnect()
         match = nil
@@ -206,28 +239,91 @@ final class RemotePlayController: NSObject {
         partnerVerified = false
         recorded = false
         partnerName = "Your partner"
+        canRetry = false
+        cancelSignInTimeout()
+        pendingAuth = nil
         stage = .idle
     }
 
-    private func authenticate(presentingUI: Bool, completion: @escaping (Bool) -> Void) {
+    private func startSignInTimeout() {
+        cancelSignInTimeout()
+        signInTimeout = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(Self.signInTimeoutSeconds))
+            guard !Task.isCancelled, let self, self.stage == .signingIn else { return }
+            self.pendingAuth = nil
+            self.fail("Game Center didn't answer. Check that you're online and signed in to Game Center in the Settings app, then tap Try again.")
+        }
+    }
+
+    private func cancelSignInTimeout() {
+        signInTimeout?.cancel()
+        signInTimeout = nil
+    }
+
+    /// Plain-language help for each way Game Center sign-in can fail.
+    static func signInMessage(for error: Error?) -> String {
+        let signIn = "Open the Settings app, tap Game Center, sign in with your Apple Account, then come back and tap Try again."
+        guard let error else { return "You're not signed in to Game Center. " + signIn }
+        let ns = error as NSError
+        if ns.domain == NSURLErrorDomain {
+            return "Couldn't reach Game Center. Check your internet connection, then tap Try again."
+        }
+        guard ns.domain == GKErrorDomain, let code = GKError.Code(rawValue: ns.code) else {
+            return "Couldn't sign in to Game Center (\(ns.domain) \(ns.code)). " + signIn
+        }
+        switch code {
+        case .gameUnrecognized:
+            return "Game Center isn't switched on for LoveQuest yet, so remote play can't start. This is fixed on Apple's side, not on your phone. (Game Center error 15)"
+        case .notSupported:
+            return "Game Center isn't available on this device."
+        case .communicationsFailure, .connectionTimeout:
+            return "Couldn't reach Game Center. Check your internet connection, then tap Try again."
+        case .cancelled, .notAuthenticated, .userDenied, .authenticationInProgress:
+            return "Game Center sign-in didn't finish. " + signIn
+        case .parentalControlsBlocked, .restrictedToAutomatch:
+            return "Game Center is limited on this device (Screen Time or parental controls), so remote play can't start."
+        default:
+            return "Couldn't sign in to Game Center (error \(ns.code)). " + signIn
+        }
+    }
+
+    private func authenticate(presentingUI: Bool, completion: @escaping (Bool, Error?) -> Void) {
         let player = GKLocalPlayer.local
         if player.isAuthenticated {
             registerListener()
-            completion(true)
+            completion(true, nil)
             return
         }
-        player.authenticateHandler = { [weak self] viewController, _ in
-            Task { @MainActor in
-                guard let self else { return }
-                if let viewController {
-                    if presentingUI { self.present(viewController) } else { completion(false) }
-                    return
-                }
-                let ok = GKLocalPlayer.local.isAuthenticated
-                if ok { self.registerListener() }
-                completion(ok)
-            }
+        pendingAuth = (presentingUI, completion)
+        // GameKit offered a sign-in screen earlier (at launch) that we held back: show it now.
+        if presentingUI, let screen = pendingSignInScreen {
+            pendingSignInScreen = nil
+            present(screen, isSignIn: true)
+            return
         }
+        // Setting the handler (again) asks GameKit to sign in; it answers once per change.
+        player.authenticateHandler = { [weak self] viewController, error in
+            Task { @MainActor in self?.authenticationChanged(viewController, error) }
+        }
+    }
+
+    private func authenticationChanged(_ viewController: UIViewController?, _ error: Error?) {
+        let pending = pendingAuth
+        if let viewController {
+            if let pending, pending.presentingUI {
+                present(viewController, isSignIn: true)
+            } else {
+                pendingSignInScreen = viewController
+                pendingAuth = nil
+                pending?.completion(false, nil)
+            }
+            return
+        }
+        pendingSignInScreen = nil
+        let ok = GKLocalPlayer.local.isAuthenticated
+        if ok { registerListener() }
+        pendingAuth = nil
+        pending?.completion(ok, ok ? nil : error)
     }
 
     private func registerListener() {
@@ -236,12 +332,29 @@ final class RemotePlayController: NSObject {
         GKLocalPlayer.local.register(self)
     }
 
-    private func present(_ viewController: UIViewController) {
-        guard let root = UIApplication.shared.connectedScenes
-            .compactMap({ ($0 as? UIWindowScene)?.keyWindow?.rootViewController }).first else { return }
-        var top = root
-        while let next = top.presentedViewController { top = next }
+    /// Shows a Game Center screen above everything. Waits while another screen is still sliding in
+    /// (the remote play screen itself opens a moment earlier), because UIKit silently ignores a
+    /// presentation started mid-animation, which used to leave "Signing in…" spinning forever.
+    private func present(_ viewController: UIViewController, isSignIn: Bool = false, attempt: Int = 0) {
+        guard isPresented, viewController.presentingViewController == nil else { return }
+        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        let window = scenes.compactMap(\.keyWindow).first ?? scenes.flatMap(\.windows).first { $0.isKeyWindow }
+        var top = window?.rootViewController
+        while let next = top?.presentedViewController, !next.isBeingDismissed { top = next }
+        guard let top, !top.isBeingPresented, !top.isBeingDismissed, top.transitionCoordinator == nil else {
+            guard attempt < 40 else {
+                fail("Couldn't open the Game Center screen. Tap Try again.")
+                return
+            }
+            Task { [weak self] in
+                try? await Task.sleep(for: .milliseconds(250))
+                self?.present(viewController, isSignIn: isSignIn, attempt: attempt + 1)
+            }
+            return
+        }
         top.present(viewController, animated: true)
+        // The person is now looking at Apple's sign-in screen; give them all the time they need.
+        if isSignIn { cancelSignInTimeout() }
     }
 }
 
@@ -259,7 +372,7 @@ extension RemotePlayController: GKMatchmakerViewControllerDelegate {
     nonisolated func matchmakerViewController(_ viewController: GKMatchmakerViewController, didFailWithError error: Error) {
         Task { @MainActor in
             viewController.dismiss(animated: true)
-            self.end("Couldn't connect. Check that you're both online, then try again.")
+            self.fail("Couldn't connect. Check that you're both online, then tap Try again.")
         }
     }
 

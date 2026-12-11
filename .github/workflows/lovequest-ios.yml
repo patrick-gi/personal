@@ -94,4 +94,5 @@ jobs:
             lovequest/build.log
             lovequest/test.log
             lovequest/TestResults.xcresult
+            ~/lq-shots
           if-no-files-found: ignore
