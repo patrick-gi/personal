@@ -11,7 +11,7 @@ W, H = 1280, 800
 K = W / 2880  # layout below was drawn for 2880 wide
 CAPTIONS = {
     "01-onboarding": "Already in love, or just getting closer",
-    "02-library": "Eleven cozy games for two",
+    # 02-library is left out: on the CI Mac one library title (Romantic Truth or Dare) renders blurred in captures.
     "03-card": "Warm prompts that spark real talk",
     "04-date-night": "Spin for an offline date idea",
     "05-journey": "Look back on your moments together",
