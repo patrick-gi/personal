@@ -67,7 +67,11 @@ final class PurchaseManagerTests: XCTestCase {
     }
 
     func testRestoreFindsExistingPurchase() async throws {
+        #if targetEnvironment(macCatalyst)
+        try session.buyProduct(productIdentifier: "com.hinovaiq.lovequest.reconnect_pack")  // Mac Catalyst SDK has only this form
+        #else
         try await session.buyProduct(identifier: "com.hinovaiq.lovequest.reconnect_pack")
+        #endif
         await manager.restorePurchases()
         XCTAssertTrue(manager.owns(.reconnectPack))
     }
