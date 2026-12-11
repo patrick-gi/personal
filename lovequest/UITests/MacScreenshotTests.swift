@@ -18,6 +18,8 @@ final class MacScreenshotTests: XCTestCase {
     }
 
     private func shot(_ name: String, _ app: XCUIApplication) {
+        // Park the pointer on the title bar: a hovered tile gets the pointer highlight, which looks blurred in a still.
+        app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.01)).hover()
         sleep(1)
         let image = app.windows.firstMatch.screenshot()
         let attachment = XCTAttachment(screenshot: image)
