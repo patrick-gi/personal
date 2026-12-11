@@ -239,10 +239,7 @@ struct GameTile: View {
                 .font(.title2)
                 .foregroundStyle(Theme.highlight)
                 .accessibilityHidden(true)
-            Text(definition.title)
-                .font(.headline)
-                .foregroundStyle(Theme.primaryText)
-                .fixedSize(horizontal: false, vertical: true)
+            title
             Spacer(minLength: 0)
             Text(unlockedCount == totalCount ? "\(totalCount) cards" : "\(unlockedCount) of \(totalCount) cards unlocked")
                 .font(.caption)
@@ -251,5 +248,21 @@ struct GameTile: View {
         .frame(maxWidth: .infinity, minHeight: 130, alignment: .topLeading)
         .lqCard()
         .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder private var title: some View {
+        #if targetEnvironment(macCatalyst)
+        // On Mac a three-line title inside the grid sometimes drew blurred; two lines that shrink to fit draw reliably.
+        Text(definition.title)
+            .font(.headline)
+            .foregroundStyle(Theme.primaryText)
+            .lineLimit(2)
+            .minimumScaleFactor(0.8)
+        #else
+        Text(definition.title)
+            .font(.headline)
+            .foregroundStyle(Theme.primaryText)
+            .fixedSize(horizontal: false, vertical: true)
+        #endif
     }
 }
