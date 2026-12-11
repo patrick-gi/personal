@@ -17,7 +17,7 @@ struct LoveQuestApp: App {
                     .environment(model)
                     .task {
                         if !ProcessInfo.processInfo.arguments.contains("-ui-testing") {
-                            model.remote.restoreIfPreviouslyUsed()
+                            model.remote.listenForInvites()
                         }
                         await model.purchases.start()
                     }

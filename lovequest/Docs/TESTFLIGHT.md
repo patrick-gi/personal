@@ -42,6 +42,8 @@ Submitting to the App Store itself stays a separate, manual step in App Store Co
 
 - Play each of the eleven games: start, next, skip, pause, exit. Try both "Where are you together?" choices.
 - Remote play (needs two iPhones with different Apple Accounts, both signed in to Game Center): invite, play a few rounds of each kind of game, Know Your Partner reveal, pause, leave, and turn on Airplane Mode mid-session.
+  - Before inviting: both phones have the same TestFlight build installed and opened once, each is signed in to Game Center (Settings › Game Center) with its own Apple Account, and the two Game Center accounts are friends or the invited phone number/email belongs to the other person's Apple Account.
+  - The invited person taps the invite (the Messages link or the Game Center notification) on the phone that has the build. LoveQuest opens and shows Apple's lobby; the game starts by itself on both phones. If tapping the invite opens the App Store instead, that phone doesn't have the TestFlight build.
 - Know Your Partner: confirm the answer is hidden while passing the device and only shows after both partners agree.
 - Turn on **Airplane Mode** and play free games. Buy something in the sandbox, force-quit, then reopen offline: purchased cards should still be unlocked.
 - Kill the app mid-session, reopen, and choose **Continue**.

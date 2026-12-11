@@ -50,17 +50,19 @@ final class RemotePlayController: NSObject {
     /// True when the last attempt to host failed before a partner joined, so "Try again" makes sense.
     private(set) var canRetry = false
 
-    /// Remembered so invites still arrive after a relaunch. Holds a flag only, no personal data.
-    private static let usedKey = "remotePlayUsed"
-
     init(library: ContentLibrary) {
         self.library = library
     }
 
-    /// Called at launch. Signs in to Game Center quietly only if remote play was used before,
-    /// so a first, offline launch never shows a Game Center prompt.
-    func restoreIfPreviouslyUsed() {
-        guard UserDefaults.standard.bool(forKey: Self.usedKey) else { return }
+    /// Called at every launch so Game Center invites can reach this device.
+    ///
+    /// GameKit only hands an accepted invite to the app (`player(_:didAccept:)`) once the local player
+    /// is authenticated and a listener is registered. This used to run only on devices that had already
+    /// finished a remote game, so a partner's first invite opened the app and then went nowhere, leaving
+    /// the inviter stuck on "Invited". The sign-in here is quiet: if the person isn't signed in to
+    /// Game Center, the sign-in screen is held back until they start remote play themselves, and when
+    /// offline it simply fails. Nothing is sent to anyone until a session is started or accepted.
+    func listenForInvites() {
         authenticate(presentingUI: false) { _, _ in }
     }
 
@@ -201,7 +203,6 @@ final class RemotePlayController: NSObject {
         guard let match, match.expectedPlayerCount == 0, !helloSent else { return }
         helloSent = true
         if localName.isEmpty { localName = GKLocalPlayer.local.displayName }
-        UserDefaults.standard.set(true, forKey: Self.usedKey)
         if role == .host, stage != .playing { stage = .connecting }
         send([.hello(protocolVersion: remoteProtocolVersion, contentFingerprint: library.fingerprint, nickname: localName)])
     }
