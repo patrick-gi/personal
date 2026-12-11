@@ -153,4 +153,70 @@ final class RemotePlayTests: XCTestCase {
         let newer = RemoteMessage.hello(protocolVersion: remoteProtocolVersion + 1, contentFingerprint: library.fingerprint, nickname: "")
         if case .failure(let e)? = RemoteSession.checkHello(newer, library: library) { XCTAssertEqual(e, .protocolMismatch) } else { XCTFail() }
     }
+
+    func testTypedRepliesShowOnBothPhonesForTheOpenCardOnly() {
+        var p = makePair(.reigniteSpark)
+        XCTAssertFalse(p.host.canReply, "nothing to answer before the first card")
+        XCTAssertTrue(p.host.reply("hi").isEmpty)
+        p.hostTap(.begin)
+        p.hostTap(.confirmHandoff)
+        guard case .card(let first, 0) = p.host.session.phase else { return XCTFail("\(p.host.session.phase)") }
+        p.deliver(p.host.reply("  The beach trip  "), toGuest: true)
+        p.deliver(p.guest.reply("I loved that one"), toGuest: false)
+        let expected = [RemoteReply(player: 0, text: "The beach trip"), RemoteReply(player: 1, text: "I loved that one")]
+        XCTAssertEqual(p.host.replies, expected)
+        XCTAssertEqual(p.guest.replies, expected)
+        XCTAssertTrue(p.guest.reply("   ").isEmpty, "blank replies aren't sent")
+        // A reply for an old card is ignored.
+        p.guestTap(.complete)
+        XCTAssertTrue(p.host.replies.isEmpty && p.guest.replies.isEmpty, "cleared on the next card")
+        XCTAssertTrue(p.host.receive(.reply(itemID: first, text: "late")).isEmpty)
+        XCTAssertTrue(p.host.replies.isEmpty)
+        XCTAssertTrue(p.inSync)
+    }
+
+    func testRepliesAreLimitedAndStopWhenPausedOrLeft() {
+        var p = makePair(.dateNightRoulette)
+        p.hostTap(.begin)
+        p.hostTap(.spin)
+        XCTAssertTrue(p.guest.canReply)
+        let long = String(repeating: "x", count: GameSession.maxAnswerLength + 50)
+        p.deliver(p.guest.reply(long), toGuest: false)
+        XCTAssertEqual(p.host.replies.first?.text.count, GameSession.maxAnswerLength)
+        for i in 0..<(RemoteSession.maxRepliesPerCard + 5) { p.deliver(p.host.reply("\(i)"), toGuest: true) }
+        XCTAssertEqual(p.guest.replies.count, RemoteSession.maxRepliesPerCard)
+        XCTAssertFalse(p.host.canReply)
+        p.hostTap(.spin)
+        XCTAssertTrue(p.host.canReply, "a new card starts a new thread")
+        p.hostTap(.pause)
+        XCTAssertFalse(p.guest.canReply)
+        p.guestTap(.resume)
+        p.deliver(p.guest.leave(), toGuest: false)
+        XCTAssertFalse(p.host.canReply)
+        XCTAssertFalse(p.host.holdsPrivateText)
+    }
+
+    func testKnowYourPartnerPrivateStepsTakeNoReplies() {
+        var p = makePair(.knowYourPartner)
+        p.hostTap(.begin)
+        p.hostTap(.confirmHandoff)
+        guard case .privateAnswer = p.host.session.phase else { return XCTFail("\(p.host.session.phase)") }
+        XCTAssertFalse(p.host.canReply)
+        XCTAssertFalse(p.guest.canReply)
+    }
+
+    func testRoomCodes() {
+        var g = SeededGenerator(seed: 3)
+        for _ in 0..<200 {
+            let code = RemoteRoomCode.make(using: &g)
+            XCTAssertEqual(RemoteRoomCode.normalize(code), code)
+            XCTAssertNotNil(RemoteRoomCode.playerGroup(for: code))
+        }
+        XCTAssertEqual(RemoteRoomCode.normalize(" 123-456 "), "123456")
+        XCTAssertNil(RemoteRoomCode.normalize("12345"))
+        XCTAssertNil(RemoteRoomCode.normalize("012345"))
+        XCTAssertNil(RemoteRoomCode.normalize("1234567"))
+        XCTAssertEqual(RemoteRoomCode.playerGroup(for: "123 456"), RemoteRoomCode.playerGroup(for: "123456"))
+        XCTAssertNotEqual(RemoteRoomCode.playerGroup(for: "123456"), RemoteRoomCode.playerGroup(for: "123457"))
+    }
 }

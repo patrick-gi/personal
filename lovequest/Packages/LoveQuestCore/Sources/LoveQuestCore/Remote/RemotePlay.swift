@@ -9,9 +9,11 @@ import Foundation
 //
 // Privacy: typed Know Your Partner answers never travel until both partners confirmed the reveal.
 // Then each device sends only its own text, once, straight to the other device. Nothing is stored.
+// Typed replies to an open card (`reply`) are sent as soon as the person taps Send, and are shown on
+// both phones for that card only. They are kept in memory until the next card and never saved.
 
 /// Bumped whenever the message format changes. Both devices must match.
-public let remoteProtocolVersion = 1
+public let remoteProtocolVersion = 2
 
 /// An action that can travel between devices. Private text is never included.
 public enum RemoteAction: Codable, Equatable, Sendable {
@@ -44,6 +46,8 @@ public enum RemoteMessage: Codable, Equatable, Sendable {
     case accepted(seq: Int, action: RemoteAction)
     /// After both confirmed the reveal: my own answer or guess for this card.
     case revealText(itemID: String, text: String)
+    /// A typed answer or reply to the open card, shown right away on both phones (this card only).
+    case reply(itemID: String, text: String)
     /// The other person left or ended the session.
     case leave
 
@@ -91,6 +95,12 @@ public enum RemoteEntitlements {
     }
 }
 
+/// A typed answer to the open card, from either player. Lives in memory for that card only.
+public struct RemoteReply: Equatable, Sendable {
+    public let player: Int
+    public let text: String
+}
+
 /// One side of a remote session. Pure value type: feed it local taps and incoming messages,
 /// send what it returns, render `session.phase` and `canAct(_:)`.
 public struct RemoteSession: Sendable {
@@ -107,6 +117,12 @@ public struct RemoteSession: Sendable {
     private var myText: (itemID: String, text: String)?
     private var partnerText: (itemID: String, text: String)?
     private var sentRevealFor: String?
+    /// Typed answers to the open card, in the order they were sent. Cleared on every new card.
+    public private(set) var replies: [RemoteReply] = []
+    private var repliesItemID: String?
+
+    /// Keeps a card's thread short; plenty for a conversation about one question.
+    public static let maxRepliesPerCard = 40
 
     public var localPlayer: Int { role.player }
     public var partnerPlayer: Int { 1 - role.player }
@@ -185,6 +201,37 @@ public struct RemoteSession: Sendable {
         }
     }
 
+    // MARK: Typed answers
+
+    /// Whether a typed answer can be sent now: on an open card that isn't a private Know Your Partner step.
+    public var canReply: Bool {
+        guard !partnerLeft, !session.isPaused, replyableItemID != nil else { return false }
+        return replies.count < Self.maxRepliesPerCard || repliesItemID != replyableItemID
+    }
+
+    /// Sends a typed answer to the open card. Shows on this phone at once; returns the message to send.
+    public mutating func reply(_ text: String) -> [RemoteMessage] {
+        guard canReply, let id = replyableItemID, let clean = GameSession.sanitize(text) else { return [] }
+        addReply(RemoteReply(player: localPlayer, text: clean), for: id)
+        return [.reply(itemID: id, text: clean)]
+    }
+
+    private var replyableItemID: String? {
+        switch session.phase {
+        case .card(let id, _), .rouletteResult(let id), .revealed(let id): return id
+        default: return nil
+        }
+    }
+
+    private mutating func addReply(_ reply: RemoteReply, for id: String) {
+        if repliesItemID != id {
+            replies = []
+            repliesItemID = id
+        }
+        guard replies.count < Self.maxRepliesPerCard else { return }
+        replies.append(reply)
+    }
+
     // MARK: Incoming
 
     public mutating func receive(_ message: RemoteMessage, at now: Date = Date()) -> [RemoteMessage] {
@@ -207,6 +254,10 @@ public struct RemoteSession: Sendable {
             guard case .revealed(let current) = session.phase, current == id,
                   let clean = GameSession.sanitize(text) else { return [] }
             partnerText = (id, clean)
+            return []
+        case (.reply(let id, let text), _):
+            guard !partnerLeft, replyableItemID == id, let clean = GameSession.sanitize(text) else { return [] }
+            addReply(RemoteReply(player: partnerPlayer, text: clean), for: id)
             return []
         case (.leave, _):
             partnerLeft = true
@@ -238,7 +289,7 @@ public struct RemoteSession: Sendable {
     }
 
     /// Whether any typed text is held in memory (for tests; never exposes content).
-    public var holdsPrivateText: Bool { myText != nil || partnerText != nil }
+    public var holdsPrivateText: Bool { myText != nil || partnerText != nil || !replies.isEmpty }
 
     // MARK: Private
 
@@ -267,6 +318,8 @@ public struct RemoteSession: Sendable {
         myText = nil
         partnerText = nil
         sentRevealFor = nil
+        replies = []
+        repliesItemID = nil
     }
 
     /// The shared session only ever holds a placeholder for typed text; the real text stays in `myText`.
@@ -288,5 +341,35 @@ public struct RemoteSession: Sendable {
         case .reshuffle: return .reshuffle
         case .end: return .end
         }
+    }
+}
+
+/// A short code two people type to find each other through Game Center, without sending an invite.
+/// Both phones ask Game Center for a two-player match in the same player group, so only phones using
+/// the same code (and the same app version) are matched.
+public enum RemoteRoomCode {
+    public static let length = 6
+
+    /// A random code with no leading zero, so it reads the same however it's typed.
+    public static func make<G: RandomNumberGenerator>(using generator: inout G) -> String {
+        String(Int.random(in: 100_000...999_999, using: &generator))
+    }
+
+    public static func make() -> String {
+        var g = SystemRandomNumberGenerator()
+        return make(using: &g)
+    }
+
+    /// Keeps only digits, so "123 456" and "123-456" work. Returns nil unless it's a full code.
+    public static func normalize(_ typed: String) -> String? {
+        let digits = typed.filter(\.isASCII).filter(\.isNumber)
+        guard digits.count == length, digits.first != "0" else { return nil }
+        return digits
+    }
+
+    /// The Game Center player group for a code. Offset so it can't clash with group 0 (everyone).
+    public static func playerGroup(for code: String) -> Int? {
+        guard let clean = normalize(code), let n = Int(clean) else { return nil }
+        return 4_200_000_000 + n
     }
 }

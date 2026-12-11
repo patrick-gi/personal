@@ -16,6 +16,10 @@ final class RemotePlayController: NSObject {
         case idle
         case signingIn
         case inviting
+        /// The guest is typing the code their partner sees.
+        case enteringCode
+        /// Both phones are asking Game Center for the other phone using the same code.
+        case matchingCode(String)
         case connecting
         case waitingForStart
         case playing
@@ -50,6 +54,15 @@ final class RemotePlayController: NSObject {
     /// True when the last attempt to host failed before a partner joined, so "Try again" makes sense.
     private(set) var canRetry = false
 
+    /// True on the phone that chose the game (and made the code, when playing with a code).
+    var isHost: Bool { role == .host }
+
+    /// Whether the last hosting attempt used a code instead of a Game Center invite.
+    @ObservationIgnored private var hostingWithCode = false
+    @ObservationIgnored private var codeSearch: Task<Void, Never>?
+    /// This phone is joining a partner by typing their code (so "Try again" goes back to the code).
+    @ObservationIgnored private var joiningWithCode = false
+
     init(library: ContentLibrary) {
         self.library = library
     }
@@ -69,9 +82,11 @@ final class RemotePlayController: NSObject {
     // MARK: Hosting
 
     /// Host: choose the game here, then pick a friend in Apple's invite screen.
-    func startHosting(config: SessionConfig, products: Set<StoreProduct>, localName: String) {
+    /// With `withCode`, no invite is sent: this phone shows a code and the partner types it on theirs.
+    func startHosting(config: SessionConfig, products: Set<StoreProduct>, localName: String, withCode: Bool = false) {
         reset()
         role = .host
+        hostingWithCode = withCode
         hostChoice = (config, products)
         lastHosting = (config, products, localName)
         self.localName = localName
@@ -82,7 +97,11 @@ final class RemotePlayController: NSObject {
             guard let self, self.stage == .signingIn else { return }
             self.cancelSignInTimeout()
             if ok {
-                self.presentInviteScreen()
+                if withCode {
+                    self.findMatch(code: RemoteRoomCode.make())
+                } else {
+                    self.presentInviteScreen()
+                }
             } else {
                 self.fail(Self.signInMessage(for: error))
             }
@@ -91,8 +110,82 @@ final class RemotePlayController: NSObject {
 
     /// Starts the last hosting attempt again, after a sign-in or connection failure.
     func retry() {
+        if role == .guest, joiningWithCode {
+            canRetry = false
+            stage = .enteringCode
+            return
+        }
         guard let last = lastHosting else { return }
-        startHosting(config: last.config, products: last.products, localName: last.localName)
+        startHosting(config: last.config, products: last.products, localName: last.localName, withCode: hostingWithCode)
+    }
+
+    // MARK: Playing with a code
+
+    /// Partner's side: opens the screen where they type the code shown on the other phone.
+    func beginJoinWithCode() {
+        reset()
+        role = .guest
+        joiningWithCode = true
+        isPresented = true
+        stage = .enteringCode
+    }
+
+    /// Partner's side: signs in to Game Center, then looks for the phone showing this code.
+    func join(code typed: String) {
+        guard let code = RemoteRoomCode.normalize(typed) else { return }
+        role = .guest
+        localName = ""
+        stage = .signingIn
+        startSignInTimeout()
+        authenticate(presentingUI: true) { [weak self] ok, error in
+            guard let self, self.stage == .signingIn else { return }
+            self.cancelSignInTimeout()
+            if ok {
+                self.localName = GKLocalPlayer.local.displayName
+                self.findMatch(code: code)
+            } else {
+                self.fail(Self.signInMessage(for: error))
+            }
+        }
+    }
+
+    /// Asks Game Center for one other player in this code's group. Only phones using the same code
+    /// (and a compatible app version) are matched, so no invite or Game Center friendship is needed.
+    private func findMatch(code: String) {
+        guard let group = RemoteRoomCode.playerGroup(for: code) else {
+            fail("That code didn't work. Tap Try again.")
+            return
+        }
+        let request = GKMatchRequest()
+        request.minPlayers = 2
+        request.maxPlayers = 2
+        request.playerGroup = group
+        stage = .matchingCode(code)
+        codeSearch?.cancel()
+        codeSearch = Task { [weak self] in
+            do {
+                let match = try await GKMatchmaker.shared().findMatch(for: request)
+                guard let self, !Task.isCancelled, self.stage == .matchingCode(code) else {
+                    match.disconnect()
+                    return
+                }
+                self.match = match
+                match.delegate = self
+                self.stage = .connecting
+                self.sendHelloIfReady()
+            } catch {
+                guard let self, !Task.isCancelled, self.stage == .matchingCode(code) else { return }
+                if (error as NSError).domain == GKErrorDomain, (error as NSError).code == GKError.Code.cancelled.rawValue { return }
+                self.fail("Couldn't find your partner with code \(code). Check you're both online and typed the same code, then tap Try again.")
+            }
+        }
+    }
+
+    private func stopCodeSearch() {
+        guard codeSearch != nil else { return }
+        codeSearch?.cancel()
+        codeSearch = nil
+        GKMatchmaker.shared().cancel()
     }
 
     private func presentInviteScreen() {
@@ -139,6 +232,14 @@ final class RemotePlayController: NSObject {
 
     func canTap(_ action: RemoteAction) -> Bool { remote?.canAct(action) ?? false }
 
+    /// Sends a typed answer to the open card. It shows on both phones until the next card.
+    func reply(_ text: String) {
+        guard var r = remote else { return }
+        let out = r.reply(text)
+        remote = r
+        send(out)
+    }
+
     /// Leave from this device: tell the partner, disconnect, close the screen.
     func leave() {
         if var r = remote {
@@ -151,6 +252,7 @@ final class RemotePlayController: NSObject {
         isPresented = false
         reset()
     }
+
 
     /// Set by the app so finished remote sessions count toward Journey like local ones.
     @ObservationIgnored var onFinished: ((GameSession) -> Void)?
@@ -220,17 +322,20 @@ final class RemotePlayController: NSObject {
     private func fail(_ reason: String) {
         cancelSignInTimeout()
         end(reason)
-        canRetry = role == .host && lastHosting != nil
+        canRetry = (role == .host && lastHosting != nil) || (role == .guest && joiningWithCode)
     }
 
     private func end(_ reason: String) {
         cancelSignInTimeout()
+        stopCodeSearch()
         stage = .ended(reason)
         match?.disconnect()
         match = nil
     }
 
     private func reset() {
+        stopCodeSearch()
+        joiningWithCode = false
         match?.delegate = nil
         match = nil
         remote = nil

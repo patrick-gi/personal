@@ -28,6 +28,16 @@ struct HomeView: View {
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("featuredGame")
 
+                Button {
+                    app.remote.beginJoinWithCode()
+                } label: {
+                    Label("Join your partner with a code", systemImage: "number.circle")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.lqSecondary)
+                .accessibilityIdentifier("joinWithCode")
+                .accessibilityHint("Your partner picks a game on their phone and gets a code. Type it here to play together from different places.")
+
                 DailyChallengeCard()
 
                 FavoritesPreview()
