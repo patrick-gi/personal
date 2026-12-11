@@ -3,7 +3,7 @@ import XCTest
 #if targetEnvironment(macCatalyst)
 /// Captures the Mac window for App Store screenshots. Runs only in the Mac build (CI job "Mac version").
 /// Each shot is kept as a test attachment and written to /tmp/lq-mac-shots; Tools/marketing/frame_mac_screenshots.py
-/// then places them on 1440x900 App Store canvases with a caption.
+/// then places them on 1280x800 App Store canvases with a caption.
 final class MacScreenshotTests: XCTestCase {
     override func setUp() {
         continueAfterFailure = true
@@ -68,6 +68,7 @@ final class MacScreenshotTests: XCTestCase {
     func test2Library() {
         let app = launch()
         _ = app.buttons["game_reignite_spark"].waitForExistence(timeout: 5)
+        sleep(4)  // let every library card finish its appear animation
         shot("02-library", app)
     }
 

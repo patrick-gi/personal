@@ -15,7 +15,7 @@ CAPTIONS = {
     "03-card": "Warm prompts that spark real talk",
     "04-date-night": "Spin for an offline date idea",
     "05-journey": "Look back on your moments together",
-    "06-premium": "One-time unlocks. No subscriptions",
+    # 06-premium is captured for checking only: CI has no App Store connection, so prices don't load there.
 }
 TOP, BOTTOM = (74, 20, 42), (40, 10, 24)
 CREAM, GOLD = (250, 240, 232), (226, 196, 140)
