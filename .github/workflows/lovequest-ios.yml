@@ -99,7 +99,7 @@ jobs:
 
   # The Mac version (Mac Catalyst): builds, runs the unit tests on the Mac, and captures App Store
   # screenshots of the real app window. Started by hand with save_mac_screenshots, it commits the framed
-  # screenshots to lovequest/Marketing/screenshots/mac_1440x900 on the branch it ran on.
+  # screenshots to lovequest/Marketing/screenshots/mac_1280x800 on the branch it ran on.
   mac-catalyst:
     runs-on: macos-15
     timeout-minutes: 75
@@ -154,6 +154,9 @@ jobs:
         run: |
           set -o pipefail
           system_profiler SPDisplaysDataType | grep -E "Resolution|Retina" || true
+          # Hide the Dock so it never covers the app window in a capture.
+          defaults write com.apple.dock autohide -bool true && killall Dock || true
+          rm -rf Marketing/screenshots/mac_*
           rm -rf /tmp/lq-mac-shots
           xcodebuild test-without-building \
             -project LoveQuest.xcodeproj -scheme LoveQuest \
@@ -182,9 +185,9 @@ jobs:
           fi
           ls -la "$RUNNER_TEMP/captures"
           python3 -m venv "$RUNNER_TEMP/venv" && "$RUNNER_TEMP/venv/bin/pip" install --quiet pillow
-          "$RUNNER_TEMP/venv/bin/python" Tools/marketing/frame_mac_screenshots.py "$RUNNER_TEMP/captures" Marketing/screenshots/mac_1440x900
+          "$RUNNER_TEMP/venv/bin/python" Tools/marketing/frame_mac_screenshots.py "$RUNNER_TEMP/captures" Marketing/screenshots/mac_1280x800
           # Small previews in the log, so the shots can be checked without downloading the artifact.
-          for f in Marketing/screenshots/mac_1440x900/*.png; do
+          for f in Marketing/screenshots/mac_1280x800/*.png; do
             sips -s format jpeg -s formatOptions 60 -Z 900 "$f" --out "$RUNNER_TEMP/p.jpg" >/dev/null
             echo "PREVIEW_B64 $(basename "$f") $(base64 -i "$RUNNER_TEMP/p.jpg" | tr -d '\n')"
           done
@@ -194,7 +197,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Marketing/screenshots/mac_1440x900
+          git add Marketing/screenshots/mac_1280x800
           git diff --cached --quiet && { echo "No changes"; exit 0; }
           git commit -m "LoveQuest: Mac App Store screenshots from the real app (run ${{ github.run_number }})"
           git push origin "HEAD:${{ github.ref_name }}"
@@ -206,5 +209,5 @@ jobs:
           name: lovequest-mac-results
           path: |
             lovequest/mac-*.log
-            lovequest/Marketing/screenshots/mac_1440x900
+            lovequest/Marketing/screenshots/mac_1280x800
           if-no-files-found: ignore

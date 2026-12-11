@@ -30,10 +30,16 @@ final class MacScreenshotTests: XCTestCase {
     }
 
     private func tab(_ name: String, _ app: XCUIApplication) {
-        let inBar = app.tabBars.buttons[name]
-        if inBar.exists { inBar.tap(); return }
-        let button = app.buttons.matching(NSPredicate(format: "label == %@", name)).firstMatch
-        if button.waitForExistence(timeout: 3) { button.tap() }
+        // On Mac the tab bar is a segmented control in the window toolbar; its items show up under different types.
+        let candidates = [app.tabBars.buttons[name], app.radioButtons[name], app.segmentedControls.buttons[name],
+                          app.toolbars.buttons[name], app.buttons[name],
+                          app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", name)).firstMatch]
+        for element in candidates where element.exists && element.isHittable {
+            element.tap()
+            sleep(1)
+            return
+        }
+        XCTFail("tab \(name) not found")
     }
 
     /// Mac windows can't be swiped, so scroll the main scroll view until the element can be clicked.

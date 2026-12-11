@@ -22,7 +22,7 @@ enum MacWindow {
             guard let windowScene = scene as? UIWindowScene, let limits = windowScene.sizeRestrictions else { continue }
             if ProcessInfo.processInfo.arguments.contains("-mac-screenshot") {
                 // Fixed size so App Store screenshots come out the same every time.
-                let size = CGSize(width: 1500, height: 1000)  // about 1155x770 pixels after Catalyst's 77% scaling
+                let size = CGSize(width: 1300, height: 900)  // about 1000x693 pixels after Catalyst's 77% scaling; fits the CI Mac's 1024x768 screen
                 limits.minimumSize = size
                 limits.maximumSize = size
             } else {

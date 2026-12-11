@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Puts real Mac window captures on 1440x900 (an accepted Mac App Store size; the CI display is not Retina) App Store canvases with a caption.
+"""Puts real Mac window captures on 1280x800 (an accepted Mac App Store size; the CI Mac's screen is 1024x768, not Retina) App Store canvases with a caption.
 
 Usage: frame_mac_screenshots.py <captures-dir> <output-dir>
 Captures come from UITests/MacScreenshotTests.swift (01-onboarding.png ...). Needs Pillow.
@@ -7,7 +7,7 @@ Captures come from UITests/MacScreenshotTests.swift (01-onboarding.png ...). Nee
 import os, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-W, H = 1440, 900
+W, H = 1280, 800
 K = W / 2880  # layout below was drawn for 2880 wide
 CAPTIONS = {
     "01-onboarding": "Already in love, or just getting closer",
