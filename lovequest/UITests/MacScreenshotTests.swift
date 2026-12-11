@@ -1,0 +1,99 @@
+import XCTest
+
+#if targetEnvironment(macCatalyst)
+/// Captures the Mac window for App Store screenshots. Runs only in the Mac build (CI job "Mac version").
+/// Each shot is kept as a test attachment and written to /tmp/lq-mac-shots; Tools/marketing/frame_mac_screenshots.py
+/// then places them on 2880x1800 App Store canvases with a caption.
+final class MacScreenshotTests: XCTestCase {
+    override func setUp() {
+        continueAfterFailure = true
+    }
+
+    private func launch(skipOnboarding: Bool = true) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing", "-mac-screenshot"] + (skipOnboarding ? ["-skip-onboarding"] : [])
+        app.launch()
+        sleep(2)
+        return app
+    }
+
+    private func shot(_ name: String, _ app: XCUIApplication) {
+        sleep(1)
+        let image = app.windows.firstMatch.screenshot()
+        let attachment = XCTAttachment(screenshot: image)
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+        let folder = URL(fileURLWithPath: "/tmp/lq-mac-shots")
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try? image.pngRepresentation.write(to: folder.appendingPathComponent("\(name).png"))
+    }
+
+    private func tab(_ name: String, _ app: XCUIApplication) {
+        let inBar = app.tabBars.buttons[name]
+        if inBar.exists { inBar.tap(); return }
+        let button = app.buttons.matching(NSPredicate(format: "label == %@", name)).firstMatch
+        if button.waitForExistence(timeout: 3) { button.tap() }
+    }
+
+    @discardableResult
+    private func tapWhenThere(_ element: XCUIElement, timeout: TimeInterval = 5) -> Bool {
+        guard element.waitForExistence(timeout: timeout) else { return false }
+        element.tap()
+        return true
+    }
+
+    func test1Onboarding() {
+        let app = launch(skipOnboarding: false)
+        tapWhenThere(app.buttons["startPlaying"])
+        shot("01-onboarding", app)
+    }
+
+    func test2Library() {
+        let app = launch()
+        _ = app.buttons["game_reignite_spark"].waitForExistence(timeout: 5)
+        shot("02-library", app)
+    }
+
+    func test3Card() {
+        let app = launch()
+        tapWhenThere(app.buttons["game_reignite_spark"])
+        let start = app.buttons["startGame"]
+        var tries = 0
+        while !(start.exists && start.isHittable) && tries < 6 { app.swipeUp(); tries += 1 }
+        tapWhenThere(start)
+        tapWhenThere(app.buttons["confirmHandoff"])
+        _ = app.descendants(matching: .any)["promptText"].waitForExistence(timeout: 5)
+        shot("03-card", app)
+    }
+
+    func test4Roulette() {
+        let app = launch()
+        let game = app.buttons["game_date_night_roulette"]
+        var tries = 0
+        while !(game.exists && game.isHittable) && tries < 8 { app.swipeUp(); tries += 1 }
+        tapWhenThere(game)
+        let start = app.buttons["startGame"]
+        tries = 0
+        while !(start.exists && start.isHittable) && tries < 6 { app.swipeUp(); tries += 1 }
+        tapWhenThere(start)
+        tapWhenThere(app.buttons["spin"])
+        sleep(3)
+        shot("04-date-night", app)
+    }
+
+    func test5Journey() {
+        let app = launch()
+        tab("Journey", app)
+        shot("05-journey", app)
+    }
+
+    func test6Premium() {
+        let app = launch()
+        tab("Premium", app)
+        _ = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '$'")).firstMatch
+            .waitForExistence(timeout: 10)
+        shot("06-premium", app)
+    }
+}
+#endif

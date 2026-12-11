@@ -22,6 +22,7 @@ struct LoveQuestApp: App {
                         await model.purchases.start()
                     }
                     .tint(Theme.accent)
+                    .macWindowSize()
             case .failure(let error):
                 LaunchErrorView(error: error)
             }
