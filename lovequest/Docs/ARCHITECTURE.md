@@ -113,4 +113,5 @@ The cache is a JSON `EntitlementSnapshot` in the **Keychain** (`AfterFirstUnlock
 - **Turns:** turn steps (ready, truth/dare choice, answer, guess, own reveal) belong to one person; Next, Skip, Pause, Spin and End are open to both.
 - **Private text:** the shared session only holds a placeholder. Each phone keeps its own answer or guess in memory and sends it once as `revealText` after both confirmed the reveal; it's cleared on the next card.
 - **Leaving:** `leave` or a Game Center disconnect ends the session on both sides. Finished remote sessions are recorded in Journey without touching a paused local game.
-- **Isolation:** nothing in offline play imports GameKit. The controller is created at launch but stays idle until used.
+- **Invites:** at every launch the controller signs in to Game Center quietly (no sign-in screen; it's held back until the person starts remote play) and registers a `GKLocalPlayerListener`. GameKit only delivers `player(_:didAccept:)` after both, so without this a first invite opens the app and goes nowhere while the inviter's lobby stays on "Invited".
+- **Isolation:** nothing in offline play imports GameKit. The controller is created at launch and listens for invites, but sends nothing until a session is started or accepted.
